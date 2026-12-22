@@ -1,0 +1,28 @@
+{
+  "raw_rows": 15513,
+  "valid_rows": 15485,
+  "duplicate_ids": 28,
+  "duplicate_copies_removed": 28,
+  "conflicting_duplicate_ids": 0,
+  "quality_filter_removed": 0,
+  "null_discounts_after_dedup": 107,
+  "unique_orders": 8700,
+  "revenue_total": "23222565.9430",
+  "cost_total": "18694547.23",
+  "profit_total": "4528018.7130",
+  "annual_revenue": {
+    "2024": "10540302.3270",
+    "2025": "12682263.6160"
+  },
+  "annual_growth_pct": "20.32163046702332032643602180",
+  "jan_jun_revenue": {
+    "2024": "4414712.0185",
+    "2025": "5334149.5120"
+  },
+  "jan_jun_growth_pct": "20.82666977250307816425919830",
+  "target_rows": 288,
+  "unique_store_month_keys": 288,
+  "target_duplicate_keys": 0,
+  "target_dates_first_of_month": true,
+  "target_stores": 12
+}

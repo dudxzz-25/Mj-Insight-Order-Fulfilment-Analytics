@@ -1,0 +1,24 @@
+// Run in the Retail Sales Analytics PBIX, not the order fulfilment PBIX.
+// Each result tab tests a separately defined period.
+EVALUATE
+ROW("Sales rows", COUNTROWS(fVendas), "Sales IDs", DISTINCTCOUNT(fVendas[VendaID]),
+    "Orders", [Total Pedidos], "Target rows", COUNTROWS(fMetas), "Revenue", [Receita Total])
+
+EVALUATE
+CALCULATETABLE(
+    ROW("2025 revenue", [Receita Total], "2024 revenue", [Receita Ano Anterior],
+        "Full year YoY", [Crescimento YoY %]),
+    DATESBETWEEN(dCalendario[Date], DATE(2025,1,1), DATE(2025,12,31))
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("H1 2025 revenue", [Receita Total], "H1 2024 revenue", [Receita Ano Anterior],
+        "Matched period YoY", [Crescimento YoY %]),
+    DATESBETWEEN(dCalendario[Date], DATE(2025,1,1), DATE(2025,6,30))
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(dCalendario[AnoMes], dLojas[LojaID],
+    "Revenue", [Receita Total], "Monthly revenue target", [Meta Receita])
+ORDER BY dCalendario[AnoMes], dLojas[LojaID]

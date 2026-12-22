@@ -62,6 +62,10 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 | DAX CSV vs independent fixture | 1,800 / 1,800 passed |
 | Direct Oracle CSV vs Power BI DAX CSV | 1,800 / 1,800 passed |
 | Combined pairwise audit | 5,400 / 5,400 passed (zero failures) |
-| Two real professional discrepancy examples | Pending author confirmation |
+| Two real professional discrepancy examples | [Anonymized draft from historical project records](02-oracle-reconciliation/PROFESSIONAL_CASES.md); author review before submission |
+
+## 03 — Retail Sales Analytics technical review
+
+[Technical answers and reproducible audit](03-retail-sales-analytics/README.md). Independently verified 15,513 raw rows, 28 repeated VendaIDs with identical payloads, 15,485 valid rows and 20.32% full-year revenue growth. The January–June comparison is 20.83%. Live DAX and model relationship checks in the separate Retail Sales Analytics PBIX are pending.
 
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.

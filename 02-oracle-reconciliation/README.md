@@ -48,7 +48,7 @@ All 200 order IDs and scenario names match across the three sources. The nine me
 | ORD-0003: full but late | A quantity-only metric incorrectly treats a late delivery as on-time | Compare event date to promised date at line grain; require all eligible lines to meet commitment | Fill rate 100%; OTIF 0% |
 | ORD-0015: fully returned | Subtracting returns from gross fulfilled units can reopen an already completed order | Separate delivery fulfilment and physical returns; subtract returns only from retained units | 10 delivered, 10 returned, 0 retained, 0 open; OTIF 100% under this fixture's rules |
 
-Two actual professional examples are still to be confirmed by the project author. Do not present these test cases as discrepancies found at an employer.
+The two synthetic examples above are not professional experience. [Two anonymized professional discrepancy case summaries](PROFESSIONAL_CASES.md) were prepared from historical project records; the author should review them before submission.
 
 ## Verification status
 - Power BI report on synthetic data: 1,800 checks passed, as observed in the author's Desktop screenshots.
