@@ -1,0 +1,9 @@
+Name,From,To,Active,Cardinality,FilterDirection,State,Type
+Rel_Sales_Date,fSales.Date,dDate.Date,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Sales_Customer,fSales.CustomerID,dCustomers.CustomerID,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Sales_Product,fSales.ProductID,dProducts.ProductID,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Sales_Store,fSales.StoreID,dStores.StoreID,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Sales_Channel,fSales.ChannelID,dChannel.ChannelID,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Targets_Date,fTargets.Date,dDate.Date,True,Many-to-one,OneDirection,Ready,Explicit
+Rel_Targets_Store,fTargets.StoreID,dStores.StoreID,True,Many-to-one,OneDirection,Ready,Explicit
+2265ffb8-723f-40c4-a791-250649902a50,dCustomers.RegistrationDate,LocalDateTable_fca59e8d-cb1f-4ad0-9523-7c1c12768079.Date,True,Many-to-one,OneDirection,Ready,Automatic hidden date hierarchy

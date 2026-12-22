@@ -1,5 +1,44 @@
 # 03 — Retail Sales Analytics: technical review
 
+## Final V3 release — 22 December 2026
+
+**Desktop acceptance completed for the approved V3 snapshot.** The definitive PBIX was supplied by the author after acceptance and is preserved unchanged. The original portfolio revision described in the historical technical review below has not been overwritten.
+
+[Final PBIX](final/Retail_Sales_Analytics_V3.pbix) · [Illustrated technical audit](final/Technical_Audit_Report_Final.pdf) · [Complete package (PBIX, PBIP source, raw synthetic data and audit)](final/Retail_Sales_Analytics_V3_Final_PBIX.zip) · [Release notes](final/README.md)
+
+| Validation | Result |
+|---|---:|
+| Sales rows after exact duplicates removed | 15,485 |
+| Total orders | 8,700 |
+| Full-year 2025 vs. 2024 growth | 20.32% |
+| Jan–Jun 2025 vs. Jan–Jun 2024 growth | 20.83% |
+| Store-month keys | 288 |
+| Native DAX amount comparisons passed | 576 / 576 |
+| Explicit model relationships | 7 active, many-to-one, single-direction |
+| Whole-month target and unsupported-slice tests | Passed |
+
+[Native aggregate results](final/audit/desktop_evidence/desktop_acceptance_results.json) · [Store-month reconciliation](final/audit/desktop_evidence/store_month_comparison.csv) · [Relationship metadata](final/audit/desktop_evidence/desktop_relationship_summary.csv)
+
+### Approved Power BI Desktop screenshots
+
+![Executive Overview](final/audit/screenshots/01-executive-overview.webp)
+
+![Products & Categories](final/audit/screenshots/02-products-categories.webp)
+
+![Customers & Market](final/audit/screenshots/03-customers-market.webp)
+
+![Sales Performance & Targets](final/audit/screenshots/04-sales-performance-targets.webp)
+
+![Native relationship manager](final/audit/screenshots/05-model-relationships.webp)
+
+The report uses synthetic portfolio data. Complete-month target comparisons are blank for partial date ranges and unsupported dimension slices; business sign-off for this policy and deployment are outside the audit.
+
+---
+
+## Historical technical review (original portfolio revision)
+
+The original analysis and proposed safeguards are preserved below as historical context. Its references to pending validation describe the pre-V3 state, not the final V3 acceptance above.
+
 **Source:** [Retail Sales Analytics portfolio](https://github.com/dudxzz-25/retail-sales-analytics-powerbi) at commit `fea95f7f2649e529ee29148080dcc48f5d36193d`. Synthetic dataset only. Independent CSV audit completed; live Power BI verification of this separate model is pending.
 
 The audit uses the exact published raw CSVs. The retrieved Git blob SHA for fVendas.csv is `35f32b55910387cc73d3e1d88d8d3da66c9c145c`; fMetas.csv is `dabb6420a21b938c4ee634b0a1413dce68516e17`. Both retrieved files were verified against these hashes.

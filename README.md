@@ -70,7 +70,11 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 ## 03 — Retail Sales Analytics technical review
 
-[Technical answers and reproducible audit](03-retail-sales-analytics/README.md). Independently verified 15,513 raw rows, 28 repeated VendaIDs with identical payloads, 15,485 valid rows and 20.32% full-year revenue growth. The January–June comparison is 20.83%. Live DAX and model relationship checks in the separate Retail Sales Analytics PBIX are pending.
+[Technical answers and reproducible audit](03-retail-sales-analytics/README.md). Independently verified 15,513 raw rows, 28 repeated VendaIDs with identical payloads, 15,485 valid rows and 20.32% full-year revenue growth. The January–June comparison is 20.83%. **Final V3 Desktop acceptance completed:** 576/576 store-month amount checks passed, zero failures, and seven explicit active relationships confirmed.
+
+[Final PBIX](03-retail-sales-analytics/final/Retail_Sales_Analytics_V3.pbix) · [Technical audit with screenshots](03-retail-sales-analytics/final/Technical_Audit_Report_Final.pdf) · [Complete editable project and evidence](03-retail-sales-analytics/final/Retail_Sales_Analytics_V3_Final_PBIX.zip) · [Final release](03-retail-sales-analytics/final/README.md)
+
+![Retail Sales Analytics V3 Executive Overview](03-retail-sales-analytics/final/audit/screenshots/01-executive-overview.webp)
 
 ## 04 — Ecommerce Data Warehouse: demo to production
 
@@ -100,6 +104,6 @@ No employer or real customer data is included. This repository is private. All o
 
 ## Final QA and reviewer handoff
 
-[QA execution log](QA_TEST_RESULTS.txt) · [Offline QA runner](run_qa.py). The regression suite now includes 8 comparator tests, 6 Retail reference tests, 23 Data Warehouse tests (including original synthetic snapshot), 6 migration tests and 6 benchmark evaluator tests. The 5,400 metric and 600 scenario comparisons, 4,708 migration comparisons and local tests all passed. The original Power BI report and semantic model remain unchanged; the editable archive has updated explanatory documentation. [Retail Desktop gate](03-retail-sales-analytics/DESKTOP_ACCEPTANCE.md) remains pending. The anonymized historical examples have been corroborated against saved documentation and audit notes; no production ERP query was re-run. [Private pilot proposal PDF](07-paid-pilot/Pilot_Proposal.pdf) summarizes the agreed USD 1,050 proposal. No client submission or production deployment has occurred.
+[QA execution log](QA_TEST_RESULTS.txt) · [Offline QA runner](run_qa.py). The regression suite now includes 8 comparator tests, 6 Retail reference tests, 23 Data Warehouse tests (including original synthetic snapshot), 6 migration tests and 6 benchmark evaluator tests. The 5,400 metric and 600 scenario comparisons, 4,708 migration comparisons and local tests all passed. The original Power BI report and semantic model remain unchanged; the editable archive has updated explanatory documentation. [Retail Desktop acceptance](03-retail-sales-analytics/final/README.md) is complete for the approved V3 snapshot; the original historical acceptance plan remains archived. The anonymized historical examples have been corroborated against saved documentation and audit notes; no production ERP query was re-run. [Private pilot proposal PDF](07-paid-pilot/Pilot_Proposal.pdf) summarizes the agreed USD 1,050 proposal. No client submission or production deployment has occurred.
 
 Run `python run_qa.py` from this repository. It uses only Python's standard library; the full original ecommerce fixture test is optional unless MJ_DEMO_RAW points to the original generated raw directory. The published captured run includes that fixture. The GitHub workflow runs the local suite without client connections; check its actual status rather than treating configuration as a passing CI run.

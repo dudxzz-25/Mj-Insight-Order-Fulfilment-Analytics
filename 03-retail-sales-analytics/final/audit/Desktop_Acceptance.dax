@@ -1,0 +1,19 @@
+// Run this query after opening the PBIP and selecting Refresh in Power BI Desktop.
+// The January test refers to January 2025.
+EVALUATE
+ROW(
+    "Sales rows", COUNTROWS(fSales),
+    "Orders", [Total Orders],
+    "Target rows", COUNTROWS(fTargets),
+    "Revenue 2024", CALCULATE([Total Revenue], dDate[Year] = 2024),
+    "Revenue 2025", CALCULATE([Total Revenue], dDate[Year] = 2025),
+    "2025 YoY", CALCULATE([YoY Growth %], dDate[Year] = 2025),
+    "First-half YoY", CALCULATE([YoY Growth %], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,6,30))),
+    "Full January", CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date],DATE(2025,1,1),DATE(2025,1,31))),
+    "January 1-15", CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date],DATE(2025,1,1),DATE(2025,1,15))),
+    "January 15-31", CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date],DATE(2025,1,15),DATE(2025,1,31))),
+    "Unsupported channel slice", CALCULATE([Revenue Target], dDate[Year] = 2025, dChannel[ChannelID] = 1),
+    "Partial target variance", CALCULATE([Revenue vs Target], DATESBETWEEN(dDate[Date],DATE(2025,1,1),DATE(2025,1,15)))
+)
+// Expected: 15485; 8700; 288; 10540302.327; 12682263.616;
+// 0.20321630467; 0.208266697725; 759304.33; BLANK; BLANK; BLANK; BLANK.

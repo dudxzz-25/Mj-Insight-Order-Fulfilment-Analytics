@@ -1,0 +1,15 @@
+// Export all 288 rows from DAX Query View to CSV, then run:
+// python compare_store_month.py Desktop_export.csv
+EVALUATE
+SELECTCOLUMNS(
+    SUMMARIZECOLUMNS(
+        dStores[StoreID], dDate[YearMonth],
+        "Revenue", [Total Revenue],
+        "Monthly revenue target", [Revenue Target]
+    ),
+    "LojaID", dStores[StoreID],
+    "AnoMes", dDate[YearMonth],
+    "Revenue", [Revenue],
+    "Monthly revenue target", [Monthly revenue target]
+)
+ORDER BY [AnoMes], [LojaID]

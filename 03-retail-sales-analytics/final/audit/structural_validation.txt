@@ -1,0 +1,5 @@
+PASS 6 source blob hashes; embedded data byte-for-byte identical; sourceColumn coverage
+PASS JSON parsing and no machine-specific source paths
+PASS 4 page names, 57 visual bindings, bounds, overlap checks and explicit borders
+PASS 7 relationship endpoints, dimension key uniqueness and fact foreign keys
+PASS independent full January 2025, two partial periods, unsupported slice and leap-month reference
