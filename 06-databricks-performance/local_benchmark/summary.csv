@@ -1,0 +1,4 @@
+workload,cache_state,concurrency,matched_trials,raw_p50_ms,aggregate_p50_ms,raw_p95_ms,aggregate_p95_ms,p95_reduction_pct,sample_flag
+14_day,warm,1,20,37.3417395,0.4694465,42.593421,0.563528,98.67695999342246,20_OR_MORE
+365_day,warm,1,20,350.43125899999995,12.267526,371.589746,14.711254,96.04099570605482,20_OR_MORE
+90_day,warm,1,20,114.81143,2.893979,131.928772,4.216444,96.80399966127177,20_OR_MORE

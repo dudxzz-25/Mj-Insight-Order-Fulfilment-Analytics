@@ -2,6 +2,12 @@
 
 **Scenario supplied by MJ Insight:** a fact table contains 300 million rows and the report opens in 25 seconds. That is an observed symptom supplied in the question, not a benchmark I executed. No Databricks workspace, actual report, warehouse metrics, capacity configuration or credentials were provided. The following is my diagnostic and implementation plan, with reproducible measurement templates. I would not guarantee a latency or cost reduction without a controlled baseline.
 
+## Executed supplementary local benchmark
+
+[Measured local SQL benchmark and reproducibility evidence](local_benchmark/README.md): 1,000,000 synthetic fact rows, 58,400 aggregate rows, 20 matched warm trials for each of three time windows, 960 exact equivalence checks and no failures. This is a SQLite experiment supporting the additive-grain and comparison methodology, not a native Databricks, Spark, Power BI, DBU or cloud-cost benchmark. Original native diagnostic templates and client gates remain applicable.
+
+![Local SQL benchmark](local_benchmark/benchmark_evidence.png)
+
 ## 1. Establish the bottleneck before changing capacity
 
 First clarify freshness SLA, reporting grain, retention, concurrency, typical slicers, report storage mode (Import, DirectQuery, composite/hybrid), Power BI capacity, connector/driver, warehouse SKU and network path. Determine whether the 25 seconds is cold report entry, warm page navigation, initial warehouse wake-up or sustained behavior. Capture refresh latency independently from interactive latency. With Import, slow visual queries are generally served from the semantic model; Databricks may be involved in refreshing it, but is not necessarily the cause of a slow page. With DirectQuery, each report interaction can generate source queries.

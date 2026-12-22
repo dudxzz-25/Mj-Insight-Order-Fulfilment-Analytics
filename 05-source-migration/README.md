@@ -1,5 +1,11 @@
 # 05 — Moving a Power BI report to a new data source
 
+## Executed cutover and rollback addendum
+
+[Lab, source-switch PBIP, original source and mapped exports, evidence and instructions](cutover_lab/README.md). The local CSV binding was switched and restored with 4,708 checks at each of three clean stages; a deliberately corrupted shipment triggered seven failed checks. The mapped target SQL output also matches all 1,800 previously captured native DAX metrics and 200 scenario identities. A separate editable PBIP changes four sources and preserves all 55 measures and 88 report files. Native Power BI refresh was not executed.
+
+![Source migration evidence](cutover_lab/evidence/cutover_evidence.png)
+
 ## Technical answer
 
 I treat a source migration as a controlled change to the data contract, not simply a connection-string replacement. I preserve the semantic model's business definitions and compare both sources at identical grain, time cutoff, units, currency and filter context. I do not switch the production report merely because headline cards match.

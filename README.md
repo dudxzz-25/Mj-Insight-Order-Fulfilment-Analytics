@@ -86,13 +86,17 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 [Migration methodology and shadow-source rehearsal](05-source-migration/README.md) · [Reconciliation summary](05-source-migration/migration_summary.json) · [Integration tests](05-source-migration/test_results.txt).
 
-Executed 4,708 source/target checks (zero failures) on the existing synthetic 200-order fixture, plus six integration tests including deliberate defects. The relational source migration is a local simulation; live Power BI source switch remains a client release gate.
+Executed 4,708 source/target checks (zero failures) on the existing synthetic 200-order fixture, plus six integration tests including deliberate defects. The executed [source cutover and rollback lab](05-source-migration/cutover_lab/README.md) adds an atomic local CSV source switch, 4,708 pre-cutover, 4,708 post-cutover and 4,708 rollback checks (all passed), 1,800 comparisons to the previously captured native DAX baseline, and a deliberate error detected before restoring the legacy binding. [Migrated PBIP source variant](05-source-migration/cutover_lab/MJ_Insight_Source_Switch_PBIP.zip) preserves 55 measures and 88 report files. Native Power BI refresh remains a release gate.
+
+![Source cutover results](05-source-migration/cutover_lab/evidence/cutover_evidence.png)
 
 ## 06 — Large Databricks model performance
 
 [Diagnostic and optimization plan](06-databricks-performance/README.md) · [SQL diagnostics](06-databricks-performance/diagnostics.sql) · [Benchmark evaluator](06-databricks-performance/benchmark.py).
 
-Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evaluator unit tests passed. The 300-million-row and 25-second scenario was supplied by MJ Insight; no actual client workspace or measured improvement is claimed.
+Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evaluator unit tests passed. A [measured local SQL analogue](06-databricks-performance/local_benchmark/README.md) uses 1,000,000 synthetic rows, 20 matched warm trials per workload, and 960 exact equivalence checks (zero failures). The 300-million-row and 25-second scenario was supplied by MJ Insight; no native Databricks, client workspace, DBU savings or end-to-end report performance claim is made.
+
+![Local SQL benchmark](06-databricks-performance/local_benchmark/benchmark_evidence.png)
 
 ## 07 — Paid pilot
 

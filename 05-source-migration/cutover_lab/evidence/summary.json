@@ -1,0 +1,33 @@
+{
+  "scope": "Local CSV/SQLite cutover, not native Power BI refresh",
+  "precutover": {
+    "checks": 4708,
+    "failures": 0
+  },
+  "postcutover": {
+    "checks": 4708,
+    "failures": 0
+  },
+  "prior_native_dax_comparison": {
+    "metrics": 1800,
+    "scenario_identities": 200,
+    "failures": 0
+  },
+  "deliberate_defect": {
+    "checks": 4708,
+    "failures_detected": 7
+  },
+  "rollback": {
+    "checks": 4708,
+    "failures": 0,
+    "restored_binding": "legacy"
+  },
+  "model_structure": {
+    "base_archive_sha256": "b3295b0f5a527b37275db0bb0c2ab9f1262efb8ff7f005e1b8b257fa4d8494d7",
+    "report_files_unchanged": 88,
+    "measures_unchanged": 55,
+    "relationships_unchanged": 4,
+    "changed_partitions": 4,
+    "target_archive_sha256": "37fe7716c43448f292aafe10213048f23c6dd26c9e908582b35c9bb7f39b740e"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "engine": "SQLite 3.55.0",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "rows": 1000000,
+  "aggregate_rows": 58400,
+  "load_seconds": 1.2558455130001676,
+  "aggregate_build_seconds": 0.556009405000168,
+  "checks": 960,
+  "failures": 0,
+  "timing_scope": "warm single-connection SQL fetch; excludes Power BI, Databricks, network, cold starts, and cloud costs",
+  "results": [
+    {
+      "workload": "14_day",
+      "cache_state": "warm",
+      "concurrency": 1,
+      "matched_trials": 20,
+      "raw_p50_ms": 37.3417395,
+      "aggregate_p50_ms": 0.4694465,
+      "raw_p95_ms": 42.593421,
+      "aggregate_p95_ms": 0.563528,
+      "p95_reduction_pct": 98.67695999342246,
+      "sample_flag": "20_OR_MORE"
+    },
+    {
+      "workload": "365_day",
+      "cache_state": "warm",
+      "concurrency": 1,
+      "matched_trials": 20,
+      "raw_p50_ms": 350.43125899999995,
+      "aggregate_p50_ms": 12.267526,
+      "raw_p95_ms": 371.589746,
+      "aggregate_p95_ms": 14.711254,
+      "p95_reduction_pct": 96.04099570605482,
+      "sample_flag": "20_OR_MORE"
+    },
+    {
+      "workload": "90_day",
+      "cache_state": "warm",
+      "concurrency": 1,
+      "matched_trials": 20,
+      "raw_p50_ms": 114.81143,
+      "aggregate_p50_ms": 2.893979,
+      "raw_p95_ms": 131.928772,
+      "aggregate_p95_ms": 4.216444,
+      "p95_reduction_pct": 96.80399966127177,
+      "sample_flag": "20_OR_MORE"
+    }
+  ],
+  "query_plans": {
+    "14_day": {
+      "raw": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "aggregate": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX daily_day_store (day>? AND day<?)"
+        ],
+        [
+          18,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    },
+    "90_day": {
+      "raw": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "aggregate": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX daily_day_store (day>? AND day<?)"
+        ],
+        [
+          18,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    },
+    "365_day": {
+      "raw": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "aggregate": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX daily_day_store (day>? AND day<?)"
+        ],
+        [
+          18,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    }
+  }
+}
