@@ -2,6 +2,9 @@
 
 Power BI analytics and business-rule validation for order fulfilment, using synthetic regression data as of 20 December 2026.
 
+
+**Public assessment link (synthetic dashboard and reproducible evidence only):** [Order Fulfilment | Power BI & UAT](https://github.com/dudxzz-25/order-fulfilment-powerbi-uat). The commercial proposal and professional cases remain in this private repository.
+
 ## 01 — Power BI report and UAT
 
 [Open the PBIX](01-order-fulfilment/MJ_Insight.pbix) · [Download editable project source](01-order-fulfilment/source/MJ_Insight_Order_Fulfilment_Final.zip) · [Model and business rules](01-order-fulfilment/MODEL_AND_TEST_RULES.md) · [55 model measures](01-order-fulfilment/dax/model_measures.dax)
