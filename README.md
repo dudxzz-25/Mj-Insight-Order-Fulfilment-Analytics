@@ -68,4 +68,10 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 [Technical answers and reproducible audit](03-retail-sales-analytics/README.md). Independently verified 15,513 raw rows, 28 repeated VendaIDs with identical payloads, 15,485 valid rows and 20.32% full-year revenue growth. The January–June comparison is 20.83%. Live DAX and model relationship checks in the separate Retail Sales Analytics PBIX are pending.
 
+## 04 — Ecommerce Data Warehouse: demo to production
+
+[Technical answer and implementation](04-ecommerce-datawarehouse/README.md) · [Executable incremental reference](04-ecommerce-datawarehouse/production_reference/) · [Test results](04-ecommerce-datawarehouse/test_results.txt).
+
+19 local integration tests passed, including the original 1,800-sale synthetic fixture, incremental upserts, immutable replay, transactional rollback, SCD Type 2 geographic history and late-arriving sales. The original demo and reference gross amounts agree; the one-cent net rounding difference is individually reconciled and requires an approved production policy. No live CDC integration or production deployment is claimed.
+
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.

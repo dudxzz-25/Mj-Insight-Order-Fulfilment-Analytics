@@ -76,3 +76,29 @@ Selecting an entire incomplete year can create a misleading comparison if data i
 The independent reference validates the input data and arithmetic. The live DAX results for this specific portfolio model are still pending; source TMDL and documented logic were inspected, not executed on Power BI Desktop.
 
 References: [Table.Distinct](https://learn.microsoft.com/en-us/powerquery-m/table-distinct), [SAMEPERIODLASTYEAR](https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax).
+
+## 5. Release-quality validation matrix and proposed improvements
+
+The independent reference materializes the 288 store-month keys in [store_month_reference.csv](store_month_reference.csv), using decimal arithmetic and aggregating sales separately before matching monthly targets. Reconciliation gates require complete target coverage, no orphan sales store-month combinations, and equality of aggregate and detail revenue/counts. This is a reference comparison, not an export from the Power BI model.
+
+| Test | Expected outcome | Evidence |
+|---|---|---|
+| Duplicate VendaID with identical record | Single item retained, no revenue duplication | CSV audit passed |
+| Conflicting duplicate VendaID | Audit fails rather than silently selecting a record | Explicit conflict guard |
+| Monthly target key completeness | 288 unique store-month combinations | CSV audit passed |
+| Sales outside target store-month domain | Zero unmatched keys | CSV audit passed |
+| Full-year growth | 20.321630467% | CSV arithmetic passed |
+| Matched first-half growth | 20.82666977% | CSV arithmetic passed |
+| Full-month target | Exactly one target per store and month contributing to total | Native DAX verification pending |
+| Partial-month selection | Proposed comparable target is blank | Proposed measure, native test pending |
+| Product/customer/channel selection | Proposed comparable target is blank | Proposed measure, native test pending |
+| No previous-year revenue | YoY blank rather than infinity or fabricated 0% | DAX behavior to confirm |
+| Refresh cutoff at 30 June 2025 | Comparable YTD 20.83% | Independently calculated; native DAX pending |
+
+The [query-scoped proposed measures](proposed_measures.dax) demonstrate safeguards without overwriting the published model. The YTD measure intentionally removes calendar filters to reconstruct 1 January through the lesser of selected period end and as-of date, preserves non-date dimension filters, and rejects multi-year or future-year selections. It is a YTD metric rather than a generic selected-period metric. The cutoff literal is a reproducible demonstration; production should use a governed data-completeness control, not TODAY() or the last sale in an arbitrarily filtered store. For leap dates the proposed EDATE policy uses the last valid day of the prior month; reconcile that policy with finance before promoting it.
+
+The checked-in calendar query uses the minimum and maximum sales dates as its boundaries; a production calendar should instead span complete reporting years and the complete target horizon, even when sales have not arrived yet. I would explicitly configure every shared relationship as active many-to-one from fact foreign key to unique dimension key, with single-direction filtering from dimension to fact; confirm the calendar is unique, continuous, date-typed, and marked as a date table. I would also hide raw fact columns from ordinary report slicing, use a dedicated certified store-month target page, and prevent comparison under unsupported dimension slices. If a daily allocation is commissioned, its denominator must be the chosen full month (calendar days or approved trading-day weights), and all allocated daily targets must sum back exactly to the approved monthly target.
+
+**Acceptance:** publish the enhanced semantic model only after the Desktop query returns the supplied reference totals, exported store-month results reconcile at every key, relationship/cardinality behavior is confirmed, and the proposed partial-month and unsupported-slice tests pass. Source portfolio files remain unchanged.
+
+Additional references: [Power BI relationships](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand), [Date tables](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables).

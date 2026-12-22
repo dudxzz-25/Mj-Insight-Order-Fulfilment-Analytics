@@ -24,5 +24,8 @@
   "unique_store_month_keys": 288,
   "target_duplicate_keys": 0,
   "target_dates_first_of_month": true,
-  "target_stores": 12
+  "target_stores": 12,
+  "sales_store_month_groups": 288,
+  "unmatched_sales_store_month_keys": 0,
+  "target_revenue_total": "22564455.84"
 }

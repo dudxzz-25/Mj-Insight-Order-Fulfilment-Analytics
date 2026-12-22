@@ -1,0 +1,25 @@
+test_calendar_continuous_across_missing_year (test_incremental.IncrementalTests.test_calendar_continuous_across_missing_year) ... ok
+test_conflicting_replay_rejected (test_incremental.IncrementalTests.test_conflicting_replay_rejected) ... ok
+test_daily_updates_preserve_keys_and_reconcile (test_incremental.IncrementalTests.test_daily_updates_preserve_keys_and_reconcile) ... ok
+test_delete_excludes_and_reinstatement_reuses_key (test_incremental.IncrementalTests.test_delete_excludes_and_reinstatement_reuses_key) ... ok
+test_dimension_versions_and_boundary (test_incremental.IncrementalTests.test_dimension_versions_and_boundary) ... ok
+test_foreign_keys_and_date_coverage (test_incremental.IncrementalTests.test_foreign_keys_and_date_coverage) ... ok
+test_gap_rolls_back_batch (test_incremental.IncrementalTests.test_gap_rolls_back_batch) ... ok
+test_idempotent_replay (test_incremental.IncrementalTests.test_idempotent_replay) ... ok
+test_invalid_discount_rolls_back (test_incremental.IncrementalTests.test_invalid_discount_rolls_back) ... ok
+test_late_customer_change_repairs_affected_fact_keys (test_incremental.IncrementalTests.test_late_customer_change_repairs_affected_fact_keys) ... ok
+test_late_sale_uses_event_date_not_capture_date (test_incremental.IncrementalTests.test_late_sale_uses_event_date_not_capture_date) ... ok
+test_legacy_analytics_view (test_incremental.IncrementalTests.test_legacy_analytics_view) ... ok
+test_missing_customer_history_before_first_version (test_incremental.IncrementalTests.test_missing_customer_history_before_first_version) ... ok
+test_missing_dimension_rolls_back_and_holds_checkpoint (test_incremental.IncrementalTests.test_missing_dimension_rolls_back_and_holds_checkpoint) ... ok
+test_months_without_sales_present_in_calendar (test_incremental.IncrementalTests.test_months_without_sales_present_in_calendar) ... ok
+test_same_boundary_correction_preserves_version_key (test_incremental.IncrementalTests.test_same_boundary_correction_preserves_version_key) ... ok
+test_source_event_and_batch_audit (test_incremental.IncrementalTests.test_source_event_and_batch_audit) ... ok
+test_transient_failure_retries_identical_batch (test_incremental.IncrementalTests.test_transient_failure_retries_identical_batch) ... ok
+test_full_original_snapshot_and_replay (test_incremental.OriginalFixtureTests.test_full_original_snapshot_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.178s
+
+OK
+ORIGINAL FIXTURE: (1800, 180473545, 169915937)

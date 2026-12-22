@@ -1,0 +1,38 @@
+// Query-scoped proposals: validate against the actual Retail PBIX; not persisted.
+// Assumes a complete daily calendar, correctly directed active dimension relationships,
+// and an authoritative cutoff of 30 June 2025 for the demonstration only.
+DEFINE
+    MEASURE fMetas[Comparable Revenue Target] =
+        VAR SelectedMonths = VALUES(dCalendario[AnoMes])
+        VAR FullMonthDays =
+            SUMX(SelectedMonths,
+                DAY(EOMONTH(CALCULATE(MIN(dCalendario[Date])),0)))
+        VAR WholeMonths =
+            COUNTROWS(VALUES(dCalendario[Date])) = FullMonthDays
+        VAR UnsupportedSlice =
+            ISFILTERED(dClientes) || ISFILTERED(dProdutos)
+            || ISFILTERED(dCanal) || ISFILTERED(fVendas)
+        RETURN IF(WholeMonths && NOT UnsupportedSlice, [Meta Receita])
+    MEASURE fVendas[Comparable YTD Growth] =
+        VAR AsOfDate = DATE(2025,6,30)
+        VAR ReportYear = SELECTEDVALUE(dCalendario[Ano])
+        VAR PeriodEnd = MIN(AsOfDate, MAX(dCalendario[Date]))
+        VAR PriorEnd = EDATE(PeriodEnd,-12)
+        VAR CurrentYTD =
+            CALCULATE([Receita Total], REMOVEFILTERS(dCalendario),
+                DATESBETWEEN(dCalendario[Date],DATE(ReportYear,1,1),PeriodEnd))
+        VAR PriorYTD =
+            CALCULATE([Receita Total], REMOVEFILTERS(dCalendario),
+                DATESBETWEEN(dCalendario[Date],DATE(ReportYear-1,1,1),PriorEnd))
+        RETURN IF(NOT ISBLANK(ReportYear) && ReportYear <= YEAR(AsOfDate),
+            DIVIDE(CurrentYTD-PriorYTD, PriorYTD))
+
+EVALUATE
+CALCULATETABLE(ROW("Complete January target", [Comparable Revenue Target]),
+    DATESBETWEEN(dCalendario[Date],DATE(2025,1,1),DATE(2025,1,31)))
+EVALUATE
+CALCULATETABLE(ROW("Partial January target (blank)", [Comparable Revenue Target]),
+    DATESBETWEEN(dCalendario[Date],DATE(2025,1,15),DATE(2025,1,31)))
+EVALUATE
+CALCULATETABLE(ROW("Comparable 2025 YTD growth at June cutoff", [Comparable YTD Growth]),
+    DATESBETWEEN(dCalendario[Date],DATE(2025,1,1),DATE(2025,12,31)))
