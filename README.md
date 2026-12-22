@@ -46,6 +46,8 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 ## 02 — Oracle ERP-to-DAX reconciliation
 
+**Native Oracle FreeSQL 26ai validation completed on 22 December 2026:** 200 orders, 1,800 checks, zero failures. [Reproducible browser SQL and exported evidence](02-oracle-reconciliation/freesql/README.md).
+
 [Reproduce the reconciliation](02-oracle-reconciliation/README.md) using a dedicated personal Oracle sandbox, the same synthetic data, SQL queries, a live DAX query and a Python CSV comparator.
 
 | Evidence | Status |
@@ -53,7 +55,9 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 | Power BI synthetic UAT | Passed |
 | SQLite independent reference | Passed |
 | Oracle SQL and DAX queries | Prepared |
-| Native Oracle execution and export comparison | Pending |
+| Native Oracle FreeSQL 26ai read-only reconciliation | 1,800 / 1,800 passed |
+| Oracle CSV vs independent fixture | 1,800 / 1,800 passed |
+| Direct Oracle CSV vs Power BI DAX CSV | Pending DAX export |
 | Two real professional discrepancy examples | Pending author confirmation |
 
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.

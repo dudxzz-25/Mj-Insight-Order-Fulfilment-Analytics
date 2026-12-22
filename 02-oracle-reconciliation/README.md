@@ -1,12 +1,16 @@
 # Oracle ERP-to-DAX reconciliation
 
-**Status: Oracle SQL scripts prepared; Oracle database execution pending.** The fixture contains 200 fictional orders across 20 scenarios. No live ERP connection or employer data is required.
+**Status: native Oracle FreeSQL 26ai read-only reconciliation passed (1,800/1,800); direct DAX CSV comparison pending.** The fixture contains 200 fictional orders across 20 scenarios. No live ERP connection or employer data is required.
 
-## Reproduce the comparison
+## Browser validation completed
+
+On 22 December 2026, the same 200 order fixture was reconstructed in read-only Oracle SQL CTEs, verified against the original CSV data, executed in Oracle FreeSQL 26ai, and exported. All nine metrics matched the independent fixture. See [execution evidence and SQL](freesql/README.md). Table/view creation scripts below remain unexecuted; the browser validation did not require an account or permanent objects.
+
+## Reproduce the comparison in a personal Oracle schema
 
 1. Open a fresh personal Oracle sandbox/schema with permission to create tables and views. Do not use a production or employer database. The setup is intentionally non-destructive; run it once in a fresh schema.
 2. Run [01_setup.sql](01_setup.sql) to create five dedicated MJ_UAT tables and load the same four datasets and independent expected results used in the report. The script uses explicit ANSI date literals and numeric values.
-3. Run [02_reconcile.sql](02_reconcile.sql). It creates line-to-order and comparison views, checks coverage (200 source, actual, expected and matched orders), reports pass/fail counts and lists mismatches. Expected: 1,800/1,800 passed, zero failures. This is the expected outcome, not an observed Oracle execution.
+3. Run [02_reconcile.sql](02_reconcile.sql). It creates line-to-order and comparison views, checks coverage (200 source, actual, expected and matched orders), reports pass/fail counts and lists mismatches. Expected: 1,800/1,800 passed, zero failures. This is the expected outcome for the persistent-table route; the separate FreeSQL read-only route has already passed.
 4. Execute [03_export_actual.sql](03_export_actual.sql) and export all 200 rows to `oracle_actual.csv` with headers, decimal point, full numeric precision (rates as fractions of 1, not percentages) and nulls as empty fields.
 5. Open [MJ_Insight.pbix](../01-order-fulfilment/MJ_Insight.pbix) in Power BI Desktop. Clear filters and run [measure_query.dax](measure_query.dax) in DAX query view. Save the result as `dax_actual.csv` with the same CSV conventions. Export every row, not a visual's formatted display values.
 6. Run the comparator from this directory (Python 3, standard library only):
@@ -36,7 +40,8 @@ Two actual professional examples are still to be confirmed by the project author
 - SQLite original independent reference: 1,800 checks passed.
 - Oracle-style reconciliation logic: 1,800 checks passed in a SQLite compatibility smoke test (date literals adapted, GREATEST supplied, fractional constants handled as decimal division). This does not validate Oracle execution or connectivity.
 - Comparator smoke test with reference export as both inputs: passed; not evidence of actual DAX or Oracle CSV exports.
-- Native Oracle database run and full export-to-export comparison: pending.
+- Native Oracle FreeSQL read-only run: 1,800/1,800 passed; actual Oracle CSV independently reconciled against the fixture (1,800/1,800 passed).
+- Persistent Oracle table/view setup and direct Oracle CSV vs DAX CSV: pending.
 
 Reference: [Oracle SQL date literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html).
 
