@@ -3,7 +3,7 @@
 Power BI analytics and business-rule validation for order fulfilment, using synthetic regression data as of 20 December 2026.
 
 
-**Public assessment link (synthetic dashboard and reproducible evidence only):** [Order Fulfilment | Power BI & UAT](https://github.com/dudxzz-25/order-fulfilment-powerbi-uat). The commercial proposal and professional cases remain in this private repository.
+**Public assessment link (synthetic dashboard and reproducible evidence only):** [Order Fulfilment | Power BI & UAT](https://github.com/dudxzz-25/order-fulfilment-powerbi-uat). The complete technical review, including the non-binding commercial proposal and anonymized professional cases, is available in this public repository.
 
 ## 01 — Power BI report and UAT
 
@@ -104,10 +104,10 @@ Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evalu
 
 Proposed five business days, 30 estimated hours (6 hours/day), USD 1,050 fixed price for a bounded pilot, subject to mutual agreement.
 
-No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.
+No employer or real customer data is included. This repository is public. All operational figures are synthetic test scenarios, not actual business performance.
 
 ## Final QA and reviewer handoff
 
-[QA execution log](QA_TEST_RESULTS.txt) · [Offline QA runner](run_qa.py). The regression suite now includes 8 comparator tests, 6 Retail reference tests, 23 Data Warehouse tests (including original synthetic snapshot), 6 migration tests and 6 benchmark evaluator tests. The 5,400 metric and 600 scenario comparisons, 4,708 migration comparisons and local tests all passed. The original Power BI report and semantic model remain unchanged; the editable archive has updated explanatory documentation. [Retail Desktop acceptance](03-retail-sales-analytics/final/README.md) is complete for the approved V3 snapshot; the original historical acceptance plan remains archived. The anonymized historical examples have been corroborated against saved documentation and audit notes; no production ERP query was re-run. [Private pilot proposal PDF](07-paid-pilot/Pilot_Proposal.pdf) summarizes the agreed USD 1,050 proposal. No client submission or production deployment has occurred.
+[QA execution log](QA_TEST_RESULTS.txt) · [Offline QA runner](run_qa.py). The regression suite now includes 8 comparator tests, 6 Retail reference tests, 23 Data Warehouse tests (including original synthetic snapshot), 6 migration tests and 6 benchmark evaluator tests. The 5,400 metric and 600 scenario comparisons, 4,708 migration comparisons and local tests all passed. The original Power BI report and semantic model remain unchanged; the editable archive has updated explanatory documentation. [Retail Desktop acceptance](03-retail-sales-analytics/final/README.md) is complete for the approved V3 snapshot; the original historical acceptance plan remains archived. The anonymized historical examples have been corroborated against saved documentation and audit notes; no production ERP query was re-run. [Pilot proposal PDF](07-paid-pilot/Pilot_Proposal.pdf) summarizes the proposed USD 1,050 fixed fee. No client submission or production deployment has occurred.
 
 Run `python run_qa.py` from this repository. It uses only Python's standard library; the full original ecommerce fixture test is optional unless MJ_DEMO_RAW points to the original generated raw directory. The published captured run includes that fixture. The GitHub workflow runs the local suite without client connections; check its actual status rather than treating configuration as a passing CI run.
