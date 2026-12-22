@@ -1,0 +1,23 @@
+{
+  "snapshot": "2026-12-20",
+  "check_counts": {
+    "key": 12,
+    "field": 2700,
+    "metric": 1801,
+    "aggregate": 189,
+    "FK": 6
+  },
+  "total_checks": 4708,
+  "failures": 0,
+  "totals": {
+    "OrderedQuantity": "11000",
+    "CancelledQuantity": "1045",
+    "ShippedQuantity": "7920",
+    "OpenQuantity": "2035",
+    "ReturnedQuantity": "715",
+    "EligibleOrders": "170",
+    "OTIFOrders": "100",
+    "FillRate": "144/181",
+    "OTIFRate": "10/17"
+  }
+}

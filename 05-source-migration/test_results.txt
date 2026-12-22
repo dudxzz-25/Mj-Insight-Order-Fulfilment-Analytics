@@ -1,0 +1,11 @@
+test_clean_migration (test_migration.MigrationTests.test_clean_migration) ... ok
+test_compensating_quantity_errors (test_migration.MigrationTests.test_compensating_quantity_errors) ... ok
+test_customer_mapping_error (test_migration.MigrationTests.test_customer_mapping_error) ... ok
+test_date_boundary_error (test_migration.MigrationTests.test_date_boundary_error) ... ok
+test_duplicate_in_wrong_grain_view (test_migration.MigrationTests.test_duplicate_in_wrong_grain_view) ... ok
+test_missing_return (test_migration.MigrationTests.test_missing_return) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.167s
+
+OK

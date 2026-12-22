@@ -74,4 +74,22 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 19 local integration tests passed, including the original 1,800-sale synthetic fixture, incremental upserts, immutable replay, transactional rollback, SCD Type 2 geographic history and late-arriving sales. The original demo and reference gross amounts agree; the one-cent net rounding difference is individually reconciled and requires an approved production policy. No live CDC integration or production deployment is claimed.
 
+## 05 — Power BI source migration
+
+[Migration methodology and shadow-source rehearsal](05-source-migration/README.md) · [Reconciliation summary](05-source-migration/migration_summary.json) · [Integration tests](05-source-migration/test_results.txt).
+
+Executed 4,708 source/target checks (zero failures) on the existing synthetic 200-order fixture, plus six integration tests including deliberate defects. The relational source migration is a local simulation; live Power BI source switch remains a client release gate.
+
+## 06 — Large Databricks model performance
+
+[Diagnostic and optimization plan](06-databricks-performance/README.md) · [SQL diagnostics](06-databricks-performance/diagnostics.sql) · [Benchmark evaluator](06-databricks-performance/benchmark.py).
+
+Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evaluator unit tests passed. The 300-million-row and 25-second scenario was supplied by MJ Insight; no actual client workspace or measured improvement is claimed.
+
+## 07 — Paid pilot
+
+[Fixed-price pilot proposal](07-paid-pilot/README.md) · [Example client UAT report](07-paid-pilot/SAMPLE_UAT_REPORT.md).
+
+Proposed five business days, 20 estimated hours, USD 750 fixed price for a bounded pilot, subject to mutual agreement.
+
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.

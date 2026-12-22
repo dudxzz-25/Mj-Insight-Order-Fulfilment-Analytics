@@ -1,0 +1,11 @@
+test_cold_warm_separate (test_benchmark.BenchmarkTests.test_cold_warm_separate) ... ok
+test_duplicate (test_benchmark.BenchmarkTests.test_duplicate) ... ok
+test_empty (test_benchmark.BenchmarkTests.test_empty) ... ok
+test_invalid (test_benchmark.BenchmarkTests.test_invalid) ... ok
+test_matched_p95 (test_benchmark.BenchmarkTests.test_matched_p95) ... ok
+test_unmatched (test_benchmark.BenchmarkTests.test_unmatched) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
