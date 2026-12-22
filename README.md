@@ -2,26 +2,33 @@
 
 Power BI analytics and business-rule validation for order fulfilment, using synthetic regression data as of 20 December 2026.
 
-## Dashboard
+## 01 — Power BI report and UAT
 
-Six interactive report pages: Executive overview; Fulfilment analysis; Service level; Cancellations & returns; UAT requested metrics; UAT supporting checks.
+[Open the PBIX](01-order-fulfilment/MJ_Insight.pbix) · [Download editable project source](01-order-fulfilment/source/MJ_Insight_Order_Fulfilment_Final.zip) · [Model and business rules](01-order-fulfilment/MODEL_AND_TEST_RULES.md) · [55 model measures](01-order-fulfilment/dax/model_measures.dax)
 
-## Validation results
+![Executive overview](01-order-fulfilment/screenshots/01-executive.webp)
 
-| Metric | Result |
+Six interactive report pages:
+
+1. [Executive overview](01-order-fulfilment/screenshots/01-executive.webp)
+2. [Fulfilment analysis](01-order-fulfilment/screenshots/02-fulfilment.webp)
+3. [Service level](01-order-fulfilment/screenshots/03-service.webp)
+4. [Cancellations & returns](01-order-fulfilment/screenshots/04-exceptions.webp)
+5. [UAT requested metrics](01-order-fulfilment/screenshots/05-uat-requested.webp)
+6. [UAT supporting checks](01-order-fulfilment/screenshots/06-uat-supporting.webp)
+
+| Validation | Result |
 |---|---:|
 | Test orders | 200 |
 | Designed scenarios | 20 |
 | Primary checks passed | 1,000 / 1,000 |
 | Supporting checks passed | 800 / 800 |
-| Total failed checks | 0 |
+| Failed checks | 0 |
 | Pass rate | 100% |
 
-Results observed in Power BI Desktop. Actual DAX results are compared against expected test fixtures. The five primary metrics are ordered quantity, shipped quantity, open quantity, fill rate and OTIF. Supporting checks cover cancellations, returns, eligibility and OTIF flags.
+Observed in Power BI Desktop screenshots. Five primary measures: ordered, shipped and open quantities, fill rate and OTIF. Four supporting checks: cancellations, returns, eligibility and OTIF flags.
 
-## Operational snapshot
-
-| KPI | Value |
+| Operational snapshot | Value |
 |---|---:|
 | Ordered units | 11,000 |
 | Cancelled units | 1,045 |
@@ -33,16 +40,20 @@ Results observed in Power BI Desktop. Actual DAX results are compared against ex
 | Fill rate | 79.56% |
 | OTIF | 58.82% |
 
-Fill rate uses net commitment as denominator. OTIF is order-level: 100 of 170 eligible orders met the requirement. Fully cancelled and not-yet-due orders are excluded from OTIF. Returns reduce retained units without retroactively reopening fulfilled orders. Undefined ratios remain blank.
+Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTIF. Fully cancelled and not-yet-due orders are excluded from OTIF. Returns reduce retained units without retroactively reopening fulfilled orders. Undefined ratios remain blank.
 
-## Technology
+[Source datasets](01-order-fulfilment/data/) · [Independent expected fixture](01-order-fulfilment/tests/expected_by_order.csv) · [SQLite reference SQL](01-order-fulfilment/tests/reference.sql)
 
-Power BI Desktop, DAX, relational order data (Orders, OrderLines, Shipments and Returns), synthetic regression testing.
+## 02 — Oracle ERP-to-DAX reconciliation
 
-## Project status
+[Reproduce the reconciliation](02-oracle-reconciliation/README.md) using a dedicated personal Oracle sandbox, the same synthetic data, SQL queries, a live DAX query and a Python CSV comparator.
 
-Power BI dashboard and synthetic UAT results verified visually. Report files and screenshots are pending repository upload. Oracle SQL reconciliation is a subsequent phase and is not claimed as complete.
+| Evidence | Status |
+|---|---|
+| Power BI synthetic UAT | Passed |
+| SQLite independent reference | Passed |
+| Oracle SQL and DAX queries | Prepared |
+| Native Oracle execution and export comparison | Pending |
+| Two real professional discrepancy examples | Pending author confirmation |
 
-## Data disclaimer
-
-All displayed operational figures are synthetic test data, not actual company performance. This repository is currently private.
+No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.

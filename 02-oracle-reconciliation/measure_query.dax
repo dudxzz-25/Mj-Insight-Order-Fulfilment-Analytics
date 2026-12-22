@@ -1,0 +1,14 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    Orders[OrderID], Orders[Scenario],
+    "OrderedQuantity", [OrderedQuantity],
+    "CancelledQuantity", [CancelledQuantity],
+    "ShippedQuantity", [ShippedQuantity],
+    "OpenQuantity", [OpenQuantity],
+    "ReturnedQuantity", [ReturnedQuantity],
+    "FillRate", [FillRate],
+    "EligibleOrders", [EligibleOrders],
+    "OTIFOrders", [OTIFOrders],
+    "OTIFRate", [OTIFRate]
+)
+ORDER BY Orders[OrderID]

@@ -1,0 +1,394 @@
+// Table: Orders
+OrderedQuantity = SUM(OrderLines[OrderedQty])
+
+// Table: Orders
+CancelledQuantity = COALESCE(
+            CALCULATE(
+                SUM(OrderLines[CancelledQty]),
+                KEEPFILTERS(NOT ISBLANK(OrderLines[CancellationDate])),
+                KEEPFILTERS(OrderLines[CancellationDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+// Table: Orders
+ShippedQuantity = COALESCE(
+            CALCULATE(
+                SUM(Shipments[Quantity]),
+                KEEPFILTERS(Shipments[DeliveredDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+// Table: Orders
+OpenQuantity = SUMX(
+            OrderLines,
+            MAX(
+                0,
+                CALCULATE([OrderedQuantity])
+                    - CALCULATE([CancelledQuantity])
+                    - CALCULATE([ShippedQuantity])
+            )
+        )
+
+// Table: Orders
+ReturnedQuantity = COALESCE(
+            CALCULATE(
+                SUM(Returns[Quantity]),
+                KEEPFILTERS(Returns[ReturnDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+// Table: Orders
+FillRate = DIVIDE([ShippedQuantity], [OrderedQuantity] - [CancelledQuantity])
+
+// Table: Orders
+OnTimeShippedQuantity = SUMX(
+            OrderLines,
+            VAR DueDate = RELATED(Orders[PromisedDate])
+            VAR EffectiveDeadline = MIN(DueDate, DATE(2026, 12, 20))
+            RETURN
+                COALESCE(
+                    CALCULATE(
+                        SUM(Shipments[Quantity]),
+                        KEEPFILTERS(Shipments[DeliveredDate] <= EffectiveDeadline)
+                    ),
+                    0
+                )
+        )
+
+// Table: Orders
+EligibleOrders = SUMX(
+            VALUES(Orders[OrderID]),
+            VAR DueDate = CALCULATE(MAX(Orders[PromisedDate]))
+            VAR NetCommitment = CALCULATE([OrderedQuantity] - [CancelledQuantity])
+            RETURN IF(DueDate <= DATE(2026, 12, 20) && NetCommitment > 0, 1, 0)
+        )
+
+// Table: Orders
+OTIFOrders = SUMX(
+            VALUES(Orders[OrderID]),
+            VAR Eligible = CALCULATE([EligibleOrders])
+            VAR FailedLines =
+                SUMX(
+                    CALCULATETABLE(OrderLines),
+                    VAR NetLineQty = CALCULATE([OrderedQuantity] - [CancelledQuantity])
+                    VAR OnTimeQty = CALCULATE([OnTimeShippedQuantity])
+                    RETURN IF(OnTimeQty < NetLineQty, 1, 0)
+                )
+            RETURN IF(Eligible = 1 && FailedLines = 0, 1, 0)
+        )
+
+// Table: Orders
+OTIFRate = DIVIDE([OTIFOrders], [EligibleOrders])
+
+// Table: Orders
+NetRetainedQuantity = [ShippedQuantity] - [ReturnedQuantity]
+
+// Table: Orders
+Expected OrderedQuantity = SUM(Expected[OrderedQuantity])
+
+// Table: Orders
+Expected CancelledQuantity = SUM(Expected[CancelledQuantity])
+
+// Table: Orders
+Expected ShippedQuantity = SUM(Expected[ShippedQuantity])
+
+// Table: Orders
+Expected OpenQuantity = SUM(Expected[OpenQuantity])
+
+// Table: Orders
+Expected ReturnedQuantity = SUM(Expected[ReturnedQuantity])
+
+// Table: Orders
+Expected FillRate = DIVIDE([Expected ShippedQuantity], [Expected OrderedQuantity] - [Expected CancelledQuantity])
+
+// Table: Orders
+Expected EligibleOrders = SUM(Expected[EligibleOrders])
+
+// Table: Orders
+Expected OTIFOrders = SUM(Expected[OTIFOrders])
+
+// Table: Orders
+Expected OTIFRate = DIVIDE([Expected OTIFOrders], [Expected EligibleOrders])
+
+// Table: Orders
+Order Count = DISTINCTCOUNT(Orders[OrderID])
+
+// Table: Orders
+Checks = [Order Count] * 9
+
+// Table: Orders
+Failed Checks = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR FixtureRows = CALCULATE(COUNTROWS(Expected))
+    VAR A0 = CALCULATE([OrderedQuantity])
+    VAR E0 = CALCULATE(SELECTEDVALUE(Expected[OrderedQuantity]))
+    VAR A1 = CALCULATE([CancelledQuantity])
+    VAR E1 = CALCULATE(SELECTEDVALUE(Expected[CancelledQuantity]))
+    VAR A2 = CALCULATE([ShippedQuantity])
+    VAR E2 = CALCULATE(SELECTEDVALUE(Expected[ShippedQuantity]))
+    VAR A3 = CALCULATE([OpenQuantity])
+    VAR E3 = CALCULATE(SELECTEDVALUE(Expected[OpenQuantity]))
+    VAR A4 = CALCULATE([ReturnedQuantity])
+    VAR E4 = CALCULATE(SELECTEDVALUE(Expected[ReturnedQuantity]))
+    VAR A5 = CALCULATE([FillRate])
+    VAR E5 = CALCULATE(SELECTEDVALUE(Expected[FillRate]))
+    VAR A6 = CALCULATE([EligibleOrders])
+    VAR E6 = CALCULATE(SELECTEDVALUE(Expected[EligibleOrders]))
+    VAR A7 = CALCULATE([OTIFOrders])
+    VAR E7 = CALCULATE(SELECTEDVALUE(Expected[OTIFOrders]))
+    VAR A8 = CALCULATE([OTIFRate])
+    VAR E8 = CALCULATE(SELECTEDVALUE(Expected[OTIFRate]))
+    RETURN IF(FixtureRows <> 1, 9,
+        IF(NOT(A0 == E0), 1, 0)
+        + IF(NOT(A1 == E1), 1, 0)
+        + IF(NOT(A2 == E2), 1, 0)
+        + IF(NOT(A3 == E3), 1, 0)
+        + IF(NOT(A4 == E4), 1, 0)
+        + IF(ISBLANK(A5) <> ISBLANK(E5) || ABS(COALESCE(A5, 0) - COALESCE(E5, 0)) > 0.00000001, 1, 0)
+        + IF(NOT(A6 == E6), 1, 0)
+        + IF(NOT(A7 == E7), 1, 0)
+        + IF(ISBLANK(A8) <> ISBLANK(E8) || ABS(COALESCE(A8, 0) - COALESCE(E8, 0)) > 0.00000001, 1, 0)
+    )
+)
+
+// Table: Orders
+Passed Checks = [Checks] - [Failed Checks]
+
+// Table: Orders
+Pass Rate = DIVIDE([Passed Checks], [Checks])
+
+// Table: Orders
+Validation Status = IF([Order Count] = 0, BLANK(), IF([Failed Checks] = 0, "PASS", "FAIL"))
+
+// Table: Orders
+Net Commitment = [OrderedQuantity] - [CancelledQuantity]
+
+// Table: Orders
+Cancellation Rate = DIVIDE([CancelledQuantity], [OrderedQuantity])
+
+// Table: Orders
+Return Rate = DIVIDE([ReturnedQuantity], [ShippedQuantity])
+
+// Table: Orders
+Open Quantity Rate = DIVIDE([OpenQuantity], [Net Commitment])
+
+// Table: Orders
+Fully Fulfilled Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(NetQty > 0 && OpenQty = 0, 1, 0)
+)
+
+// Table: Orders
+Partially Fulfilled Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(NetQty > 0 && Gross > 0 && OpenQty > 0, 1, 0)
+)
+
+// Table: Orders
+Unshipped Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(NetQty > 0 && Gross = 0, 1, 0)
+)
+
+// Table: Orders
+Fully Cancelled Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(NetQty = 0, 1, 0)
+)
+
+// Table: Orders
+Orders With Cancellation = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(Cancelled > 0, 1, 0)
+)
+
+// Table: Orders
+Orders With Return = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(Returned > 0, 1, 0)
+)
+
+// Table: Orders
+Overdue Open Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(Eligible = 1 && OpenQty > 0, 1, 0)
+)
+
+// Table: Orders
+Overdue Open Quantity = SUMX(VALUES(Orders[OrderID]), IF(CALCULATE([EligibleOrders]) = 1, CALCULATE([OpenQuantity]), 0))
+
+// Table: Orders
+Not Yet Due Open Quantity = [OpenQuantity] - [Overdue Open Quantity]
+
+// Table: Orders
+OTIF Missed Orders = [EligibleOrders] - [OTIFOrders]
+
+// Table: Orders
+Late Fully Fulfilled Orders = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR Gross = CALCULATE([ShippedQuantity])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Cancelled = CALCULATE([CancelledQuantity])
+    VAR Returned = CALCULATE([ReturnedQuantity])
+    VAR Eligible = CALCULATE([EligibleOrders])
+    VAR OTIF = CALCULATE([OTIFOrders])
+    RETURN IF(Eligible = 1 && OTIF = 0 && OpenQty = 0, 1, 0)
+)
+
+// Table: Orders
+Missed Incomplete Orders = [OTIF Missed Orders] - [Late Fully Fulfilled Orders]
+
+// Table: Orders
+Average Fulfilment Days = AVERAGEX(
+    VALUES(Orders[OrderID]),
+    VAR NetQty = CALCULATE([Net Commitment])
+    VAR OpenQty = CALCULATE([OpenQuantity])
+    VAR Created = CALCULATE(MAX(Orders[OrderDate]))
+    VAR LastDelivery = CALCULATE(MAX(Shipments[DeliveredDate]), KEEPFILTERS(Shipments[DeliveredDate] <= DATE(2026, 12, 20)))
+    RETURN IF(NetQty > 0 && OpenQty = 0 && NOT ISBLANK(LastDelivery),
+        DATEDIFF(Created, LastDelivery, DAY), BLANK())
+)
+
+// Table: Orders
+Active Orders = [Order Count] - [Fully Cancelled Orders]
+
+// Table: Orders
+Full Fulfilment Rate = DIVIDE([Fully Fulfilled Orders], [Active Orders])
+
+// Table: Orders
+Primary Checks = [Order Count] * 5
+
+// Table: Orders
+Primary Failed Checks = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR FixtureRows = CALCULATE(COUNTROWS(Expected))
+    VAR A0 = CALCULATE([OrderedQuantity])
+    VAR E0 = CALCULATE(SELECTEDVALUE(Expected[OrderedQuantity]))
+    VAR A1 = CALCULATE([CancelledQuantity])
+    VAR E1 = CALCULATE(SELECTEDVALUE(Expected[CancelledQuantity]))
+    VAR A2 = CALCULATE([ShippedQuantity])
+    VAR E2 = CALCULATE(SELECTEDVALUE(Expected[ShippedQuantity]))
+    VAR A3 = CALCULATE([OpenQuantity])
+    VAR E3 = CALCULATE(SELECTEDVALUE(Expected[OpenQuantity]))
+    VAR A4 = CALCULATE([ReturnedQuantity])
+    VAR E4 = CALCULATE(SELECTEDVALUE(Expected[ReturnedQuantity]))
+    VAR A5 = CALCULATE([FillRate])
+    VAR E5 = CALCULATE(SELECTEDVALUE(Expected[FillRate]))
+    VAR A6 = CALCULATE([EligibleOrders])
+    VAR E6 = CALCULATE(SELECTEDVALUE(Expected[EligibleOrders]))
+    VAR A7 = CALCULATE([OTIFOrders])
+    VAR E7 = CALCULATE(SELECTEDVALUE(Expected[OTIFOrders]))
+    VAR A8 = CALCULATE([OTIFRate])
+    VAR E8 = CALCULATE(SELECTEDVALUE(Expected[OTIFRate]))
+    RETURN IF(FixtureRows <> 1, 5,
+        IF(NOT(A0 == E0), 1, 0)
+        + IF(NOT(A2 == E2), 1, 0)
+        + IF(NOT(A3 == E3), 1, 0)
+        + IF(ISBLANK(A5) <> ISBLANK(E5) || ABS(COALESCE(A5, 0) - COALESCE(E5, 0)) > 0.00000001, 1, 0)
+        + IF(ISBLANK(A8) <> ISBLANK(E8) || ABS(COALESCE(A8, 0) - COALESCE(E8, 0)) > 0.00000001, 1, 0)
+    )
+)
+
+// Table: Orders
+Primary Passed Checks = [Primary Checks] - [Primary Failed Checks]
+
+// Table: Orders
+Primary Pass Rate = DIVIDE([Primary Passed Checks], [Primary Checks])
+
+// Table: Orders
+Primary Validation Status = IF([Order Count] = 0, BLANK(), IF([Primary Failed Checks] = 0, "PASS", "FAIL"))
+
+// Table: Orders
+Supporting Checks = [Order Count] * 4
+
+// Table: Orders
+Supporting Failed Checks = SUMX(
+    VALUES(Orders[OrderID]),
+    VAR FixtureRows = CALCULATE(COUNTROWS(Expected))
+    VAR A0 = CALCULATE([OrderedQuantity])
+    VAR E0 = CALCULATE(SELECTEDVALUE(Expected[OrderedQuantity]))
+    VAR A1 = CALCULATE([CancelledQuantity])
+    VAR E1 = CALCULATE(SELECTEDVALUE(Expected[CancelledQuantity]))
+    VAR A2 = CALCULATE([ShippedQuantity])
+    VAR E2 = CALCULATE(SELECTEDVALUE(Expected[ShippedQuantity]))
+    VAR A3 = CALCULATE([OpenQuantity])
+    VAR E3 = CALCULATE(SELECTEDVALUE(Expected[OpenQuantity]))
+    VAR A4 = CALCULATE([ReturnedQuantity])
+    VAR E4 = CALCULATE(SELECTEDVALUE(Expected[ReturnedQuantity]))
+    VAR A5 = CALCULATE([FillRate])
+    VAR E5 = CALCULATE(SELECTEDVALUE(Expected[FillRate]))
+    VAR A6 = CALCULATE([EligibleOrders])
+    VAR E6 = CALCULATE(SELECTEDVALUE(Expected[EligibleOrders]))
+    VAR A7 = CALCULATE([OTIFOrders])
+    VAR E7 = CALCULATE(SELECTEDVALUE(Expected[OTIFOrders]))
+    VAR A8 = CALCULATE([OTIFRate])
+    VAR E8 = CALCULATE(SELECTEDVALUE(Expected[OTIFRate]))
+    RETURN IF(FixtureRows <> 1, 4,
+        IF(NOT(A1 == E1), 1, 0)
+        + IF(NOT(A4 == E4), 1, 0)
+        + IF(NOT(A6 == E6), 1, 0)
+        + IF(NOT(A7 == E7), 1, 0)
+    )
+)
+
+// Table: Orders
+Supporting Passed Checks = [Supporting Checks] - [Supporting Failed Checks]
+
+// Table: Orders
+Supporting Pass Rate = DIVIDE([Supporting Passed Checks], [Supporting Checks])
+
+// Table: Orders
+Supporting Validation Status = IF([Order Count] = 0, BLANK(), IF([Supporting Failed Checks] = 0, "PASS", "FAIL"))
