@@ -3,7 +3,7 @@
 **Prepared for:** MJ Insight  
 **Prepared by:** Eduardo de Toledo Dias  
 **Engagement:** Remote Power BI delivery and ERP reconciliation support  
-**Commercial proposal:** USD 750 fixed fee, estimated 20 hours over five business days  
+**Commercial proposal:** USD 1,050 fixed fee, estimated 30 hours over five business days (6 hours/day)  
 **Status:** Proposal for discussion; no work order, booking or payment has been agreed. This is not a production deployment quote.
 
 ## Objective and boundaries
@@ -22,12 +22,12 @@ I propose a small, paid pilot covering one bounded business process, such as ord
 
 | Business day | Work | Estimated hours | Deliverable |
 |---|---|---:|---|
-| 1 | Confirm scope, access/snapshot and business definitions; agree acceptance tests | 3 | Metric contract and test plan |
-| 2 | Build fixture/source mapping, source queries and dimensional model | 5 | Test dataset and source/model contract |
-| 3 | Develop measures and focused report pages | 5 | Working Power BI report |
-| 4 | Run independent reconciliation, exception analysis and negative-case tests | 5 | Evidence exports and test results |
-| 5 | Final review, in-scope corrections, documentation and handover | 2 | Versioned delivery package and UAT report |
-| Total | | 20 | |
+| 1 | Confirm scope, access/snapshot and business definitions; agree acceptance tests | 6 | Metric contract and test plan |
+| 2 | Build fixture/source mapping, source queries and dimensional model | 6 | Test dataset and source/model contract |
+| 3 | Develop measures and focused report pages | 6 | Working Power BI report |
+| 4 | Run independent reconciliation, exception analysis and negative-case tests | 6 | Evidence exports and test results |
+| 5 | Final review, in-scope corrections, documentation and handover | 6 | Versioned delivery package and UAT report |
+| Total | | 30 | |
 
 Start date by mutual agreement once the scope, data/access and approvals are available. The five-business-day target assumes a responsive reviewer and no external blockers; access delays or decisions requiring business-owner input pause the schedule by agreement. Work is remote from São Paulo (UTC−3), with meeting windows coordinated in advance.
 
@@ -35,14 +35,14 @@ Start date by mutual agreement once the scope, data/access and approvals are ava
 
 | Item | Proposal |
 |---|---|
-| Fixed price | **USD 750** for the bounded scope above |
-| Estimated effort | 20 hours; effective planning rate USD 37.50/h, within previously quoted USD 30–40/h |
+| Fixed price | **USD 1,050** for the bounded scope above |
+| Estimated effort | 30 hours; effective planning rate USD 35/h, within previously quoted USD 30–40/h |
 | Billing | One fixed-price milestone, invoicing/payment method and due date agreed in the work order |
 | Change control | Out-of-scope requests receive a separate written estimate and approval before work begins |
 | External costs | Client licenses, paid cloud compute and third-party fees are not included; no paid resource provisioned without authorization |
 | Ownership/confidentiality | Client-specific deliverables and usage terms agreed in the work order; client data is never posted publicly |
 
-The fixed fee is for the agreed pilot deliverables, not an open-ended hourly engagement. No additional charges for the included review cycle. Production integration, complex CDC, multiple sources or reports, new RLS/security redesign, performance tuning at 300M rows, custom connectors and ongoing operational support are excluded unless separately scoped.
+The fixed fee is for the agreed pilot deliverables, not an open-ended hourly engagement. No additional charges for the included review cycle. After successful pilot acceptance, ongoing remote support of 30–40 hours per week may be discussed separately, subject to mutual agreement on scope, availability and commercial terms. Production integration, complex CDC, multiple sources or reports, new RLS/security redesign, performance tuning at 300M rows, custom connectors and ongoing operational support are excluded unless separately scoped.
 
 ## Deliverables and acceptance
 

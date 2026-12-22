@@ -90,6 +90,6 @@ Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evalu
 
 [Fixed-price pilot proposal](07-paid-pilot/README.md) · [Example client UAT report](07-paid-pilot/SAMPLE_UAT_REPORT.md).
 
-Proposed five business days, 20 estimated hours, USD 750 fixed price for a bounded pilot, subject to mutual agreement.
+Proposed five business days, 30 estimated hours (6 hours/day), USD 1,050 fixed price for a bounded pilot, subject to mutual agreement.
 
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.
