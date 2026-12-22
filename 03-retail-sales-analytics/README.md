@@ -102,3 +102,6 @@ The checked-in calendar query uses the minimum and maximum sales dates as its bo
 **Acceptance:** publish the enhanced semantic model only after the Desktop query returns the supplied reference totals, exported store-month results reconcile at every key, relationship/cardinality behavior is confirmed, and the proposed partial-month and unsupported-slice tests pass. Source portfolio files remain unchanged.
 
 Additional references: [Power BI relationships](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand), [Date tables](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables).
+
+## QA release pack
+[Proposed explicit relationship definition](proposed_relationships.tmdl), [Desktop acceptance instructions](DESKTOP_ACCEPTANCE.md), and [store/month export comparator](compare_store_month.py) are supplied for a separate copy of the model. Six local reference and negative-case tests passed ([log](test_results.txt)). The 288 keys support 576 amount checks once the actual Desktop export is supplied. The original portfolio repository was not changed and native Retail validation remains pending.

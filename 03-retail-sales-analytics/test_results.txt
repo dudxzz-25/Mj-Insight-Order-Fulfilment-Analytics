@@ -1,0 +1,11 @@
+test_annual_totals (test_reference.RetailReferenceTests.test_annual_totals) ... ok
+test_duplicates (test_reference.RetailReferenceTests.test_duplicates) ... ok
+test_exact_and_wrong_amount (test_reference.RetailReferenceTests.test_exact_and_wrong_amount) ... ok
+test_key_coverage (test_reference.RetailReferenceTests.test_key_coverage) ... ok
+test_missing_store_month (test_reference.RetailReferenceTests.test_missing_store_month) ... ok
+test_target_total (test_reference.RetailReferenceTests.test_target_total) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK

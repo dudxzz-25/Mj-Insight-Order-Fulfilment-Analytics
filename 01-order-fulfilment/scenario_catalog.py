@@ -1,0 +1,23 @@
+"""Scenario taxonomy (labels clarify test focus, not mutually exclusive business outcomes)."""
+SCENARIOS = {
+    "on_time_full": ("On-time full delivery", "Delivery timing"),
+    "exact_due_full": ("Full on promised date", "Delivery timing"),
+    "late_full": ("Full but late", "Delivery timing"),
+    "partial_overdue": ("Partial and overdue", "Open orders"),
+    "unshipped_overdue": ("Unshipped and overdue", "Open orders"),
+    "fully_cancelled": ("Fully cancelled", "Cancellations"),
+    "partial_cancel_full": ("Partial cancel, rest fulfilled", "Cancellations"),
+    "partial_cancel_partial": ("Partial cancel, rest open", "Cancellations"),
+    "split_ship_on_time": ("Split delivery, on time", "Split / multi-line"),
+    "split_ship_last_late": ("Split delivery, last late", "Split / multi-line"),
+    "multi_line_all_on_time": ("Multi-line, all on time", "Split / multi-line"),
+    "multi_line_one_late": ("Multi-line, one late", "Split / multi-line"),
+    "multi_line_one_cancelled": ("Multi-line, one cancelled", "Cancellations"),
+    "partial_return": ("Partial return", "Returns"),
+    "full_return": ("Full return", "Returns"),
+    "not_due_unshipped": ("Not due, unshipped", "Snapshot cutoff"),
+    "not_due_early_full": ("Early full, not due", "Snapshot cutoff"),
+    "future_shipment_excluded": ("Future delivery excluded", "Snapshot cutoff"),
+    "due_today_full": ("Due today, full", "Delivery timing"),
+    "future_return_excluded": ("Future return excluded", "Returns"),
+}

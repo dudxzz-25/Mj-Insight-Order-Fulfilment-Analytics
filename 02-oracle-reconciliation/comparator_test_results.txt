@@ -1,0 +1,21 @@
+test_blank_ratio_mismatch (test_compare_exports.ComparatorTests.test_blank_ratio_mismatch) ... ok
+test_dupe_key (test_compare_exports.ComparatorTests.test_dupe_key) ... ok
+test_fractional_integer (test_compare_exports.ComparatorTests.test_fractional_integer) ... ok
+test_identical (test_compare_exports.ComparatorTests.test_identical) ... ok
+test_missing_key (test_compare_exports.ComparatorTests.test_missing_key) ... ok
+test_out_of_range (test_compare_exports.ComparatorTests.test_out_of_range) ... ok
+test_wrong_quantity (test_compare_exports.ComparatorTests.test_wrong_quantity) ... ok
+test_wrong_scenario (test_compare_exports.ComparatorTests.test_wrong_scenario) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.048s
+
+OK
+test: 1800 checks; 1 failures
+test: 200 scenario identity checks; 0 failures
+test: 1800 checks; 0 failures
+test: 200 scenario identity checks; 0 failures
+test: 1800 checks; 1 failures
+test: 200 scenario identity checks; 0 failures
+test: 1800 checks; 0 failures
+test: 200 scenario identity checks; 1 failures

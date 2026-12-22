@@ -30,7 +30,7 @@ All 200 order IDs and scenario names match across the three sources. The nine me
 5. Open [MJ_Insight.pbix](../01-order-fulfilment/MJ_Insight.pbix) in Power BI Desktop. Clear filters and run [measure_query.dax](measure_query.dax) in DAX query view. Save the result as `dax_actual.csv` with the same CSV conventions. Export every row, not a visual's formatted display values.
 6. Run the comparator from this directory (Python 3, standard library only):
    `python compare_exports.py oracle_actual.csv dax_actual.csv --out reconciliation.csv`
-   It rejects missing, duplicate or unexpected order IDs and compares all nine measures order by order, using strict null handling and an absolute numeric tolerance of 1e-8. It performs three sets of 1,800 checks (Oracle vs fixture, DAX vs fixture, Oracle vs DAX); a nonzero exit status indicates a discrepancy. Preserve the exports, output audit and database version as evidence.
+   It rejects missing, duplicate or unexpected order IDs and compares all nine measures order by order, using exact integer comparisons, strict null handling and a ratio-only absolute numeric tolerance of 1e-8. It performs three sets of 1,800 checks (Oracle vs fixture, DAX vs fixture, Oracle vs DAX); a nonzero exit status indicates a discrepancy. Preserve the exports, output audit and database version as evidence.
 
 ## Controls for a real ERP
 
@@ -61,3 +61,6 @@ The two synthetic examples above are not professional experience. [Two anonymize
 
 Reference: [Oracle SQL date literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html).
 
+
+## QA hardening
+The comparator now rejects wrong scenario identities, malformed count metrics, duplicate/missing keys and invalid ratios. Eight regression tests passed. In addition to the unchanged 5,400 metric comparisons, [scenario_identity.csv](scenario_identity.csv) records 600 scenario identity comparisons (all passed). This is metadata coverage, not an additional 600 independent scenarios. See [test log](comparator_test_results.txt).

@@ -95,3 +95,5 @@ The proposed latency target is an acceptance discussion, not a measured outcome.
 - [Databricks query history system table](https://docs.databricks.com/gcp/en/admin/system-tables/query-history)
 - [Databricks SQL warehouse settings for BI workloads](https://docs.databricks.com/aws/en/compute/sql-warehouse/bi-workload-settings)
 - [Databricks liquid clustering](https://docs.databricks.com/aws/en/tables/clustering)
+
+[Decision tree](DECISION_TREE.md) maps observable bottlenecks to the first experiment and explicit verification gates. It complements the SQL templates and prevents premature warehouse resizing.

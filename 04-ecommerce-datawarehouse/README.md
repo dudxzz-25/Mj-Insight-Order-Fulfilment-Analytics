@@ -87,7 +87,7 @@ For Windows PowerShell use `$env:MJ_DEMO_RAW = "C:\path\to\data\raw"` before uni
 
 ## 5. Test evidence and numerical reconciliation
 
-**19 integration tests passed**, with the optional full-source fixture included. The suite covers daily updates, same-key stability, replay and conflicting replay, gap detection, atomic rollback, identical retry after injected failure, missing dependencies, invalid discount, deletion/reinstatement, effective date boundary, late facts, retroactive dimension correction, complete calendar coverage and FK checks, compatibility view, and audit metadata.
+**23 integration tests passed**, with the optional full-source fixture included. The suite covers daily updates, same-key stability, replay and conflicting replay, gap detection, atomic rollback, identical retry after injected failure, missing dependencies, invalid discount, deletion/reinstatement, effective date boundary, late facts, retroactive dimension correction, complete calendar coverage and FK checks, compatibility view, and audit metadata.
 
 | Control total | Original demo | Incremental reference |
 |---|---:|---:|
@@ -114,3 +114,8 @@ The net one-cent difference is real and explicitly reconciled: the original roun
 | Acceptance | No duplicate business keys, no SCD overlap, no orphan facts, source reconciliation at detail and aggregate grain, approved rounding, successful recovery and SLA agreed with owners |
 
 The prototype proves correctness of key incremental patterns in a local controlled environment. It does not constitute production deployment, live ERP CDC integration, tested large-scale concurrency or operational SLA. Those are release gates, not assumed achievements.
+
+## QA improvements: repeated and future customer changes
+A source assertion table retains each effective-date full image, including identical attributes, while the materialized SCD2 dimension collapses adjacent equal name/state intervals. This avoids redundant versions without discarding information needed by a later retroactive correction. If historical corrections merge versions, the retained interval keeps its existing surrogate where possible; re-key dependent facts transactionally before retiring redundant versions. Existing source assertions, transactional event hashes, and checkpoint semantics remain intact.
+
+The current-customer view selects the interval valid on the current UTC calendar date, rather than merely the last open-ended interval; a scheduled future move therefore does not appear early. Historical reports should use an explicitly provided reporting as-of date and half-open interval instead. Four additional integration tests passed: no-op assertion, retroactive restoration of a previously redundant boundary, future-dated move, and correction merging/re-keying. The fixture gross/net totals and rounding reconciliation are unchanged. Existing reference databases from the earlier schema deliberately require fresh replay from the original immutable events; this is not a production in-place migration.

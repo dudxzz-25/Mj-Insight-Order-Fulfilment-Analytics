@@ -1,0 +1,19 @@
+Snapshot: 2026-12-20
+Orders: 200
+Scenarios: 20
+Reference engine: SQLite
+Metric comparisons: 1800
+Failures: 0
+DAX export comparisons: 1800; failures: 0
+
+Portfolio totals:
+OrderedQuantity: 11000
+CancelledQuantity: 1045
+ShippedQuantity: 7920
+OpenQuantity: 2035
+ReturnedQuantity: 715
+EligibleOrders: 170
+OTIFOrders: 100
+FillRate: 0.79558011
+OTIFRate: 0.58823529
+

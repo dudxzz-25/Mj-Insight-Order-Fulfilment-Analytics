@@ -106,6 +106,24 @@ class IncrementalTests(unittest.TestCase):
         load(self.db,[customer(4,"2025-02-03","RJ")])
         self.assertEqual(self.state(10),"RJ")
         self.assertEqual(self.query("SELECT COUNT(*) FROM dim_customer WHERE effective_to IS NULL"),[(1,)])
+    def test_unchanged_assertion_does_not_create_version(self):
+        load(self.db,[customer(4,"2025-04-01","SP")])
+        self.assertEqual(self.query("SELECT COUNT(*) FROM dim_customer"),[(1,)])
+        self.assertEqual(self.query("SELECT COUNT(*) FROM customer_assertion"),[(2,)])
+        self.assertEqual(self.checkpoint(),4)
+    def test_retroactive_event_restores_redundant_boundary(self):
+        load(self.db,[customer(4,"2025-04-01","SP"),sale(5,11,"2025-04-10"),customer(6,"2025-03-01","RJ"),sale(7,12,"2025-03-10")])
+        self.assertEqual((self.state(10),self.state(11),self.state(12)),("SP","SP","RJ"))
+        self.assertEqual(self.query("SELECT state FROM dim_customer ORDER BY effective_from"),[("SP",),("RJ",),("SP",)])
+    def test_future_move_not_current(self):
+        load(self.db,[customer(4,"2099-01-01","RJ")])
+        self.assertEqual(self.query("SELECT state FROM customer_current"),[("SP",)])
+        self.assertEqual(self.query("SELECT state FROM dim_customer WHERE effective_to IS NULL"),[("RJ",)])
+    def test_same_value_correction_merges_and_rekeys(self):
+        load(self.db,[customer(4,"2025-03-01","RJ"),sale(5,11,"2025-03-10"),customer(6,"2025-03-01","SP")])
+        self.assertEqual(self.query("SELECT COUNT(*) FROM dim_customer"),[(1,)])
+        self.assertEqual(self.state(11),"SP")
+        self.assertEqual(self.query("PRAGMA foreign_key_check"),[])
     def test_source_event_and_batch_audit(self):
         load(self.db,[sale(4,11),sale(5,12)])
         self.assertEqual(self.query("SELECT COUNT(*) FROM etl_event"),[(5,)])

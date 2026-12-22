@@ -1,0 +1,34 @@
+Scenario family: ALL
+Order Count: 200
+OrderedQuantity: 11000
+ShippedQuantity: 7920
+OpenQuantity: 2035
+CancelledQuantity: 1045
+ReturnedQuantity: 715
+EligibleOrders: 170
+OTIFOrders: 100
+FillRate: 0.7955801104972375
+OTIFRate: 0.5882352941176471
+Net Commitment: 9955
+NetRetainedQuantity: 7205
+Cancellation Rate: 0.095
+Return Rate: 0.09027777777777778
+Open Quantity Rate: 0.20441988950276244
+Fully Fulfilled Orders: 140
+Partially Fulfilled Orders: 30
+Unshipped Orders: 20
+Fully Cancelled Orders: 10
+Orders With Cancellation: 40
+Orders With Return: 20
+Overdue Open Orders: 40
+Overdue Open Quantity: 1485
+Not Yet Due Open Quantity: 550
+OTIF Missed Orders: 70
+Late Fully Fulfilled Orders: 30
+Missed Incomplete Orders: 40
+Average Fulfilment Days: 13.428571428571429
+Active Orders: 190
+Full Fulfilment Rate: 0.7368421052631579
+Checks: 1800
+Passed Checks: 1800
+Failed Checks: 0

@@ -1,0 +1,15 @@
+EVALUATE
+ROW(
+    "OrderedQuantity", [OrderedQuantity],
+    "CancelledQuantity", [CancelledQuantity],
+    "ShippedQuantity", [ShippedQuantity],
+    "OpenQuantity", [OpenQuantity],
+    "ReturnedQuantity", [ReturnedQuantity],
+    "FillRate", [FillRate],
+    "EligibleOrders", [EligibleOrders],
+    "OTIFOrders", [OTIFOrders],
+    "OTIFRate", [OTIFRate],
+    "Checks", [Checks],
+    "Passed Checks", [Passed Checks],
+    "Failed Checks", [Failed Checks]
+)

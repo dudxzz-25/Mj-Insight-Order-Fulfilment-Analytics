@@ -2,7 +2,7 @@
 
 Technical assessment preparation for a Power BI delivery engagement. All data is fictional. No employer data, company names, credentials or customer information are included.
 
-**Status:** SQL reference checks executed successfully. A native Power BI project is included with embedded datasets, model measures and live DAX-to-fixture validation pages. The report definitions passed structural JSON-schema validation; opening, refresh and DAX execution in Desktop are still required. The SQL output must not be represented as actual DAX output.
+**Status:** SQLite reference, native Power BI Desktop DAX export, and native Oracle FreeSQL export reconciled on the synthetic 200-order fixture. The exact original Power BI files and screenshots are preserved; the reviewer can reproduce the refresh. Native results are documented in the repository reconciliation folder; reference SQL is not DAX execution.
 
 ## 1. Scope and business rules
 
@@ -79,11 +79,11 @@ The validator checks keys, referential coverage, date and quantity invariants, d
 | OTIF orders | 100 |
 | OTIF rate | 58.823529% |
 
-All **1,800 SQL reference metric checks** (200 × 9) passed. This is not yet a DAX-engine test result. The totals are ratios of aggregate numerators and denominators, not an average of the 200 individual order rates.
+All **1,800 SQL reference metric checks** (200 × 9) passed. Separately, the author-provided native Desktop DAX export matched the same fixture in all 1,800 cells. The totals are ratios of aggregate numerators and denominators, not an average of the 200 individual order rates.
 
 ## 4. Verify the included Power BI project
 
-Extract the full archive. Open `MJ_Insight.pbip` in a current Power BI Desktop version, retaining its sibling `.Report` and `.SemanticModel` directories. Select **Home > Refresh** to populate the model without external data connections. It includes six pages: Executive overview, Fulfilment analysis, Service level, Cancellations & returns, UAT requested metrics, and UAT supporting checks. The Expected table contains the separately authored fixture rows, and the Failed Checks measure compares all nine actual measure results against those fixtures one order at a time, including intentional blank results. The six pages use native Power BI visuals. A zero failure count after refresh and 1,800 passed checks must be confirmed by the reviewer.
+Extract the full archive. Open `MJ_Insight.pbip` in a current Power BI Desktop version, retaining its sibling `.Report` and `.SemanticModel` directories. Select **Home > Refresh** to populate the model without external data connections. It includes six pages: Executive overview, Fulfilment analysis, Service level, Cancellations & returns, UAT requested metrics, and UAT supporting checks. The Expected table contains the separately authored fixture rows, and the Failed Checks measure compares all nine actual measure results against those fixtures one order at a time, including intentional blank results. The six pages use native Power BI visuals. The author observed zero failures on the final Desktop report (1,000 primary and 800 supporting checks); the reviewer should independently reproduce this after refresh.
 
 For independent export, execute the saved query `MJ_Insight.SemanticModel/DAXQueries/Order level actual.dax` and compare against the fixtures using the validator below. The following manual-import approach is retained as a fallback or reproducibility exercise. The original DAX query files use query-scoped measures and can also be executed with the four raw tables.
 
@@ -100,10 +100,13 @@ For independent export, execute the saved query `MJ_Insight.SemanticModel/DAXQue
 5. Execute `dax/validate_totals.dax` separately and confirm the total values above (including the independently calculated fill/OTIF ratios). Capture actual query output and any corrections in the final test report.
 6. For report visuals, create permanent model measures from the expressions in `dax/measures.dax`; query-scoped definitions by themselves do not create permanent model measures. Format rates as percentages and quantities as whole numbers.
 
-The DAX queries are provided for validation, not claimed as tested in Power BI. At final review, record the Power BI version, actual results, test date and any discrepancies before publishing or sharing.
+The saved order-level Desktop query was executed and exported; other query variants and all additional operational measures are not claimed to have been individually verified natively. See the validation matrix and evidence links.
 
 ## 5. Acceptance evidence
 
-The first requested item includes a Power BI project and is ready for the revised Desktop execution stage. Before release, agree on the metric semantics, complete DAX validation, and review the public repository contents for confidentiality and reproducibility. Use the test CSVs to support user acceptance testing, and provide a clearly labelled actual-versus-expected table generated from the real semantic model.
+The first requested item includes the validated synthetic Power BI project. Before a client production release, agree on metric semantics, repeat UAT in the client environment, and review confidentiality and reproducibility. Use the test CSVs to support user acceptance testing, and provide a clearly labelled actual-versus-expected table generated from the real semantic model.
 
 The SQL checks demonstrate independently computed reference values; they do not substitute for executing the DAX measures.
+
+## Reproduction and metric interpretation
+The six-page report is supplied as a PBIX and editable PBIP archive. The source archive includes generator and validator, operational reference, and query files; they are also listed in the item folder for easier review. The global failure card covers nine metrics; the two UAT detail pages deliberately split five primary (1,000) and four supporting (800) checks. Visual colors denote the metric category (delivery/remaining/exception), not SLA achievement; no service target is defined in this synthetic fixture. For a client report use a neutral service-rate card until an approved benchmark exists, then conditional format against that benchmark. Desktop revalidation is required before replacing the preserved PBIX with a visual revision.

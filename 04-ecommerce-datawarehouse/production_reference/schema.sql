@@ -19,8 +19,16 @@ CREATE TABLE IF NOT EXISTS etl_batch (
   net_cents_after INTEGER NOT NULL,
   committed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS customer_assertion (
+  customer_id INTEGER NOT NULL,
+  effective_from TEXT NOT NULL,
+  customer_name TEXT NOT NULL,
+  state TEXT NOT NULL,
+  source_seq INTEGER NOT NULL,
+  PRIMARY KEY(customer_id,effective_from)
+);
 CREATE TABLE IF NOT EXISTS dim_customer (
-  customer_key INTEGER PRIMARY KEY,
+  customer_key INTEGER PRIMARY KEY AUTOINCREMENT,
   customer_id INTEGER NOT NULL,
   customer_name TEXT NOT NULL,
   state TEXT NOT NULL,
@@ -79,4 +87,5 @@ SELECT sale_key,sale_id,customer_key,product_key,date_key,channel_key,quantity,
        unit_price_cents/100.0 AS unit_price,discount_bps/10000.0 AS discount_pct,
        gross_cents/100.0 AS gross_amount,net_cents/100.0 AS net_amount
 FROM active_sales;
-CREATE VIEW IF NOT EXISTS customer_current AS SELECT * FROM dim_customer WHERE effective_to IS NULL;
+CREATE VIEW IF NOT EXISTS customer_current AS SELECT * FROM dim_customer
+WHERE effective_from<=date('now') AND (effective_to IS NULL OR effective_to>date('now'));

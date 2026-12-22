@@ -1,0 +1,57 @@
+// Proposed replacement for relationships.tmdl in a COPY of the Retail PBIP.
+// Not applied to the original portfolio model or validated in Power BI Desktop.
+relationship Rel_fVendas_Data
+	fromColumn: fVendas.Data
+	toColumn: dCalendario.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_dClientes_fVendas
+	fromColumn: fVendas.ClienteID
+	toColumn: dClientes.ClienteID
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_dProdutos_fVendas
+	fromColumn: fVendas.ProdutoID
+	toColumn: dProdutos.ProdutoID
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_dLojas_fVendas
+	fromColumn: fVendas.LojaID
+	toColumn: dLojas.LojaID
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_dCanal_fVendas
+	fromColumn: fVendas.CanalID
+	toColumn: dCanal.CanalID
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_fMetas_Data
+	fromColumn: fMetas.Data
+	toColumn: dCalendario.Date
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true
+
+relationship Rel_dLojas_fMetas
+	fromColumn: fMetas.LojaID
+	toColumn: dLojas.LojaID
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+	isActive: true

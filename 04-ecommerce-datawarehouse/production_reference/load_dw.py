@@ -39,6 +39,11 @@ def payload_hash(event):
 
 def init(db):
     with sqlite3.connect(db) as conn:
+        # An older demo database did not preserve redundant assertions. Rebuild it
+        # from the original immutable stream rather than guessing lost history.
+        tables={r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "dim_customer" in tables and "customer_assertion" not in tables:
+            raise ValueError("Legacy reference schema: replay the original events into a fresh database")
         conn.executescript(SCHEMA.read_text())
 
 def ensure_date(conn, sale_date):
@@ -69,28 +74,46 @@ def customer_key(conn, customer_id, sale_date):
 def customer_event(conn, e):
     cid = integer(e["customer_id"])
     effective = day(e["effective_from"])
+    if effective >= "9999-12-31": raise ValueError("Unsupported effective boundary")
     name, state = text(e["customer_name"]), text(e["state"])
     old_facts = conn.execute("""SELECT f.sale_id,d.full_date FROM fact_sales f
       JOIN dim_customer c ON c.customer_key=f.customer_key
       JOIN dim_date d ON d.date_key=f.date_key WHERE c.customer_id=?""",(cid,)).fetchall()
-    # Keep a stable surrogate for a correction at an existing effective boundary.
-    existing = conn.execute("SELECT customer_key FROM dim_customer WHERE customer_id=? AND effective_from=?",
-                            (cid,effective)).fetchone()
-    if existing:
-        conn.execute("UPDATE dim_customer SET customer_name=?,state=?,source_seq=? WHERE customer_key=?",
-                     (name,state,e["seq"],existing[0]))
-    else:
-        following = conn.execute("SELECT MIN(effective_from) FROM dim_customer WHERE customer_id=? AND effective_from>?",
-                                 (cid,effective)).fetchone()[0]
-        # Close predecessor first so one-open-version constraint remains valid.
-        conn.execute("""UPDATE dim_customer SET effective_to=? WHERE customer_id=? AND effective_from<?
-          AND (effective_to IS NULL OR effective_to>?)""",(effective,cid,effective,effective))
-        conn.execute("""INSERT INTO dim_customer(customer_id,customer_name,state,effective_from,effective_to,source_seq)
-          VALUES (?,?,?,?,?,?)""",(cid,name,state,effective,following,e["seq"]))
-    # Late customer changes can change the correct historical FK of already-loaded facts.
+    # Preserve assertions, even repeated attributes: a later retroactive correction
+    # may make an apparently redundant boundary important. Only materialize changes.
+    conn.execute("""INSERT INTO customer_assertion VALUES (?,?,?,?,?)
+      ON CONFLICT(customer_id,effective_from) DO UPDATE SET
+      customer_name=excluded.customer_name,state=excluded.state,source_seq=excluded.source_seq""",
+      (cid,effective,name,state,e["seq"]))
+    assertions=conn.execute("""SELECT effective_from,customer_name,state,source_seq
+      FROM customer_assertion WHERE customer_id=? ORDER BY effective_from""",(cid,)).fetchall()
+    desired=[]
+    for row in assertions:
+        if not desired or row[1:3]!=desired[-1][1:3]:
+            desired.append(row)
+    existing=dict(conn.execute("SELECT effective_from,customer_key FROM dim_customer WHERE customer_id=?",(cid,)))
+    # Temporarily close existing open version(s) inside the uncommitted transaction.
+    conn.execute("""UPDATE dim_customer SET effective_to=date(effective_from,'+1 day')
+      WHERE customer_id=? AND effective_to IS NULL""",(cid,))
+    materialized=[]
+    for i,(start,n,st,seq) in enumerate(desired):
+        end=desired[i+1][0] if i+1<len(desired) else None
+        if start in existing:
+            key=existing.pop(start)
+            conn.execute("UPDATE dim_customer SET customer_name=?,state=?,effective_to=?,source_seq=? WHERE customer_key=?",
+                         (n,st,end,seq,key))
+        else:
+            cur=conn.execute("""INSERT INTO dim_customer(customer_id,customer_name,state,effective_from,effective_to,source_seq)
+              VALUES (?,?,?,?,?,?)""",(cid,n,st,start,end,seq))
+            key=cur.lastrowid
+        materialized.append((start,end,key))
+    # Resolve directly against the desired intervals, not obsolete versions.
     for sale_id,sale_date in old_facts:
-        key = customer_key(conn,cid,sale_date)
-        conn.execute("UPDATE fact_sales SET customer_key=? WHERE sale_id=? AND customer_key<>?",(key,sale_id,key))
+        keys=[key for start,end,key in materialized if start<=sale_date and (end is None or sale_date<end)]
+        if len(keys)!=1: raise ValueError(f"Missing or overlapping customer history: {cid} at {sale_date}")
+        conn.execute("UPDATE fact_sales SET customer_key=? WHERE sale_id=? AND customer_key<>?",(keys[0],sale_id,keys[0]))
+    for key in existing.values():
+        conn.execute("DELETE FROM dim_customer WHERE customer_key=?",(key,))
 
 def product_event(conn,e):
     conn.execute("""INSERT INTO dim_product(product_id,product_name,category,source_seq) VALUES (?,?,?,?)

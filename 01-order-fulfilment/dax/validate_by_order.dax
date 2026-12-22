@@ -1,0 +1,118 @@
+// Query-scoped measures. Import the four CSVs and establish the documented relationships.
+// Snapshot: end of 2026-12-20; all dates have day granularity.
+DEFINE
+    MEASURE Orders[OrderedQuantity] = SUM(OrderLines[OrderedQty])
+
+    MEASURE Orders[CancelledQuantity] =
+        COALESCE(
+            CALCULATE(
+                SUM(OrderLines[CancelledQty]),
+                KEEPFILTERS(NOT ISBLANK(OrderLines[CancellationDate])),
+                KEEPFILTERS(OrderLines[CancellationDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+    MEASURE Orders[ShippedQuantity] =
+        COALESCE(
+            CALCULATE(
+                SUM(Shipments[Quantity]),
+                KEEPFILTERS(Shipments[DeliveredDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+    MEASURE Orders[OpenQuantity] =
+        SUMX(
+            OrderLines,
+            MAX(
+                0,
+                CALCULATE([OrderedQuantity])
+                    - CALCULATE([CancelledQuantity])
+                    - CALCULATE([ShippedQuantity])
+            )
+        )
+
+    MEASURE Orders[ReturnedQuantity] =
+        COALESCE(
+            CALCULATE(
+                SUM(Returns[Quantity]),
+                KEEPFILTERS(Returns[ReturnDate] <= DATE(2026, 12, 20))
+            ),
+            0
+        )
+
+    MEASURE Orders[FillRate] =
+        DIVIDE([ShippedQuantity], [OrderedQuantity] - [CancelledQuantity])
+
+    MEASURE Orders[OnTimeShippedQuantity] =
+        SUMX(
+            OrderLines,
+            VAR DueDate = RELATED(Orders[PromisedDate])
+            VAR EffectiveDeadline = MIN(DueDate, DATE(2026, 12, 20))
+            RETURN
+                COALESCE(
+                    CALCULATE(
+                        SUM(Shipments[Quantity]),
+                        KEEPFILTERS(Shipments[DeliveredDate] <= EffectiveDeadline)
+                    ),
+                    0
+                )
+        )
+
+    // Only orders due as of the snapshot with a nonzero net commitment.
+    MEASURE Orders[EligibleOrders] =
+        SUMX(
+            VALUES(Orders[OrderID]),
+            VAR DueDate = CALCULATE(MAX(Orders[PromisedDate]))
+            VAR NetCommitment = CALCULATE([OrderedQuantity] - [CancelledQuantity])
+            RETURN IF(DueDate <= DATE(2026, 12, 20) && NetCommitment > 0, 1, 0)
+        )
+
+    // Every remaining line must reach its commitment by the promised date.
+    // An order with one deficient line fails, even if another line is complete.
+    MEASURE Orders[OTIFOrders] =
+        SUMX(
+            VALUES(Orders[OrderID]),
+            VAR Eligible = CALCULATE([EligibleOrders])
+            VAR FailedLines =
+                SUMX(
+                    CALCULATETABLE(OrderLines),
+                    VAR NetLineQty = CALCULATE([OrderedQuantity] - [CancelledQuantity])
+                    VAR OnTimeQty = CALCULATE([OnTimeShippedQuantity])
+                    RETURN IF(OnTimeQty < NetLineQty, 1, 0)
+                )
+            RETURN IF(Eligible = 1 && FailedLines = 0, 1, 0)
+        )
+
+    MEASURE Orders[OTIFRate] = DIVIDE([OTIFOrders], [EligibleOrders])
+
+    MEASURE Orders[NetRetainedQuantity] = [ShippedQuantity] - [ReturnedQuantity]
+
+EVALUATE
+    SELECTCOLUMNS(
+        ADDCOLUMNS(
+            SUMMARIZE(Orders, Orders[OrderID], Orders[Scenario]),
+            "_ordered", [OrderedQuantity],
+            "_cancelled", [CancelledQuantity],
+            "_shipped", [ShippedQuantity],
+            "_open", [OpenQuantity],
+            "_returned", [ReturnedQuantity],
+            "_fill", [FillRate],
+            "_eligible", [EligibleOrders],
+            "_otif", [OTIFOrders],
+            "_otifrate", [OTIFRate]
+        ),
+        "OrderID", Orders[OrderID],
+        "Scenario", Orders[Scenario],
+        "OrderedQuantity", [_ordered],
+        "CancelledQuantity", [_cancelled],
+        "ShippedQuantity", [_shipped],
+        "OpenQuantity", [_open],
+        "ReturnedQuantity", [_returned],
+        "FillRate", [_fill],
+        "EligibleOrders", [_eligible],
+        "OTIFOrders", [_otif],
+        "OTIFRate", [_otifrate]
+    )
+ORDER BY [OrderID]

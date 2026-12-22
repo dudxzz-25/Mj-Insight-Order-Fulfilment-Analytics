@@ -61,7 +61,8 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 | Oracle CSV vs independent fixture | 1,800 / 1,800 passed |
 | DAX CSV vs independent fixture | 1,800 / 1,800 passed |
 | Direct Oracle CSV vs Power BI DAX CSV | 1,800 / 1,800 passed |
-| Combined pairwise audit | 5,400 / 5,400 passed (zero failures) |
+| Combined pairwise metric audit | 5,400 / 5,400 passed (zero failures) |
+| Scenario identity comparison | 600 / 600 passed, in addition to metric checks |
 | Two real professional discrepancy examples | [Anonymized draft from historical project records](02-oracle-reconciliation/PROFESSIONAL_CASES.md); author review before submission |
 
 ## 03 — Retail Sales Analytics technical review
@@ -72,7 +73,7 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 [Technical answer and implementation](04-ecommerce-datawarehouse/README.md) · [Executable incremental reference](04-ecommerce-datawarehouse/production_reference/) · [Test results](04-ecommerce-datawarehouse/test_results.txt).
 
-19 local integration tests passed, including the original 1,800-sale synthetic fixture, incremental upserts, immutable replay, transactional rollback, SCD Type 2 geographic history and late-arriving sales. The original demo and reference gross amounts agree; the one-cent net rounding difference is individually reconciled and requires an approved production policy. No live CDC integration or production deployment is claimed.
+23 local integration tests passed, including the original 1,800-sale synthetic fixture, incremental upserts, immutable replay, transactional rollback, SCD Type 2 geographic history and late-arriving sales. The original demo and reference gross amounts agree; the one-cent net rounding difference is individually reconciled and requires an approved production policy. No live CDC integration or production deployment is claimed.
 
 ## 05 — Power BI source migration
 
@@ -93,3 +94,9 @@ Covers model/report, DAX, Databricks SQL, refresh, retention and cost. Six evalu
 Proposed five business days, 30 estimated hours (6 hours/day), USD 1,050 fixed price for a bounded pilot, subject to mutual agreement.
 
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.
+
+## Final QA and reviewer handoff
+
+[QA execution log](QA_TEST_RESULTS.txt) · [Offline QA runner](run_qa.py). The regression suite now includes 8 comparator tests, 6 Retail reference tests, 23 Data Warehouse tests (including original synthetic snapshot), 6 migration tests and 6 benchmark evaluator tests. The 5,400 metric and 600 scenario comparisons, 4,708 migration comparisons and local tests all passed. The original Power BI report and semantic model remain unchanged; the editable archive has updated explanatory documentation. [Retail Desktop gate](03-retail-sales-analytics/DESKTOP_ACCEPTANCE.md) remains pending, as does author review of the anonymized historical examples. [Private pilot proposal PDF](07-paid-pilot/Pilot_Proposal.pdf) summarizes the agreed USD 1,050 proposal. No client submission or production deployment has occurred.
+
+Run `python run_qa.py` from this repository. It uses only Python's standard library; the full original ecommerce fixture test is optional unless MJ_DEMO_RAW points to the original generated raw directory. The published captured run includes that fixture. The GitHub workflow runs the local suite without client connections; check its actual status rather than treating configuration as a passing CI run.

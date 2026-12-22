@@ -58,3 +58,5 @@ For the fulfilment pilot, acceptance requires the five agreed primary metrics to
 The [Order Fulfilment UAT dashboard](../01-order-fulfilment/MODEL_AND_TEST_RULES.md) and [Oracle-to-DAX reconciliation](../02-oracle-reconciliation/README.md) illustrate my approach. The synthetic dataset includes 200 orders and 20 deliberately designed scenarios, with a 1,800-check native Power BI test and 1,800-check independent native Oracle comparison. The prior three pairwise comparisons yielded 5,400 matching checks (not 5,400 unique business scenarios).
 
 This proposal is independent of the existing demonstration; the client pilot begins only after scope and commercial terms are accepted.
+
+[Executive commercial proposal (PDF)](Pilot_Proposal.pdf) is a one-page companion suitable for a private email attachment. The full scope, exclusions and commercial qualifications in this document remain authoritative; the PDF is a summary, not a signed work order.
