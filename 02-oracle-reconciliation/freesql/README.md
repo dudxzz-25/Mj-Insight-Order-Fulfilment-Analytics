@@ -42,4 +42,4 @@ Evidence: [native Oracle CSV](oracle_actual.csv) and [offline audit against the 
 
 ## Scope and limitations
 
-Nine business measures were validated (five requested plus four supporting). This is not a claim that all 55 DAX measures were individually reconciled, nor a connection to an actual ERP. Power BI screenshots previously demonstrated 1,800 passing checks; direct Oracle-vs-live-DAX CSV reconciliation is still pending the author's DAX query export. The original persistent-table setup scripts are not yet executed in an authenticated schema.
+Nine business measures were validated (five requested plus four supporting). This is not a claim that all 55 DAX measures were individually reconciled, nor a connection to an actual ERP. Power BI screenshots demonstrated 1,800 passing checks; the author subsequently provided the actual DAX query results. [Direct Oracle-vs-DAX and fixture reconciliation](../reconciliation.csv) passed all 5,400 pairwise checks. The original persistent-table setup scripts are not yet executed in an authenticated schema.

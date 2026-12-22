@@ -1,10 +1,25 @@
 # Oracle ERP-to-DAX reconciliation
 
-**Status: native Oracle FreeSQL 26ai read-only reconciliation passed (1,800/1,800); direct DAX CSV comparison pending.** The fixture contains 200 fictional orders across 20 scenarios. No live ERP connection or employer data is required.
+**Status: native Oracle FreeSQL 26ai and Power BI Desktop DAX export reconciled successfully: 5,400 of 5,400 pairwise checks passed.** The fixture contains 200 fictional orders across 20 scenarios. No live ERP connection or employer data is required.
 
 ## Browser validation completed
 
 On 22 December 2026, the same 200 order fixture was reconstructed in read-only Oracle SQL CTEs, verified against the original CSV data, executed in Oracle FreeSQL 26ai, and exported. All nine metrics matched the independent fixture. See [execution evidence and SQL](freesql/README.md). Table/view creation scripts below remain unexecuted; the browser validation did not require an account or permanent objects.
+
+## Export-to-export validation completed
+
+On 22 December 2026 the author ran the saved order-level DAX query in Power BI Desktop and provided its complete tab-separated result (200 rows, 11 columns). It was transcribed to [dax_actual.csv](dax_actual.csv), changing only the delimiter. Original headers, numerical values, and blank values were preserved. The Oracle CSV was captured directly from Oracle FreeSQL. Neither actual result was generated from the expected fixture.
+
+| Pairwise comparison | Passed | Failed |
+|---|---:|---:|
+| Oracle vs independent fixture | 1,800 | 0 |
+| DAX vs independent fixture | 1,800 | 0 |
+| Oracle vs DAX | 1,800 | 0 |
+| Total | 5,400 | 0 |
+
+All 200 order IDs and scenario names match across the three sources. The nine metrics were tested per order, including 10 blank FillRate values and 30 blank OTIFRate values. These are three comparisons of the same 1,800 metric values, not 5,400 distinct business scenarios. The full [reconciliation audit](reconciliation.csv) is reproducible using:
+
+`python compare_exports.py freesql/oracle_actual.csv dax_actual.csv --out reconciliation.csv`
 
 ## Reproduce the comparison in a personal Oracle schema
 
@@ -41,7 +56,8 @@ Two actual professional examples are still to be confirmed by the project author
 - Oracle-style reconciliation logic: 1,800 checks passed in a SQLite compatibility smoke test (date literals adapted, GREATEST supplied, fractional constants handled as decimal division). This does not validate Oracle execution or connectivity.
 - Comparator smoke test with reference export as both inputs: passed; not evidence of actual DAX or Oracle CSV exports.
 - Native Oracle FreeSQL read-only run: 1,800/1,800 passed; actual Oracle CSV independently reconciled against the fixture (1,800/1,800 passed).
-- Persistent Oracle table/view setup and direct Oracle CSV vs DAX CSV: pending.
+- Direct Oracle CSV vs DAX CSV and DAX CSV vs fixture: 1,800/1,800 passed each; combined 5,400/5,400 across the three pairwise comparisons.
+- Persistent Oracle table/view setup: not executed; the read-only FreeSQL route is sufficient to reproduce the native validation.
 
 Reference: [Oracle SQL date literals](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Literals.html).
 

@@ -26,7 +26,7 @@ Six interactive report pages:
 | Failed checks | 0 |
 | Pass rate | 100% |
 
-Observed in Power BI Desktop screenshots. Five primary measures: ordered, shipped and open quantities, fill rate and OTIF. Four supporting checks: cancellations, returns, eligibility and OTIF flags.
+Observed in Power BI Desktop screenshots and independently confirmed using the author-provided DAX query result export. Five primary measures: ordered, shipped and open quantities, fill rate and OTIF. Four supporting checks: cancellations, returns, eligibility and OTIF flags.
 
 | Operational snapshot | Value |
 |---|---:|
@@ -48,6 +48,8 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 
 **Native Oracle FreeSQL 26ai validation completed on 22 December 2026:** 200 orders, 1,800 checks, zero failures. [Reproducible browser SQL and exported evidence](02-oracle-reconciliation/freesql/README.md).
 
+[DAX query results (CSV)](02-oracle-reconciliation/dax_actual.csv) · [Complete three-way audit](02-oracle-reconciliation/reconciliation.csv)
+
 [Reproduce the reconciliation](02-oracle-reconciliation/README.md) using a dedicated personal Oracle sandbox, the same synthetic data, SQL queries, a live DAX query and a Python CSV comparator.
 
 | Evidence | Status |
@@ -57,7 +59,9 @@ Fill rate uses net commitment as denominator; 100 of 170 eligible orders met OTI
 | Oracle SQL and DAX queries | Prepared |
 | Native Oracle FreeSQL 26ai read-only reconciliation | 1,800 / 1,800 passed |
 | Oracle CSV vs independent fixture | 1,800 / 1,800 passed |
-| Direct Oracle CSV vs Power BI DAX CSV | Pending DAX export |
+| DAX CSV vs independent fixture | 1,800 / 1,800 passed |
+| Direct Oracle CSV vs Power BI DAX CSV | 1,800 / 1,800 passed |
+| Combined pairwise audit | 5,400 / 5,400 passed (zero failures) |
 | Two real professional discrepancy examples | Pending author confirmation |
 
 No employer or real customer data is included. This repository is private. All operational figures are synthetic test scenarios, not actual business performance.
