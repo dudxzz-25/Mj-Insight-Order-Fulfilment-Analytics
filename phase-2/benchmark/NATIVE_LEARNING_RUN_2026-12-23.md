@@ -1,0 +1,68 @@
+# Native SQL Warehouse — synthetic learning run (2026-12-23)
+
+## Scope and provenance
+
+This is an independently executed **personal learning experiment** on Databricks Free Edition, not a commercial deployment or a substitute for an authorized paid/enterprise workspace. All input rows were generated from numeric IDs; no client/employer data was used. No paid resources were activated. The benchmark uses the Phase 2 SQL design with a dedicated namespace, `workspace.mj_review_benchmark_20261223`, and DBSQL 2026.49 Serverless Starter Warehouse (2X-Small, serverless).
+
+The SQL Editor's execution performance panel was inspected directly, including query details for the two final 365-day queries. Setup ran at 15:39 GMT-03; timed workloads at 15:40 GMT-03. This is native engine evidence; the separately published SQLite run stays explicitly local. Free Edition is intended for personal learning: a customer/production acceptance run must be performed in an appropriately licensed workspace.
+
+## Data preparation and exact reconciliation
+
+| Check | Detail fact | Daily aggregate |
+|---|---:|---:|
+| Physical rows | 10,000,000 | 58,400 |
+| Quantity | 39,991,675 | 39,991,675 |
+| Net amount (integer cents) | 501,788,267,598 | 501,788,267,598 |
+| Workload/store/category result groups | 480 | 480 |
+
+Seven native setup statements finished successfully (batch runtime shown as 12.296 s). Both source tables are Delta CTAS. The two-way `EXCEPT ALL` on workload, store, category, quantity and net cents returned **0 differing rows**. This validates 960 measure values over 480 keyed groups at the three window grains, without a floating-point tolerance. No claim of equivalence outside the specified workload.
+
+## Controlled benchmark
+
+Same warehouse, result-cache setting `SET use_cached_result = false`, three fixed windows (14, 90, and 365 days), six variants each run once for warm-up and five measured times, alternating raw/aggregate execution order. Every variant groups by store/category and returns 160 rows. A constant `run_tag` differentiates each statement. In total, 36 SELECTs plus one SET completed successfully (editor batch runtime 16.687 s; **not** used as individual duration).
+
+The following values are per-statement wall-clock durations (milliseconds), read from the native execution performance panel; warm-up is excluded from medians.
+
+| Window | Variant | Warm-up | R1 | R2 | R3 | R4 | R5 | Median | Rows read | Bytes read | Tasks |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14 days | Detail | 645 | 393 | 434 | 367 | 1067 | 442 | 434 | 383,934 | 48.33 MB | 9 |
+| 14 days | Aggregate | 485 | 335 | 343 | 496 | 312 | 316 | 335 | 2,240 | 357.01 KB | 1 |
+| 90 days | Detail | 502 | 413 | 434 | 368 | 346 | 451 | 413 | 2,466,762 | 48.33 MB | 9 |
+| 90 days | Aggregate | 367 | 363 | 330 | 312 | 304 | 406 | 330 | 14,400 | 357.01 KB | 1 |
+| 365 days | Detail | 398 | 456 | 409 | 356 | 375 | 407 | 407 | 10,000,000 | 48.33 MB | 9 |
+| 365 days | Aggregate | 346 | 644 | 298 | 365 | 310 | 304 | 310 | 58,400 | 357.01 KB | 1 |
+
+| Workload | Median wall-clock reduction | Speedup |
+|---|---:|---:|
+| 14 days | 22.81% | 1.30x |
+| 90 days | 20.10% | 1.25x |
+| 365 days | 23.83% | 1.31x |
+
+Rows physically materialized reduced by 99.416% (171.23x fewer). The displayed bytes read decreased by approximately 99.26% using decimal MB/KB display units; these are rounded UI values, not exact byte counts or monetary savings. Every query wrote 0 B. Some aggregate individual runs were slower than their paired raw run; medians, not best-case times, are reported. The full-year profiles both reported 100% bytes read from data cache despite disabling the result cache; these are **warm-data** timings, not cold-storage or general production SLA measurements.
+
+### Query profile comparison (365-day, R5)
+
+| Metric | Detail | Aggregate |
+|---|---:|---:|
+| Native statement ID | 01f1ff00-5aa1-1a82-86df-d150a10577ad | 01f1ff00-5aa1-1a81-8aba-ac7acb4db982 |
+| Total wall-clock | 407 ms | 304 ms |
+| Task total time | 204 ms | 4 ms |
+| Tasks time in Photon | 86% | 25% |
+| Result fetching by client | 34 ms | 92 ms |
+| Rows returned | 160 | 160 |
+| Files read | 8 | 1 |
+| Files pruned | 0 | 0 |
+| Bytes spilled | 0 | 0 |
+| Bytes read from cache | 100% | 100% |
+
+This supports the pre-aggregation approach for fixed daily/store/category grains. It does not establish performance for unrestricted detail drill-through; maintain the fact table for audit, reprocess affected daily aggregates on late changes, and compare refresh/maintenance cost as well as read cost.
+
+## System-table telemetry: observed, not fabricated
+
+`SHOW SCHEMAS IN system` exposed both `query` and `billing`. At 15:43 GMT-03 the initial one-hour queries returned zero tagged history rows and no billing rows. A second unfiltered diagnostic at 18:43:53.639 UTC returned **0 total history rows**, null newest timestamp, and 0 matches to the two known statement IDs. `system.billing.usage` likewise returned **0 total rows** and null newest timestamp. The tables were callable, but no populated usage records were visible. This may reflect edition limits, telemetry ingestion lag, or workspace visibility; none was independently proven. Consequently actual DBUs, usage attribution and currency cost are **not available**, not zero. No inferred cost saving is asserted. Query profile metrics above came from the native UI, not those empty system tables.
+
+A repeat in an authorized workspace with populated system tables is still required for the cost acceptance gate. Use the existing [telemetry SQL](telemetry.sql) and retain the raw exports, attributable warehouse usage and price validity windows. No client communication was sent.
+
+## Reproduction
+
+Use [warehouse_benchmark.sql](warehouse_benchmark.sql) in an isolated schema and run [six variants](RUNBOOK.md) with a single warm-up and five alternating pairs per window. To reproduce this run, use fixed IDs from `range(10000000)` and the exact xxhash64 expressions, select the same grains, set result caching off, and record native per-statement metrics by tag; distinguish result caching from file/data caching. This evidence does not supersede the original Phase 1 delivery.
