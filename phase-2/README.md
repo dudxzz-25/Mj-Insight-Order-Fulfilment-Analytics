@@ -1,0 +1,61 @@
+# MJ Insight technical review — Phase 2 (items 01–04)
+
+This branch adds a separate Phase 2 directory. Phase 1 files and main are preserved. All inputs are synthetic; no client data, employer records or credentials are included.
+
+| Item | Implementation | Executed evidence | Remaining acceptance gate |
+|---|---|---|---|
+| 01 Reusable QA kit | Config-driven CSV comparator, JSON/HTML client report; order fulfilment and retail profiles | 10 unit tests; 4,176 of 4,176 comparisons pass using separately captured native Phase 1 exports | Fresh engine execution only if specifically required |
+| 02 All measures | PBIP report/model inventory; independent reference, export DAX and QA config for all direct measures | 55 measures inspected, 49 displayed, 1 indirect, 5 not reachable; 207 scopes × 49 = 10,143 expected cells; 231 cross-checks to original reference; 5 unit tests | Execute new DAX export; only 9 measures have captured order-level native data from Phase 1 |
+| 03 Delta warehouse | Immutable Delta CDC ledger, SQL MERGE, SCD2 and late/deleted fact views; native 23-scenario parity runner | 10 offline contract tests and all 23 original SQLite tests passed again | Execute actual Spark/Delta parity in approved workspace; not a physical star-schema deployment or native Delta test yet |
+| 04 SQL warehouse benchmark | Native 10M fact CTAS, daily aggregate, six query variants, exact equivalence and telemetry SQL | Local 10M SQL analogue; 960 equivalence checks passed, 3 matched trials per workload | Run on SQL warehouse, export query profiles and actual available system-table usage/cost |
+
+## 01 — Reusable audit kit
+
+From the repository root (Python 3.10+ standard library):
+
+    python -m unittest discover -s phase-2/qa -v
+    python phase-2/qa/qa.py phase-2/qa/examples.json --out phase-2/qa/evidence
+
+One JSON config specifies independent expected/actual files, composite keys, per-metric field mapping, exact text or numeric comparison, absolute and relative tolerance, and blank handling. Supports Power BI bracketed headers, Oracle uppercase headers, decimal and fractional fixture values. Rejects duplicate, missing, unexpected or blank keys, malformed or empty CSVs, missing fields and non-finite numeric values. Null is not zero. Comparison failures return a non-zero exit status. Source files are hashed in the summary. No credentials accepted; first export model results independently, then compare. Outputs detailed CSVs, HTML summary, JSON counts/hashes. See [captured summary](qa/evidence/summary.json) and [HTML client report](qa/evidence/report.html).
+
+## 02 — Report measure coverage
+
+    python phase-2/measure-audit/build_audit.py
+    python -m unittest discover -s phase-2/measure-audit -v
+
+The script reads the existing PBIP archive's model.bim and structured report JSON, finds measure property references on each of six pages, traverses unqualified DAX dependencies and maps them to the semantic model. [Inventory](measure-audit/measure_inventory.csv) separates directly rendered measures from an indirect calculation and five unreferenced measures. External reports, ad hoc queries, or dynamically generated consumers cannot be proven absent by this report-only scan; do not delete measures automatically.
+
+- Directly used: 49.
+- Indirect: OnTimeShippedQuantity.
+- Unreferenced in report dependency closure: Checks, Open Quantity Rate, Pass Rate, Passed Checks, Validation Status.
+
+[Independent expected CSV](measure-audit/expected.csv) has 200 individual orders, six scenario families and one total. Uses original SQL facts and labelled expectations, separately computes ratios, statuses, expected measures and UAT counts. The extended aggregate totals agree with the first-phase operational reference. The 9 phase-one native measure exports are covered by item 01. The new native coverage is **not executed**.
+
+In Power BI Desktop open the unchanged PBIX and DAX Query View, execute [all_report_measures.dax](measure-audit/all_report_measures.dax), and export the unrounded result to phase-2/measure-audit/native_actual.csv. Use exactly the exported alias headers, with Scope and Key. Do not use expected.csv as actual. Run:
+
+    python phase-2/qa/qa.py phase-2/measure-audit/native_config.json --out phase-2/measure-audit/native_evidence
+
+Verify no missing/extra keys and all 10,143 expected cells, investigate discrepancies, retain original native CSV and query screenshot. Only then claim full native reconciliation. Six report pages are included by their direct measure usage, but arbitrary visual cross-filter combinations and external reports are not covered by these three grain levels.
+
+## 03 — Delta warehouse
+
+[Delta incremental loader and view definitions](delta/delta_loader.py) use PySpark SQL. Input contract is the original full-image CDC sequence: immutable, contiguous sequence positions, explicit UPSERT/DELETE, date-effective customer assertions, integer cent/basis-point amounts. Preflight validates incoming types, conflicting replays, gaps, prior customer/product history and delete-before-create. Successful batches write the immutable event ledger through a single atomic Delta MERGE with batch start ID. Replays insert nothing. Logical SCD Type 2 dimensions collapse unchanged consecutive states without discarding original assertions; retroactive assertions restore or split effective intervals. Facts resolve customer version as of sale date; tombstones retain last full image and are excluded from active sales. Views also expose current customer, continuous calendar, product/channel, event and batch history.
+
+Design choice: one authoritative Delta ledger plus dimensional SQL views, rather than several independently committed Delta tables. This avoids publishing inconsistent dimensions/facts across a partial multi-table write. It recomputes views on read; for a large production warehouse, materialize dimensional Delta tables under a versioned snapshot/release barrier and optimize affected-key processing. A single writer is required; no distributed locking, CDC connector, identity grants, production deployment or performance claim. Natural deterministic keys replace local surrogate IDs; canonical comparison tests business equivalence rather than numeric key identity.
+
+Offline:
+
+    python -m unittest discover -s phase-2/delta -p test_delta_loader.py -v
+    # Original 23 tests (set MJ_DEMO_RAW to original synthetic raw CSV directory):
+    cd 04-ecommerce-datawarehouse/production_reference
+    python -m unittest -v test_incremental
+
+Captured logs [contract](delta/contract_tests.txt) and [reference](delta/reference_tests.txt) show actual local execution (not Spark/Delta). All 23 original reference scenarios were prepared for the [native parity runner](delta/native_parity.py). In an authorized nonproduction Spark workspace, clone this branch, import native_parity from phase-2/delta (add both local repository paths to sys.path if needed), and call native_parity.run(spark, "approved_catalog.approved_schema", raw_dir="/path/to/original/synthetic/raw"). It creates isolated synthetic ledgers; compares canonical fact/customer/product/event/batch/date/assertion rows after each scenario batch against the original SQLite implementation, and tests rejected batches and pre-commit injected failure. Without original raw fixture it explicitly skips the 23rd scenario. Use the exact same original raw fixture, not substitutions. The native harness is prepared, not run. The original SQLite tests also test database-specific key and transactional behavior; parity runner checks equivalent business output, not SQLite storage internals.
+
+## 04 — Native Databricks benchmark
+
+Read the [runbook](benchmark/RUNBOOK.md). No native Databricks connection existed when this package was prepared, and no account, cloud trial or paid resources were created. A local 10M-row reproducibility check supplements the SQL, but **does not satisfy the native SQL warehouse requirement**. See [local results](benchmark/local_10m_results.json).
+
+## Release note
+
+The package is an incremental technical review checkpoint, not a claim that four client acceptance gates are complete. No email sent, no pilot scheduled, no production system accessed. No credentials committed. No service purchased. Evidence from the first review is identified as previously captured; local simulations remain labelled local.
