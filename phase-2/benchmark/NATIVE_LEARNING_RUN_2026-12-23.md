@@ -57,6 +57,15 @@ Rows physically materialized reduced by 99.416% (171.23x fewer). The displayed b
 
 This supports the pre-aggregation approach for fixed daily/store/category grains. It does not establish performance for unrestricted detail drill-through; maintain the fact table for audit, reprocess affected daily aggregates on late changes, and compare refresh/maintenance cost as well as read cost.
 
+### Physical operator graph (native profile, same statement IDs)
+
+The native profile graph was opened in Databricks after execution:
+
+- Detail: Scan Table (88 ms) → partial Grouping Aggregate (83 ms) → Shuffle (2 ms) → final Grouping Aggregate (0 ms displayed) → Top K → Columnar To Row → Result Query Stage. The top-operators view attributed 50.9% of recorded operator time to scan, 48.0% to grouping, and 1.2% to shuffle (rounding). Shuffle was Photon hash partitioning on store/category; it reported 1.28K output rows, 27.14 KB local bytes written/read, 8 local blocks, 0 remote bytes, 0 bytes spilled; 16 sink partitions and one AQE read partition.
+- Aggregate: Scan Table (1 ms) → Grouping Aggregate (0 ms displayed) → Top K → Columnar To Row → Result Query Stage. No Shuffle operator appeared in this actual plan. This directly shows the smaller daily aggregate simplified distributed execution in this synthetic setup.
+
+Operator times are profile measurements, not the entire wall-clock latency; displayed zeros reflect UI precision. The native profile export button was attempted but no completed file was available; the operator and query metrics above were directly transcribed from the visible native profile. The saved query and statement IDs permit review inside the workspace.
+
 ## System-table telemetry: observed, not fabricated
 
 `SHOW SCHEMAS IN system` exposed both `query` and `billing`. At 15:43 GMT-03 the initial one-hour queries returned zero tagged history rows and no billing rows. A second unfiltered diagnostic at 18:43:53.639 UTC returned **0 total history rows**, null newest timestamp, and 0 matches to the two known statement IDs. `system.billing.usage` likewise returned **0 total rows** and null newest timestamp. The tables were callable, but no populated usage records were visible. This may reflect edition limits, telemetry ingestion lag, or workspace visibility; none was independently proven. Consequently actual DBUs, usage attribution and currency cost are **not available**, not zero. No inferred cost saving is asserted. Query profile metrics above came from the native UI, not those empty system tables.
