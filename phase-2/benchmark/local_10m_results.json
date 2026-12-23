@@ -1,0 +1,213 @@
+{
+  "engine": "SQLite 3.55.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rows": 10000000,
+  "aggregate_rows": 14600,
+  "load_seconds": 14.329088064000075,
+  "build_seconds": 8.008978713999909,
+  "equivalence_checks": 960,
+  "failures": 0,
+  "trials": [
+    {
+      "workload": "14_day",
+      "trial": 1,
+      "phase": "sales",
+      "elapsed_ms": 704.6100940000315
+    },
+    {
+      "workload": "14_day",
+      "trial": 1,
+      "phase": "daily",
+      "elapsed_ms": 0.4776990000436854
+    },
+    {
+      "workload": "14_day",
+      "trial": 2,
+      "phase": "daily",
+      "elapsed_ms": 0.28278600007070054
+    },
+    {
+      "workload": "14_day",
+      "trial": 2,
+      "phase": "sales",
+      "elapsed_ms": 812.2700010000017
+    },
+    {
+      "workload": "14_day",
+      "trial": 3,
+      "phase": "sales",
+      "elapsed_ms": 749.0135009999221
+    },
+    {
+      "workload": "14_day",
+      "trial": 3,
+      "phase": "daily",
+      "elapsed_ms": 0.28322599996499775
+    },
+    {
+      "workload": "90_day",
+      "trial": 1,
+      "phase": "sales",
+      "elapsed_ms": 2118.347917000051
+    },
+    {
+      "workload": "90_day",
+      "trial": 1,
+      "phase": "daily",
+      "elapsed_ms": 1.2413879999257915
+    },
+    {
+      "workload": "90_day",
+      "trial": 2,
+      "phase": "daily",
+      "elapsed_ms": 1.0607770000206074
+    },
+    {
+      "workload": "90_day",
+      "trial": 2,
+      "phase": "sales",
+      "elapsed_ms": 2191.3911650000273
+    },
+    {
+      "workload": "90_day",
+      "trial": 3,
+      "phase": "sales",
+      "elapsed_ms": 2425.246556999923
+    },
+    {
+      "workload": "90_day",
+      "trial": 3,
+      "phase": "daily",
+      "elapsed_ms": 1.164763000019775
+    },
+    {
+      "workload": "365_day",
+      "trial": 1,
+      "phase": "sales",
+      "elapsed_ms": 9851.931695000076
+    },
+    {
+      "workload": "365_day",
+      "trial": 1,
+      "phase": "daily",
+      "elapsed_ms": 6.687144000011358
+    },
+    {
+      "workload": "365_day",
+      "trial": 2,
+      "phase": "daily",
+      "elapsed_ms": 7.0130539999126995
+    },
+    {
+      "workload": "365_day",
+      "trial": 2,
+      "phase": "sales",
+      "elapsed_ms": 9431.144433999976
+    },
+    {
+      "workload": "365_day",
+      "trial": 3,
+      "phase": "sales",
+      "elapsed_ms": 8684.313984000028
+    },
+    {
+      "workload": "365_day",
+      "trial": 3,
+      "phase": "daily",
+      "elapsed_ms": 5.339236999930108
+    }
+  ],
+  "plans": {
+    "14_day": {
+      "sales": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "daily": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX idx_daily (day>? AND day<?)"
+        ],
+        [
+          15,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    },
+    "90_day": {
+      "sales": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "daily": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX idx_daily (day>? AND day<?)"
+        ],
+        [
+          15,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    },
+    "365_day": {
+      "sales": [
+        [
+          7,
+          0,
+          216,
+          "SCAN sales"
+        ],
+        [
+          13,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ],
+      "daily": [
+        [
+          8,
+          0,
+          164,
+          "SEARCH daily USING INDEX idx_daily (day>? AND day<?)"
+        ],
+        [
+          15,
+          0,
+          0,
+          "USE TEMP B-TREE FOR GROUP BY"
+        ]
+      ]
+    }
+  },
+  "scope": "Local SQL only; no native Databricks evidence or cloud costs"
+}
