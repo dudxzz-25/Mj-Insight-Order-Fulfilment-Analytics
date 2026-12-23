@@ -1,0 +1,76 @@
+{
+  "tagged_runs": 36,
+  "warmup_runs": 6,
+  "measured_runs": 30,
+  "windows": {
+    "14d": {
+      "raw": {
+        "measured_runs": 5,
+        "median_total_ms": 434,
+        "median_execution_ms": 247,
+        "read_rows_min": 383934,
+        "read_rows_max": 383934,
+        "read_bytes_min": 50680473,
+        "read_bytes_max": 50680473,
+        "result_cache_hits": 0
+      },
+      "agg": {
+        "measured_runs": 5,
+        "median_total_ms": 335,
+        "median_execution_ms": 194,
+        "read_rows_min": 2240,
+        "read_rows_max": 2240,
+        "read_bytes_min": 365583,
+        "read_bytes_max": 365583,
+        "result_cache_hits": 0
+      },
+      "total_duration_reduction_percent": 22.8111
+    },
+    "90d": {
+      "raw": {
+        "measured_runs": 5,
+        "median_total_ms": 413,
+        "median_execution_ms": 256,
+        "read_rows_min": 2466762,
+        "read_rows_max": 2466762,
+        "read_bytes_min": 50680473,
+        "read_bytes_max": 50680473,
+        "result_cache_hits": 0
+      },
+      "agg": {
+        "measured_runs": 5,
+        "median_total_ms": 330,
+        "median_execution_ms": 181,
+        "read_rows_min": 14400,
+        "read_rows_max": 14400,
+        "read_bytes_min": 365583,
+        "read_bytes_max": 365583,
+        "result_cache_hits": 0
+      },
+      "total_duration_reduction_percent": 20.0969
+    },
+    "365d": {
+      "raw": {
+        "measured_runs": 5,
+        "median_total_ms": 407,
+        "median_execution_ms": 245,
+        "read_rows_min": 10000000,
+        "read_rows_max": 10000000,
+        "read_bytes_min": 50680473,
+        "read_bytes_max": 50680473,
+        "result_cache_hits": 0
+      },
+      "agg": {
+        "measured_runs": 5,
+        "median_total_ms": 310,
+        "median_execution_ms": 178,
+        "read_rows_min": 58400,
+        "read_rows_max": 58400,
+        "read_bytes_min": 365583,
+        "read_bytes_max": 365583,
+        "result_cache_hits": 0
+      },
+      "total_duration_reduction_percent": 23.8329
+    }
+  }
+}
