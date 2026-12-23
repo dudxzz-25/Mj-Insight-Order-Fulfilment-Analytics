@@ -1,0 +1,15 @@
+test_change_hash (test_delta_loader.Contract.test_change_hash) ... ok
+test_customer (test_delta_loader.Contract.test_customer) ... ok
+test_discount (test_delta_loader.Contract.test_discount) ... ok
+test_hash_replay (test_delta_loader.Contract.test_hash_replay) ... ok
+test_identifier (test_delta_loader.Contract.test_identifier) ... ok
+test_money (test_delta_loader.Contract.test_money) ... ok
+test_negative_qty (test_delta_loader.Contract.test_negative_qty) ... ok
+test_precision (test_delta_loader.Contract.test_precision) ... ok
+test_sql_as_of (test_delta_loader.Contract.test_sql_as_of) ... ok
+test_tombstone (test_delta_loader.Contract.test_tombstone) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
