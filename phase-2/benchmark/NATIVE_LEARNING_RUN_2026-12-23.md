@@ -89,6 +89,12 @@ The system tables are callable and query history populated after a delay. As of 
 
 Use the existing [telemetry SQL](telemetry.sql) for warehouse-level usage and list-price attribution once populated, and [tag-based query history verification](native_history_exact.sql) to reproduce the observed history stats. Retain the usage interval and applicable list-price window, and distinguish list prices from invoiced charges. Query profile metrics were captured directly from native UI; the exact bytes and cache status above were read from actual `system.query.history`. No client communication was sent.
 
+## Statement-level evidence
+
+At 16:09 GMT-03, the [exact statement-level extraction SQL](native_statement_history.sql) returned all 36 tagged native executions in the UI. The resulting [36-row CSV](native_statement_history.csv) preserves each run tag, statement ID, total and execution duration, rows/bytes read, produced rows, and result-cache flag. The CSV was transcribed from the native result grid, not simulated. The [Python verifier](verify_native_history.py) was actually executed against that CSV: it checked 36 distinct tags and statement IDs, 6 warm-up plus 30 measured runs, 160 returned rows per query, and all result-cache flags false, and independently reproduced the six latency medians and I/O extrema. [Verified output](native_history_verified.json). The verification itself does not rerun the queries.
+
+    python phase-2/benchmark/verify_native_history.py
+
 ## Reproduction
 
 Use [native_setup_exact.sql](native_setup_exact.sql) in an isolated schema and run [native_paired_rounds.sql](native_paired_rounds.sql) ([runbook](RUNBOOK.md)) with a single warm-up and five alternating pairs per window. To reproduce this run, use fixed IDs from `range(10000000)` and the exact xxhash64 expressions, select the same grains, set result caching off, and record native per-statement metrics by tag; distinguish result caching from file/data caching. This evidence does not supersede the original Phase 1 delivery.
