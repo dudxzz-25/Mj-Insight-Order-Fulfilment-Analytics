@@ -1,0 +1,18 @@
+{
+  "model_measures": 55,
+  "direct": 49,
+  "indirect": [
+    "OnTimeShippedQuantity"
+  ],
+  "unreferenced": [
+    "Checks",
+    "Open Quantity Rate",
+    "Pass Rate",
+    "Passed Checks",
+    "Validation Status"
+  ],
+  "scopes": 207,
+  "expected_cells": 10143,
+  "phase_1_reference_cross_checks": 231,
+  "new_native_cells": 0
+}
