@@ -38,7 +38,7 @@ The following values are per-statement wall-clock durations (milliseconds), read
 | 90 days | 20.10% | 1.25x |
 | 365 days | 23.83% | 1.31x |
 
-Rows physically materialized reduced by 99.416% (171.23x fewer). The displayed bytes read decreased by approximately 99.26% using decimal MB/KB display units; these are rounded UI values, not exact byte counts or monetary savings. Every query wrote 0 B. Some aggregate individual runs were slower than their paired raw run; medians, not best-case times, are reported. The full-year profiles both reported 100% bytes read from data cache despite disabling the result cache; these are **warm-data** timings, not cold-storage or general production SLA measurements.
+Rows physically materialized reduced by 99.416% (171.23x fewer). The UI bytes read decreased by approximately 99.26% if interpreted using decimal MB/KB display units; the later system-table extraction below provides the precise byte counts and actual 99.2786% reduction. Neither is a monetary saving. Every query wrote 0 B. Some aggregate individual runs were slower than their paired raw run; medians, not best-case times, are reported. The full-year profiles both reported 100% bytes read from data cache despite disabling the result cache; these are **warm-data** timings, not cold-storage or general production SLA measurements.
 
 ### Query profile comparison (365-day, R5)
 
@@ -66,12 +66,27 @@ The native profile graph was opened in Databricks after execution:
 
 Operator times are profile measurements, not the entire wall-clock latency; displayed zeros reflect UI precision. The native profile export button was attempted but no completed file was available; the operator and query metrics above were directly transcribed from the visible native profile. The saved query and statement IDs permit review inside the workspace.
 
-## System-table telemetry: observed, not fabricated
+## System-table telemetry: delayed history, billing data unavailable
 
-`SHOW SCHEMAS IN system` exposed both `query` and `billing`. At 15:43 GMT-03 the initial one-hour queries returned zero tagged history rows and no billing rows. A second unfiltered diagnostic at 18:43:53.639 UTC returned **0 total history rows**, null newest timestamp, and 0 matches to the two known statement IDs. `system.billing.usage` likewise returned **0 total rows** and null newest timestamp. The tables were callable, but no populated usage records were visible. This may reflect edition limits, telemetry ingestion lag, or workspace visibility; none was independently proven. Consequently actual DBUs, usage attribution and currency cost are **not available**, not zero. No inferred cost saving is asserted. Query profile metrics above came from the native UI, not those empty system tables.
+`SHOW SCHEMAS IN system` exposed both `query` and `billing`. At 15:43 GMT-03 the initial one-hour queries returned zero tagged history rows and no billing rows. A second unfiltered diagnostic at 18:43:53.639 UTC returned 0 history rows, null newest timestamp, and 0 matches to the two known statement IDs; billing usage also returned 0 rows.
 
-A repeat in an authorized workspace with populated system tables is still required for the cost acceptance gate. Use the existing [telemetry SQL](telemetry.sql) and retain the raw exports, attributable warehouse usage and price validity windows. No client communication was sent.
+A delayed recheck at 18:56:37.725 UTC returned **115 visible history rows**, newest start at 18:50:27.218 UTC, and both known statement IDs. The billing table still had **0 total rows** and null newest usage timestamp. A follow-up query at 15:57 GMT-03 filtered to the exact benchmark interval (18:40:00–18:41:30 UTC) and extracted the run tags. It returned **36 distinct tagged statements, 36 unique tags, six warm-up statements**, and five measured statements for each variant. The actual system-table measurements corroborate the UI timings:
+
+| Workload | Variant | Measured runs | Median total ms | Median execution ms | Exact rows read | Exact bytes read | Produced rows | Result-cache hits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 14 days | Detail | 5 | 434 | 247 | 383,934 | 50,680,473 | 160 | 0 |
+| 14 days | Aggregate | 5 | 335 | 194 | 2,240 | 365,583 | 160 | 0 |
+| 90 days | Detail | 5 | 413 | 256 | 2,466,762 | 50,680,473 | 160 | 0 |
+| 90 days | Aggregate | 5 | 330 | 181 | 14,400 | 365,583 | 160 | 0 |
+| 365 days | Detail | 5 | 407 | 245 | 10,000,000 | 50,680,473 | 160 | 0 |
+| 365 days | Aggregate | 5 | 310 | 178 | 58,400 | 365,583 | 160 | 0 |
+
+For each row above, the minimum and maximum read rows, read bytes and produced rows across the five observations were equal. All 30 measured statements had `from_result_cache=false` (5 false, 0 true for each variant). This does not contradict the 100% data cache shown in the actual R5 full-year profiles: data cache and query result cache are distinct. Exact byte-read reduction = **99.2786%**, approximately 138.63x fewer bytes per query. Execution-time medians differ from wall-clock medians; keep them separate.
+
+The system tables are callable and query history populated after a delay. As of the recheck, **billing usage was unavailable**, not zero cost. No actual DBUs, currency cost or monetary cost saving are inferred from the I/O reduction. Telemetry ingestion lag may explain the empty billing table, but that is not proven. The assessment explicitly allows Free Edition; the missing billing metrics should be reported transparently and rechecked after system-table ingestion. If the edition never exposes billable usage, actual cost comparison requires a workspace with populated billing usage that the owner has approved; no paid service is authorized here.
+
+Use the existing [telemetry SQL](telemetry.sql) for warehouse-level usage and list-price attribution once populated, and [tag-based query history verification](native_history_exact.sql) to reproduce the observed history stats. Retain the usage interval and applicable list-price window, and distinguish list prices from invoiced charges. Query profile metrics were captured directly from native UI; the exact bytes and cache status above were read from actual `system.query.history`. No client communication was sent.
 
 ## Reproduction
 
-Use [warehouse_benchmark.sql](warehouse_benchmark.sql) in an isolated schema and run [six variants](RUNBOOK.md) with a single warm-up and five alternating pairs per window. To reproduce this run, use fixed IDs from `range(10000000)` and the exact xxhash64 expressions, select the same grains, set result caching off, and record native per-statement metrics by tag; distinguish result caching from file/data caching. This evidence does not supersede the original Phase 1 delivery.
+Use [native_setup_exact.sql](native_setup_exact.sql) in an isolated schema and run [native_paired_rounds.sql](native_paired_rounds.sql) ([runbook](RUNBOOK.md)) with a single warm-up and five alternating pairs per window. To reproduce this run, use fixed IDs from `range(10000000)` and the exact xxhash64 expressions, select the same grains, set result caching off, and record native per-statement metrics by tag; distinguish result caching from file/data caching. This evidence does not supersede the original Phase 1 delivery.
