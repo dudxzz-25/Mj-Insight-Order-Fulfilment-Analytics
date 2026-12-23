@@ -1,0 +1,56 @@
+measure,pages,usage,dependencies,native_order_export
+Active Orders,Fulfilment,DIRECT,Fully Cancelled Orders; Order Count,PENDING_NEW_EXPORT
+Average Fulfilment Days,Fulfilment,DIRECT,Net Commitment; OpenQuantity,PENDING_NEW_EXPORT
+Cancellation Rate,Exceptions,DIRECT,CancelledQuantity; OrderedQuantity,PENDING_NEW_EXPORT
+CancelledQuantity,Exceptions; Executive; Supporting,DIRECT,,CAPTURED_PHASE_1
+Checks,,UNREFERENCED_IN_REPORT,Order Count,PENDING_NEW_EXPORT
+EligibleOrders,Service; Supporting,DIRECT,CancelledQuantity; OrderedQuantity,CAPTURED_PHASE_1
+Expected CancelledQuantity,Supporting,DIRECT,,PENDING_NEW_EXPORT
+Expected EligibleOrders,Supporting,DIRECT,,PENDING_NEW_EXPORT
+Expected FillRate,Validation,DIRECT,Expected CancelledQuantity; Expected OrderedQuantity; Expected ShippedQuantity,PENDING_NEW_EXPORT
+Expected OTIFOrders,Supporting,DIRECT,,PENDING_NEW_EXPORT
+Expected OTIFRate,Validation,DIRECT,Expected EligibleOrders; Expected OTIFOrders,PENDING_NEW_EXPORT
+Expected OpenQuantity,Validation,DIRECT,,PENDING_NEW_EXPORT
+Expected OrderedQuantity,Validation,DIRECT,,PENDING_NEW_EXPORT
+Expected ReturnedQuantity,Supporting,DIRECT,,PENDING_NEW_EXPORT
+Expected ShippedQuantity,Validation,DIRECT,,PENDING_NEW_EXPORT
+Failed Checks,Executive,DIRECT,CancelledQuantity; EligibleOrders; FillRate; OTIFOrders; OTIFRate; OpenQuantity; OrderedQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+FillRate,Executive; Service; Validation,DIRECT,CancelledQuantity; OrderedQuantity; ShippedQuantity,CAPTURED_PHASE_1
+Full Fulfilment Rate,Fulfilment,DIRECT,Active Orders; Fully Fulfilled Orders,PENDING_NEW_EXPORT
+Fully Cancelled Orders,Executive,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Fully Fulfilled Orders,Executive; Fulfilment,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Late Fully Fulfilled Orders,Service,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Missed Incomplete Orders,Service,DIRECT,Late Fully Fulfilled Orders; OTIF Missed Orders,PENDING_NEW_EXPORT
+Net Commitment,Fulfilment,DIRECT,CancelledQuantity; OrderedQuantity,PENDING_NEW_EXPORT
+NetRetainedQuantity,Exceptions; Executive,DIRECT,ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Not Yet Due Open Quantity,Fulfilment,DIRECT,OpenQuantity; Overdue Open Quantity,PENDING_NEW_EXPORT
+OTIF Missed Orders,Service,DIRECT,EligibleOrders; OTIFOrders,PENDING_NEW_EXPORT
+OTIFOrders,Service; Supporting,DIRECT,CancelledQuantity; EligibleOrders; OnTimeShippedQuantity; OrderedQuantity,CAPTURED_PHASE_1
+OTIFRate,Executive; Service; Validation,DIRECT,EligibleOrders; OTIFOrders,CAPTURED_PHASE_1
+OnTimeShippedQuantity,,INDIRECT,,PENDING_NEW_EXPORT
+Open Quantity Rate,,UNREFERENCED_IN_REPORT,Net Commitment; OpenQuantity,PENDING_NEW_EXPORT
+OpenQuantity,Executive; Fulfilment; Validation,DIRECT,CancelledQuantity; OrderedQuantity; ShippedQuantity,CAPTURED_PHASE_1
+Order Count,Executive; Supporting; Validation,DIRECT,,PENDING_NEW_EXPORT
+OrderedQuantity,Exceptions; Executive; Validation,DIRECT,,CAPTURED_PHASE_1
+Orders With Cancellation,Exceptions,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Orders With Return,Exceptions,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Overdue Open Orders,Fulfilment,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Overdue Open Quantity,Fulfilment,DIRECT,EligibleOrders; OpenQuantity,PENDING_NEW_EXPORT
+Partially Fulfilled Orders,Executive; Fulfilment,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Pass Rate,,UNREFERENCED_IN_REPORT,Checks; Passed Checks,PENDING_NEW_EXPORT
+Passed Checks,,UNREFERENCED_IN_REPORT,Checks; Failed Checks,PENDING_NEW_EXPORT
+Primary Checks,Validation,DIRECT,Order Count,PENDING_NEW_EXPORT
+Primary Failed Checks,Validation,DIRECT,CancelledQuantity; EligibleOrders; FillRate; OTIFOrders; OTIFRate; OpenQuantity; OrderedQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Primary Pass Rate,Validation,DIRECT,Primary Checks; Primary Passed Checks,PENDING_NEW_EXPORT
+Primary Passed Checks,Validation,DIRECT,Primary Checks; Primary Failed Checks,PENDING_NEW_EXPORT
+Primary Validation Status,Validation,DIRECT,Order Count; Primary Failed Checks,PENDING_NEW_EXPORT
+Return Rate,Exceptions,DIRECT,ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+ReturnedQuantity,Exceptions; Executive; Supporting,DIRECT,,CAPTURED_PHASE_1
+ShippedQuantity,Executive; Validation,DIRECT,,CAPTURED_PHASE_1
+Supporting Checks,Supporting,DIRECT,Order Count,PENDING_NEW_EXPORT
+Supporting Failed Checks,Supporting,DIRECT,CancelledQuantity; EligibleOrders; FillRate; OTIFOrders; OTIFRate; OpenQuantity; OrderedQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Supporting Pass Rate,Supporting,DIRECT,Supporting Checks; Supporting Passed Checks,PENDING_NEW_EXPORT
+Supporting Passed Checks,Supporting,DIRECT,Supporting Checks; Supporting Failed Checks,PENDING_NEW_EXPORT
+Supporting Validation Status,Supporting,DIRECT,Order Count; Supporting Failed Checks,PENDING_NEW_EXPORT
+Unshipped Orders,Executive; Fulfilment,DIRECT,CancelledQuantity; EligibleOrders; Net Commitment; OTIFOrders; OpenQuantity; ReturnedQuantity; ShippedQuantity,PENDING_NEW_EXPORT
+Validation Status,,UNREFERENCED_IN_REPORT,Failed Checks; Order Count,PENDING_NEW_EXPORT
