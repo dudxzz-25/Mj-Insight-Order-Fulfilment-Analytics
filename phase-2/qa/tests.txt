@@ -1,15 +1,21 @@
 test_blanks (test_qa.QA.test_blanks) ... ok
+test_brazilian_csv (test_qa.QA.test_brazilian_csv) ... ok
 test_duplicate (test_qa.QA.test_duplicate) ... ok
 test_empty (test_qa.QA.test_empty) ... ok
 test_exceeds (test_qa.QA.test_exceeds) ... ok
+test_invalid_delimiter (test_qa.QA.test_invalid_delimiter) ... ok
+test_locale_not_guessed (test_qa.QA.test_locale_not_guessed) ... ok
 test_missing_and_extra (test_qa.QA.test_missing_and_extra) ... ok
 test_missing_column (test_qa.QA.test_missing_column) ... ok
 test_nonfinite (test_qa.QA.test_nonfinite) ... ok
+test_per_metric_format_overrides_case (test_qa.QA.test_per_metric_format_overrides_case) ... ok
+test_percent_explicit (test_qa.QA.test_percent_explicit) ... ok
 test_relative (test_qa.QA.test_relative) ... ok
 test_text (test_qa.QA.test_text) ... ok
 test_tolerance (test_qa.QA.test_tolerance) ... ok
+test_tsv (test_qa.QA.test_tsv) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.003s
+Ran 16 tests in 0.005s
 
 OK
