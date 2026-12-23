@@ -1,0 +1,10 @@
+test_all_cells (test_inventory.Audit.test_all_cells) ... ok
+test_dependency (test_inventory.Audit.test_dependency) ... ok
+test_fixture (test_inventory.Audit.test_fixture) ... ok
+test_inventory (test_inventory.Audit.test_inventory) ... ok
+test_unused (test_inventory.Audit.test_unused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.169s
+
+OK
