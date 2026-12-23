@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "keys": [
+        {
+          "expected": "OrderID"
+        }
+      ],
+      "expected": "01-order-fulfilment/tests/expected_by_order.csv",
+      "measures": [
+        {
+          "expected": "OrderedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "CancelledQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "ShippedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OpenQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "ReturnedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "FillRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "null",
+            "blank",
+            "(blank)"
+          ]
+        },
+        {
+          "expected": "EligibleOrders",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OTIFOrders",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OTIFRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "null",
+            "blank",
+            "(blank)"
+          ]
+        }
+      ],
+      "name": "Order fulfilment / Power BI",
+      "actual": "02-oracle-reconciliation/dax_actual.csv",
+      "evidence": "Captured Phase 1 native DAX export (not rerun)"
+    },
+    {
+      "keys": [
+        {
+          "expected": "OrderID"
+        }
+      ],
+      "expected": "01-order-fulfilment/tests/expected_by_order.csv",
+      "measures": [
+        {
+          "expected": "OrderedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "CancelledQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "ShippedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OpenQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "ReturnedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "FillRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "null",
+            "blank",
+            "(blank)"
+          ]
+        },
+        {
+          "expected": "EligibleOrders",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OTIFOrders",
+          "abs_tol": "0",
+          "allow_blank": false
+        },
+        {
+          "expected": "OTIFRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "null",
+            "blank",
+            "(blank)"
+          ]
+        }
+      ],
+      "name": "Order fulfilment / Oracle",
+      "actual": "02-oracle-reconciliation/freesql/oracle_actual.csv",
+      "evidence": "Captured Phase 1 native Oracle export (not rerun)"
+    },
+    {
+      "name": "Retail / Power BI store-month",
+      "expected": "03-retail-sales-analytics/store_month_reference.csv",
+      "actual": "03-retail-sales-analytics/final/audit/desktop_evidence/desktop_store_month_actual.csv",
+      "keys": [
+        {
+          "expected": "LojaID",
+          "actual": "StoreID"
+        },
+        {
+          "expected": "AnoMes",
+          "actual": "YearMonth"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "Revenue",
+          "abs_tol": ".0001"
+        },
+        {
+          "expected": "RevenueTarget",
+          "actual": "Monthly Revenue Target",
+          "abs_tol": ".0001"
+        }
+      ],
+      "evidence": "Captured Phase 1 native Retail Desktop export (not rerun)"
+    }
+  ]
+}
