@@ -7,7 +7,7 @@ This branch adds a separate Phase 2 directory. Phase 1 files and main are preser
 | 01 Reusable QA kit | Config-driven CSV comparator, JSON/HTML client report; order fulfilment and retail profiles | 10 unit tests; 4,176 of 4,176 comparisons pass using separately captured native Phase 1 exports | Fresh engine execution only if specifically required |
 | 02 All measures | PBIP report/model inventory; independent reference, export DAX and QA config for all direct measures | 55 measures inspected, 49 displayed, 1 indirect, 5 not reachable; 207 scopes × 49 = 10,143 expected cells; 231 cross-checks to original reference; 5 unit tests | Execute new DAX export; only 9 measures have captured order-level native data from Phase 1 |
 | 03 Delta warehouse | Immutable Delta CDC ledger, SQL MERGE, SCD2 and late/deleted fact views; native 23-scenario parity runner | 10 offline contract tests and all 23 original SQLite tests passed again | Execute actual Spark/Delta parity in approved workspace; not a physical star-schema deployment or native Delta test yet |
-| 04 SQL warehouse benchmark | Native 10M fact CTAS, daily aggregate, six query variants, exact equivalence and telemetry SQL | Local 10M SQL analogue; 960 equivalence checks passed, 3 matched trials per workload | Run on SQL warehouse, export query profiles and actual available system-table usage/cost |
+| 04 SQL warehouse benchmark | Native 10M fact CTAS, daily aggregate, six query variants, exact equivalence and telemetry SQL | Local analogue plus native Free Edition synthetic learning run: 10M rows, 960 measure equivalents, five paired repetitions, native query profiles | Actual DBUs/currency cost remain unavailable (system tables empty); authorized assessment workspace required where applicable |
 
 ## 01 — Reusable audit kit
 
@@ -54,7 +54,7 @@ Captured logs [contract](delta/contract_tests.txt) and [reference](delta/referen
 
 ## 04 — Native Databricks benchmark
 
-Read the [runbook](benchmark/RUNBOOK.md). No native Databricks connection existed when this package was prepared, and no account, cloud trial or paid resources were created. A local 10M-row reproducibility check supplements the SQL, but **does not satisfy the native SQL warehouse requirement**. See [local results](benchmark/local_10m_results.json).
+Read the [runbook](benchmark/RUNBOOK.md). The initial [local results](benchmark/local_10m_results.json) are retained as separately labelled local evidence. On 2026-12-23, an independently executed [native synthetic learning run](benchmark/NATIVE_LEARNING_RUN_2026-12-23.md) processed 10,000,000 Delta rows in the free personal workspace, confirmed 480 identical grouped results (960 measure values, no differences), and recorded all 36 native workload executions, including five paired measured repetitions per scenario and full-year query profile details. The system history and billing tables returned no rows, so actual DBU and currency costs cannot be reported. The run was limited to synthetic personal learning; customer acceptance may require a properly licensed/authorized workspace. No paid resource was activated.
 
 ## Release note
 
