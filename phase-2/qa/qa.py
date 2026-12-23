@@ -1,5 +1,5 @@
 """Config-driven CSV reconciliation. No credentials or model-specific assumptions."""
-import argparse, csv, json, hashlib, html
+import argparse, csv, json, hashlib, html, re
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
@@ -11,9 +11,15 @@ def normalize(s):
     s=s.strip()
     return (s.rsplit('[',1)[-1].rstrip(']') if '[' in s else s).casefold()
 
-def read(path, fields, keys, side):
-    with path.open(encoding='utf-8-sig',newline='') as f:
-        reader=csv.reader(f); header=next(reader,[])
+def read(path, fields, keys, side, options=None):
+    options=options or {}
+    delimiter=options.get('delimiter',',')
+    if not isinstance(delimiter,str) or len(delimiter)!=1 or delimiter in '\r\n"':
+        raise ValueError(f'{side}: invalid CSV delimiter')
+    try: f=path.open(encoding=options.get('encoding','utf-8-sig'),newline='')
+    except LookupError as e: raise ValueError(f'{side}: invalid CSV encoding') from e
+    with f:
+        reader=csv.reader(f,delimiter=delimiter,strict=True); header=next(reader,[])
         names=[normalize(x) for x in header]
         if len(set(names))!=len(names): raise ValueError(f'{side}: duplicate normalized headers')
         missing={normalize(x) for x in fields}-set(names)
@@ -34,6 +40,28 @@ def number(s):
     if not n.is_finite(): raise ValueError('Non-finite number')
     return n
 
+def display_number(s, fmt=None):
+    """Parse explicitly configured export formatting; never guess locale or scale."""
+    if not fmt:return number(s)
+    dec=fmt.get('decimal_separator','.')
+    group=fmt.get('thousands_separator')
+    pct=fmt.get('percent_as_fraction',False)
+    if dec not in ('.',',') or group not in (None,'.',',',' ','\u00a0','\u202f') or dec==group:
+        raise ValueError('Invalid numeric format separators')
+    if pct:
+        if not s.endswith('%'):raise ValueError('Expected explicit percent sign')
+        s=s[:-1].strip()
+    elif '%' in s:raise ValueError('Percent sign needs explicit format configuration')
+    # Fractions/exponents remain supported under the canonical number parser;
+    # an explicitly localized/display-formatted field must be an ordinary decimal.
+    pat = r'[+-]?(?:[0-9]+|[0-9]{1,3}(?:'+re.escape(group)+r'[0-9]{3})+)' if group else r'[+-]?[0-9]+'
+    pat += r'(?:'+re.escape(dec)+r'[0-9]+)?'
+    if not re.fullmatch(pat,s):raise ValueError('Invalid localized numeric value')
+    if group:s=s.replace(group,'')
+    if dec!='.':s=s.replace(dec,'.')
+    value=number(s)
+    return value/100 if pct else value
+
 def compare_value(a,b,m):
     # Empty and zero are distinct. Both blanks pass only if explicitly allowed.
     a,b=a.strip(),b.strip()
@@ -43,7 +71,7 @@ def compare_value(a,b,m):
     if not a or not b: return (not a and not b and m.get('allow_blank',False),'blank comparison')
     if m.get('type','number')=='text': return (a==b,'exact text')
     try:
-        x,y=number(a),number(b)
+        x,y=display_number(a,m.get('expected_number_format')),display_number(b,m.get('actual_number_format'))
         at=number(str(m.get('abs_tol','0'))); rt=number(str(m.get('rel_tol','0')))
         if min(at,rt)<0: raise ValueError('Negative tolerance')
         d=abs(x-y)
@@ -56,7 +84,7 @@ def run(case,root):
     if not keys or not measures: raise ValueError('Keys and measures must be nonempty')
     en=[k['expected'] for k in keys]; an=[k.get('actual',k['expected']) for k in keys]
     es=[m['expected'] for m in measures]; ats=[m.get('actual',m['expected']) for m in measures]
-    e=read(ep,en+es,en,'expected'); a=read(ap,an+ats,an,'actual')
+    e=read(ep,en+es,en,'expected',case.get('expected_csv')); a=read(ap,an+ats,an,'actual',case.get('actual_csv'))
     results=[]
     def add(key,metric,x,y,ok,detail):
         results.append(dict(key=json.dumps(key,ensure_ascii=False),metric=metric,expected=x,actual=y,status='PASS' if ok else 'FAIL',detail=detail))
@@ -64,6 +92,10 @@ def run(case,root):
         if k not in e or k not in a:
             add(k,'KEY PRESENT',str(k in e),str(k in a),False,'unexpected or missing key');continue
         for m,x,y in zip(measures,es,ats):
+            m={**m}
+            for side in ('expected','actual'):
+                field=side+'_number_format'
+                if field in case or field in m:m[field]={**case.get(field,{}),**m.get(field,{})}
             expected,actual=e[k][normalize(x)],a[k][normalize(y)]
             ok,detail=compare_value(expected,actual,m)
             add(k,m.get('name',x),expected,actual,ok,detail)
@@ -87,7 +119,7 @@ def main():
             s,r=run(case,args.root)
             with (args.out/f'case_{i:02}_details.csv').open('w',newline='',encoding='utf-8') as f:
                 w=csv.DictWriter(f,fieldnames=list(r[0]));w.writeheader();w.writerows(r)
-        except (ValueError,KeyError,OSError) as e:
+        except (ValueError,KeyError,OSError,csv.Error) as e:
             s=dict(case=case.get('name',str(i)),evidence='ERROR: '+str(e),expected_rows=0,actual_rows=0,checks=0,passed=0,failed=1)
         summaries.append(s)
     report(summaries,args.out)
