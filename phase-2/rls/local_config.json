@@ -1,0 +1,682 @@
+{
+  "cases": [
+    {
+      "name": "Manager_Southeast",
+      "expected": "phase-2/rls/Manager_Southeast_expected.csv",
+      "actual": "phase-2/rls/Manager_Southeast_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    },
+    {
+      "name": "Manager_South",
+      "expected": "phase-2/rls/Manager_South_expected.csv",
+      "actual": "phase-2/rls/Manager_South_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    },
+    {
+      "name": "Manager_CentralWest",
+      "expected": "phase-2/rls/Manager_CentralWest_expected.csv",
+      "actual": "phase-2/rls/Manager_CentralWest_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    },
+    {
+      "name": "Manager_Northeast",
+      "expected": "phase-2/rls/Manager_Northeast_expected.csv",
+      "actual": "phase-2/rls/Manager_Northeast_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    },
+    {
+      "name": "Manager_North",
+      "expected": "phase-2/rls/Manager_North_expected.csv",
+      "actual": "phase-2/rls/Manager_North_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    },
+    {
+      "name": "Deny_All",
+      "expected": "phase-2/rls/Deny_All_expected.csv",
+      "actual": "phase-2/rls/Deny_All_local_actual.csv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence"
+    }
+  ]
+}

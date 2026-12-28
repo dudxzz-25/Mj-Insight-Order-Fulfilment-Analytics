@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "Native Databricks clean sales source versus independent retail reference",
+      "expected": "03-retail-sales-analytics/store_month_reference.csv",
+      "actual": "phase-2/incremental-refresh/databricks_monthly_actual.csv",
+      "evidence": "Databricks SQL Warehouse native result exported 2026-12-28; not Power Query folding",
+      "keys": [
+        {
+          "expected": "LojaID"
+        },
+        {
+          "expected": "AnoMes"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0"
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001"
+        },
+        {
+          "expected": "Profit",
+          "abs_tol": "0.0001"
+        }
+      ]
+    }
+  ]
+}

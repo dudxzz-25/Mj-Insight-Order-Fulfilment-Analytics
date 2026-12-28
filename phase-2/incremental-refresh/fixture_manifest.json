@@ -1,0 +1,7 @@
+{
+  "raw_rows": 15513,
+  "clean_rows": 15485,
+  "duplicate_rows": 28,
+  "raw_sha256": "f325f544b48e459205ce4c4d4e522560afbdf5d1f009204324a82cc2d055dd0d",
+  "clean_sha256": "cf71e5ca4321aea5e93dc5476d021f27b6a921db1635088d847eb38a025bf3dd"
+}

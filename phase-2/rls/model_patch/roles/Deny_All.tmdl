@@ -1,0 +1,3 @@
+role Deny_All
+	modelPermission: read
+	tablePermission dStores = FALSE()

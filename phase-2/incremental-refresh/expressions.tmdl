@@ -1,0 +1,11 @@
+expression RangeStart = #datetime(2024,1,1,0,0,0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+
+expression RangeEnd = #datetime(2026,1,1,0,0,0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+
+expression pDatabricksHost = "SET-YOUR-WORKSPACE-HOST" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression pDatabricksHttpPath = "/sql/1.0/warehouses/SET-YOUR-WAREHOUSE-ID" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression pCatalog = "workspace" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression pSchema = "default" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

@@ -1,0 +1,96 @@
+{
+  "scope": "Executed SQLite source predicates and simulated Power BI import partition lifecycle. Not mashup-engine folding or service evidence.",
+  "effective_date": "2026-01-01",
+  "history_months": 36,
+  "fixture_partitions": 24,
+  "refresh_months": 3,
+  "source_rows_initial": 15485,
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "source range predicate uses index",
+      "status": "PASS",
+      "detail": [
+        [
+          4,
+          0,
+          164,
+          "SEARCH sales USING INDEX idx_sales_dt (dt>? AND dt<?)"
+        ]
+      ]
+    },
+    {
+      "name": "24 partitions reconstruct exact source",
+      "status": "PASS",
+      "detail": 15485
+    },
+    {
+      "name": "distinct sale ID",
+      "status": "PASS",
+      "detail": 15485
+    },
+    {
+      "name": "retail full revenue baseline",
+      "status": "PASS",
+      "detail": "23222565.9430"
+    },
+    {
+      "name": "database trace includes both window predicates",
+      "status": "PASS",
+      "detail": 24
+    },
+    {
+      "name": "half-open boundary row appears only in next partition",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "active correction refreshed",
+      "status": "PASS",
+      "detail": 14414
+    },
+    {
+      "name": "closed partition correction remains stale",
+      "status": "PASS",
+      "detail": 464
+    },
+    {
+      "name": "targeted closed partition rebuild repairs full model",
+      "status": "PASS",
+      "detail": "23231274.6500"
+    },
+    {
+      "name": "historical hard delete and late insert stay stale",
+      "status": "PASS",
+      "detail": [
+        1025,
+        9999993
+      ]
+    },
+    {
+      "name": "historical delete/insert repaired",
+      "status": "PASS",
+      "detail": 15485
+    },
+    {
+      "name": "date movement can produce duplicate when old partition stale",
+      "status": "PASS",
+      "detail": 465
+    },
+    {
+      "name": "both date partitions repaired",
+      "status": "PASS",
+      "detail": 15485
+    }
+  ],
+  "example_query": "SELECT id,dt,qty,price,discount FROM sales WHERE dt>='2024-01-01 00:00:00' AND dt<'2024-02-01 00:00:00' ORDER BY dt,id",
+  "explain": [
+    [
+      4,
+      0,
+      164,
+      "SEARCH sales USING INDEX idx_sales_dt (dt>? AND dt<?)"
+    ]
+  ]
+}

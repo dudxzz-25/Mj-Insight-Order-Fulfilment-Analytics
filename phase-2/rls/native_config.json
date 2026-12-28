@@ -1,0 +1,700 @@
+{
+  "cases": [
+    {
+      "name": "Manager_Southeast",
+      "expected": "phase-2/rls/Manager_Southeast_expected.csv",
+      "actual": "phase-2/rls/Manager_Southeast_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    },
+    {
+      "name": "Manager_South",
+      "expected": "phase-2/rls/Manager_South_expected.csv",
+      "actual": "phase-2/rls/Manager_South_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    },
+    {
+      "name": "Manager_CentralWest",
+      "expected": "phase-2/rls/Manager_CentralWest_expected.csv",
+      "actual": "phase-2/rls/Manager_CentralWest_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    },
+    {
+      "name": "Manager_Northeast",
+      "expected": "phase-2/rls/Manager_Northeast_expected.csv",
+      "actual": "phase-2/rls/Manager_Northeast_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    },
+    {
+      "name": "Manager_North",
+      "expected": "phase-2/rls/Manager_North_expected.csv",
+      "actual": "phase-2/rls/Manager_North_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    },
+    {
+      "name": "Deny_All",
+      "expected": "phase-2/rls/Deny_All_expected.csv",
+      "actual": "phase-2/rls/Deny_All_actual.tsv",
+      "keys": [
+        {
+          "expected": "ProbeStore"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "AllowedStore",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "TargetRows",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "RevenueTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProfitTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "PartialTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ProductTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreRevenue",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "AllStoreTarget",
+          "abs_tol": "0.0001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ],
+      "evidence": "Requires native Desktop View As role evidence, role-aware table export",
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    }
+  ]
+}

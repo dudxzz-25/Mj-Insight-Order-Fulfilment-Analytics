@@ -1,0 +1,13 @@
+[
+  {
+    "case": "Native Databricks clean sales source versus independent retail reference",
+    "evidence": "Databricks SQL Warehouse native result exported 2026-12-28; not Power Query folding",
+    "expected_rows": 288,
+    "actual_rows": 288,
+    "expected_sha256": "8fb5d067aec36297509b4f2b95925865be361fec59e7db3d028f0145fa1c59c4",
+    "actual_sha256": "e2d573f473268ad8dd0135b855f50b4b987b88c412e67206c25ce1f2cbb24f06",
+    "checks": 864,
+    "passed": 864,
+    "failed": 0
+  }
+]

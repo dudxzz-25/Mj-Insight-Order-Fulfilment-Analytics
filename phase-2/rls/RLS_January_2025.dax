@@ -1,0 +1,13 @@
+EVALUATE
+SUMMARIZECOLUMNS(RLSAudit[ProbeStore],
+    "AllowedStore", RLSAudit[AllowedStore],
+    "SalesRows", RLSAudit[SalesRows],
+    "Revenue", RLSAudit[Revenue],
+    "TargetRows", RLSAudit[TargetRows],
+    "RevenueTarget", RLSAudit[RevenueTarget],
+    "ProfitTarget", RLSAudit[ProfitTarget],
+    "PartialTarget", RLSAudit[PartialTarget],
+    "ProductTarget", RLSAudit[ProductTarget],
+    "AllStoreRevenue", RLSAudit[AllStoreRevenue],
+    "AllStoreTarget", RLSAudit[AllStoreTarget])
+ORDER BY RLSAudit[ProbeStore]

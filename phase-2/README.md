@@ -1,4 +1,4 @@
-# MJ Insight technical review — Phase 2 (items 01–04)
+# MJ Insight technical review — Phase 2 (items 01–08)
 
 This branch adds a separate Phase 2 directory. Phase 1 files and main are preserved. All inputs are synthetic; no client data, employer records or credentials are included.
 
@@ -8,6 +8,10 @@ This branch adds a separate Phase 2 directory. Phase 1 files and main are preser
 | 02 All measures | PBIP report/model inventory; independent reference, export DAX and QA config for all direct measures | 55 measures inspected, 49 displayed, 1 indirect, 5 not reachable; 207 scopes × 49 = **10,143/10,143 actual native DAX checks PASS**, 0 failures; 231 prior reference cross-checks; 5 unit tests | Arbitrary cross-filter combinations and non-direct measures not individually tested |
 | 03 Delta warehouse | Immutable Delta CDC ledger, SQL MERGE, SCD2 and late/deleted fact views; native 23-scenario parity runner | 10 offline contract tests and 23 original SQLite tests; **23/23 actual Databricks Delta parity tests PASS**, exact fixture verified; dimensional views published and MERGE history inspected | Production hardening outside the synthetic prototype; design uses one Delta ledger and SQL views |
 | 04 SQL warehouse benchmark | Native 10M fact CTAS, daily aggregate, six query variants, exact equivalence and telemetry SQL | Local analogue plus native Free Edition synthetic learning run: 10M rows, 960 measure equivalents, five paired repetitions, native query profiles, 36/36 system-history statement matches | Actual interval usage 1.355621 DBU and USD 0.948935 list-price estimate verified on Dec 28; per-variant cost is not separately attributable |
+| 05 Source refresh | Parameterized PBIP with independently imported source markers, before/after DAX and QA config | Phase 1 local 4,708-check cutover and 1,800 prior native DAX cross-checks; new PBIP structurally prepared | Native Desktop before/after refresh, screenshots and 1,800 measure checks per run |
+| 06 Regional RLS | Five regional manager roles, deny-all control, original report plus role-audit page and native QA contract | 17,280/17,280 independent local access/target checks; 720/720 January QA kit checks; three injected defects detected | Native View As role exports and Service Viewer checks before production |
+| 07 Incremental refresh | Fold-capable Databricks M, half-open date parameters, 36-month/3-month import policy, operational repair plan | **Native Delta source: 15,485 sales; 864/864 store-month comparisons PASS**; 13/13 local partition lifecycle tests | Actual Power BI query-folding trace and policy screenshot; native Service partition execution if required |
+| 08 Detailed pilot | Blank metric contract, UAT acceptance and handover templates; five-day base and three priced options | All five commercial arithmetic scenarios checked; fully documented, proposal only | Client approval and scope/access agreement before any booking |
 
 ## 01 — Reusable audit kit
 
@@ -58,4 +62,12 @@ Read the [runbook](benchmark/RUNBOOK.md). The initial [local results](benchmark/
 
 ## Release note
 
-The package is an incremental technical review checkpoint. All four items now have executed or independently captured evidence (item 02 covers 49 direct measures across 207 scopes; item 04 billing is interval-level, not per-variant). No email sent, no pilot scheduled, no production system accessed. No credentials committed. No service purchased. Evidence from the first review is identified as previously captured; local simulations remain labelled local.
+The package is an incremental technical review checkpoint. Items 01–04 have executed or independently captured evidence (item 02 covers 49 direct measures across 207 scopes; item 04 billing is interval-level, not per-variant). Items 05–07 have implementation and independently executed local/source evidence, but their specified native Power BI gates remain open. Item 08 is documented as a proposal, not a booking. No email sent, no pilot scheduled, no production system accessed. No credentials committed. No service purchased. Evidence from the first review is identified as previously captured; local simulations remain labelled local.
+
+
+## 05–08 — Remaining assessment items
+
+- [05 Source refresh after parameter switch](source-refresh/README.md) — evidence-ready project builder and native two-run comparator (do not substitute local evidence for actual refresh).
+- [06 Regional RLS](rls/README.md) — regional roles, report test page, all-month local validation and native acceptance config.
+- [07 Incremental refresh](incremental-refresh/README.md) — real Databricks source, exact native group reconciliation, M/policy, closed-partition tests and folding acceptance instructions.
+- [08 Detailed pilot](pilot/README.md) — editable blank templates and proposed scope pricing. No contract accepted.

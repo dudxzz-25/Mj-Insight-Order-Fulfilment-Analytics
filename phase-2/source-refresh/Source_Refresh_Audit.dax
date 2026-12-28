@@ -1,0 +1,17 @@
+EVALUATE
+VAR Results = SUMMARIZECOLUMNS(Orders[OrderID], Orders[Scenario],
+    "OrderedQuantity", [OrderedQuantity],
+    "CancelledQuantity", [CancelledQuantity],
+    "ShippedQuantity", [ShippedQuantity],
+    "OpenQuantity", [OpenQuantity],
+    "ReturnedQuantity", [ReturnedQuantity],
+    "FillRate", [FillRate],
+    "EligibleOrders", [EligibleOrders],
+    "OTIFOrders", [OTIFOrders],
+    "OTIFRate", [OTIFRate])
+VAR StampOrders = SELECTEDVALUE(Orders[_AuditSource])
+VAR StampOrderLines = SELECTEDVALUE(OrderLines[_AuditSource])
+VAR StampShipments = SELECTEDVALUE(Shipments[_AuditSource])
+VAR StampReturns = SELECTEDVALUE(Returns[_AuditSource])
+RETURN ADDCOLUMNS(Results, "OrdersSource", StampOrders, "OrderLinesSource", StampOrderLines, "ShipmentsSource", StampShipments, "ReturnsSource", StampReturns)
+ORDER BY Orders[OrderID]

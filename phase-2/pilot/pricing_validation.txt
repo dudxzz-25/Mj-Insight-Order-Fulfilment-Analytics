@@ -1,0 +1,1 @@
+Executed arithmetic assertions: 5 of 5 pricing rows PASS. 6 hours/day and USD 35/hour; all variants reconcile to base plus additions.

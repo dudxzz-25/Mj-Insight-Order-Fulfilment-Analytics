@@ -1,0 +1,24 @@
+{
+  "scope": "Local source SQL entitlement/target reference versus Phase 1 store-month expected reference; not native RLS proof",
+  "roles": 6,
+  "months": 24,
+  "probes_per_month": 12,
+  "metrics_per_probe": 10,
+  "checks": 17280,
+  "failed": 0,
+  "passed": 17280,
+  "negative_controls": [
+    {
+      "test": "unauthorized revenue",
+      "detected_failures": 1
+    },
+    {
+      "test": "missing probe",
+      "detected_failures": 1
+    },
+    {
+      "test": "partial target zero",
+      "detected_failures": 1
+    }
+  ]
+}

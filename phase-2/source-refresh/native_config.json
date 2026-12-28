@@ -1,0 +1,254 @@
+{
+  "cases": [
+    {
+      "name": "legacy native refresh",
+      "expected": "phase-2/source-refresh/legacy_expected.csv",
+      "actual": "phase-2/source-refresh/legacy_actual.tsv",
+      "actual_csv": {
+        "delimiter": "\t"
+      },
+      "evidence": "Requires separately captured native refresh export, not local lab output",
+      "keys": [
+        {
+          "expected": "OrderID"
+        },
+        {
+          "expected": "Scenario"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "OrderedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "CancelledQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ShippedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OpenQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ReturnedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "FillRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "EligibleOrders",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OTIFOrders",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OTIFRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OrdersSource",
+          "type": "text"
+        },
+        {
+          "expected": "OrderLinesSource",
+          "type": "text"
+        },
+        {
+          "expected": "ShipmentsSource",
+          "type": "text"
+        },
+        {
+          "expected": "ReturnsSource",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "target native refresh",
+      "expected": "phase-2/source-refresh/target_expected.csv",
+      "actual": "phase-2/source-refresh/target_actual.tsv",
+      "actual_csv": {
+        "delimiter": "\t"
+      },
+      "evidence": "Requires separately captured native refresh export, not local lab output",
+      "keys": [
+        {
+          "expected": "OrderID"
+        },
+        {
+          "expected": "Scenario"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "OrderedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "CancelledQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ShippedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OpenQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "ReturnedQuantity",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "FillRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "EligibleOrders",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OTIFOrders",
+          "abs_tol": "0",
+          "allow_blank": false,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OTIFRate",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "expected": "OrdersSource",
+          "type": "text"
+        },
+        {
+          "expected": "OrderLinesSource",
+          "type": "text"
+        },
+        {
+          "expected": "ShipmentsSource",
+          "type": "text"
+        },
+        {
+          "expected": "ReturnsSource",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

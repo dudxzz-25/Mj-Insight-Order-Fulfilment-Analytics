@@ -1,0 +1,40 @@
+table RLSAudit
+
+	column ProbeStore
+		dataType: int64
+		sourceColumn: ProbeStore
+		summarizeBy: none
+
+	measure AllowedStore = CALCULATE(COALESCE(COUNTROWS(dStores),0), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0
+
+	measure SalesRows = CALCULATE(COALESCE(COUNTROWS(fSales),0), DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0
+
+	measure Revenue = CALCULATE([Total Revenue], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0.0000
+
+	measure TargetRows = CALCULATE(COALESCE(COUNTROWS(fTargets),0), DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0
+
+	measure RevenueTarget = CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0.0000
+
+	measure ProfitTarget = CALCULATE([Profit Target], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0.0000
+
+	measure PartialTarget = CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,15)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]))
+		formatString: 0.0000
+
+	measure ProductTarget = CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores), TREATAS({SELECTEDVALUE(RLSAudit[ProbeStore])}, dStores[StoreID]), dProducts[ProductID] = 1)
+		formatString: 0.0000
+
+	measure AllStoreRevenue = CALCULATE([Total Revenue], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores))
+		formatString: 0.0000
+
+	measure AllStoreTarget = CALCULATE([Revenue Target], DATESBETWEEN(dDate[Date], DATE(2025,1,1), DATE(2025,1,31)), REMOVEFILTERS(dStores))
+		formatString: 0.0000
+
+	partition RLSAudit = m
+		mode: import
+		source = #table(type table [ProbeStore = Int64.Type], {{1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12}})
