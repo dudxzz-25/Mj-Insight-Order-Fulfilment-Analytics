@@ -1,0 +1,2 @@
+usage_start_time,usage_end_time,sku_name,usage_unit,usage_quantity,currency_code,billing_records,missing_price_rows,estimated_list_cost
+2026-12-23T18:00:00.000+00:00,2026-12-23T19:00:00.000+00:00,PREMIUM_SERVERLESS_SQL_COMPUTE_US_EAST_OHIO,DBU,1.355621111111111111,USD,1,0,0.948935
