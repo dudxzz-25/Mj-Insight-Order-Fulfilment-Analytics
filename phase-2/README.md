@@ -1,5 +1,7 @@
 # MJ Insight technical review — Phase 2 (items 01–08)
 
+**[Start here: delivery checklist and editable Power BI projects](DELIVERY_CHECKLIST.md)**
+
 This branch adds a separate Phase 2 directory. Phase 1 files and main are preserved. All inputs are synthetic; no client data, employer records or credentials are included.
 
 | Item | Implementation | Executed evidence | Remaining acceptance gate |
