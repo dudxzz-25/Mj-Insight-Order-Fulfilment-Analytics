@@ -5,7 +5,7 @@ This branch adds a separate Phase 2 directory. Phase 1 files and main are preser
 | Item | Implementation | Executed evidence | Remaining acceptance gate |
 |---|---|---|---|
 | 01 Reusable QA kit | Config-driven CSV comparator, JSON/HTML client report; order fulfilment and retail profiles | 16 unit tests; 4,176 of 4,176 comparisons pass using separately captured native Phase 1 exports | Fresh engine execution only if specifically required |
-| 02 All measures | PBIP report/model inventory; independent reference, export DAX and QA config for all direct measures | 55 measures inspected, 49 displayed, 1 indirect, 5 not reachable; 207 scopes × 49 = 10,143 expected cells; 231 cross-checks to original reference; 5 unit tests | Execute new DAX export; only 9 measures have captured order-level native data from Phase 1 |
+| 02 All measures | PBIP report/model inventory; independent reference, export DAX and QA config for all direct measures | 55 measures inspected, 49 displayed, 1 indirect, 5 not reachable; 207 scopes × 49 = **10,143/10,143 actual native DAX checks PASS**, 0 failures; 231 prior reference cross-checks; 5 unit tests | Arbitrary cross-filter combinations and non-direct measures not individually tested |
 | 03 Delta warehouse | Immutable Delta CDC ledger, SQL MERGE, SCD2 and late/deleted fact views; native 23-scenario parity runner | 10 offline contract tests and 23 original SQLite tests; **23/23 actual Databricks Delta parity tests PASS**, exact fixture verified; dimensional views published and MERGE history inspected | Production hardening outside the synthetic prototype; design uses one Delta ledger and SQL views |
 | 04 SQL warehouse benchmark | Native 10M fact CTAS, daily aggregate, six query variants, exact equivalence and telemetry SQL | Local analogue plus native Free Edition synthetic learning run: 10M rows, 960 measure equivalents, five paired repetitions, native query profiles, 36/36 system-history statement matches | Actual interval usage 1.355621 DBU and USD 0.948935 list-price estimate verified on Dec 28; per-variant cost is not separately attributable |
 
@@ -29,13 +29,13 @@ The script reads the existing PBIP archive's model.bim and structured report JSO
 - Indirect: OnTimeShippedQuantity.
 - Unreferenced in report dependency closure: Checks, Open Quantity Rate, Pass Rate, Passed Checks, Validation Status.
 
-[Independent expected CSV](measure-audit/expected.csv) has 200 individual orders, six scenario families and one total. Uses original SQL facts and labelled expectations, separately computes ratios, statuses, expected measures and UAT counts. The extended aggregate totals agree with the first-phase operational reference. The 9 phase-one native measure exports are covered by item 01. The new native coverage is **not executed**.
+[Independent expected CSV](measure-audit/expected.csv) has 200 individual orders, six scenario families and one total. Uses original SQL facts and labelled expectations, separately computes ratios, statuses, expected measures and UAT counts. The extended aggregate totals agree with the first-phase operational reference. The 9 phase-one native measure exports are covered by item 01. The new native coverage is **executed and passed**: [native acceptance evidence, 2026-12-28](measure-audit/NATIVE_ACCEPTANCE_2026-12-28.md) documents the independently reconciled, user-captured native DAX Query View result (10,143/10,143 PASS).
 
 In Power BI Desktop open the unchanged PBIX and DAX Query View, execute [all_report_measures.dax](measure-audit/all_report_measures.dax), and export the unrounded result to phase-2/measure-audit/native_actual.csv. Use exactly the exported alias headers, with Scope and Key. Do not use expected.csv as actual. Run:
 
     python phase-2/qa/qa.py phase-2/measure-audit/native_config.json --out phase-2/measure-audit/native_evidence
 
-Verify no missing/extra keys and all 10,143 expected cells, investigate discrepancies, retain original native CSV and query screenshot. Only then claim full native reconciliation. Six report pages are included by their direct measure usage, but arbitrary visual cross-filter combinations and external reports are not covered by these three grain levels.
+The supplied native clipboard export is archived, with a reproducible conversion script and original source hash. The executed reconciliation verified all 10,143 cells and no missing/extra keys. Screenshot evidence is not included for this new export. Six report pages are included by their direct measure usage, but arbitrary visual cross-filter combinations and external reports are not covered by these three grain levels.
 
 ## 03 — Delta warehouse
 
@@ -58,4 +58,4 @@ Read the [runbook](benchmark/RUNBOOK.md). The initial [local results](benchmark/
 
 ## Release note
 
-The package is an incremental technical review checkpoint. Items 01, 03 and 04 have native or independently captured evidence (item 04 billing is interval-level, not per-variant); item 02 still requires the full native DAX export. No email sent, no pilot scheduled, no production system accessed. No credentials committed. No service purchased. Evidence from the first review is identified as previously captured; local simulations remain labelled local.
+The package is an incremental technical review checkpoint. All four items now have executed or independently captured evidence (item 02 covers 49 direct measures across 207 scopes; item 04 billing is interval-level, not per-variant). No email sent, no pilot scheduled, no production system accessed. No credentials committed. No service purchased. Evidence from the first review is identified as previously captured; local simulations remain labelled local.
