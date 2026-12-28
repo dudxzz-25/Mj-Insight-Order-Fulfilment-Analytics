@@ -1,0 +1,148 @@
+measure,scope,checks,passed,failed
+Active Orders,FAMILY,6,6,0
+Active Orders,ORDER,200,200,0
+Active Orders,TOTAL,1,1,0
+Average Fulfilment Days,FAMILY,6,6,0
+Average Fulfilment Days,ORDER,200,200,0
+Average Fulfilment Days,TOTAL,1,1,0
+Cancellation Rate,FAMILY,6,6,0
+Cancellation Rate,ORDER,200,200,0
+Cancellation Rate,TOTAL,1,1,0
+CancelledQuantity,FAMILY,6,6,0
+CancelledQuantity,ORDER,200,200,0
+CancelledQuantity,TOTAL,1,1,0
+EligibleOrders,FAMILY,6,6,0
+EligibleOrders,ORDER,200,200,0
+EligibleOrders,TOTAL,1,1,0
+Expected CancelledQuantity,FAMILY,6,6,0
+Expected CancelledQuantity,ORDER,200,200,0
+Expected CancelledQuantity,TOTAL,1,1,0
+Expected EligibleOrders,FAMILY,6,6,0
+Expected EligibleOrders,ORDER,200,200,0
+Expected EligibleOrders,TOTAL,1,1,0
+Expected FillRate,FAMILY,6,6,0
+Expected FillRate,ORDER,200,200,0
+Expected FillRate,TOTAL,1,1,0
+Expected OTIFOrders,FAMILY,6,6,0
+Expected OTIFOrders,ORDER,200,200,0
+Expected OTIFOrders,TOTAL,1,1,0
+Expected OTIFRate,FAMILY,6,6,0
+Expected OTIFRate,ORDER,200,200,0
+Expected OTIFRate,TOTAL,1,1,0
+Expected OpenQuantity,FAMILY,6,6,0
+Expected OpenQuantity,ORDER,200,200,0
+Expected OpenQuantity,TOTAL,1,1,0
+Expected OrderedQuantity,FAMILY,6,6,0
+Expected OrderedQuantity,ORDER,200,200,0
+Expected OrderedQuantity,TOTAL,1,1,0
+Expected ReturnedQuantity,FAMILY,6,6,0
+Expected ReturnedQuantity,ORDER,200,200,0
+Expected ReturnedQuantity,TOTAL,1,1,0
+Expected ShippedQuantity,FAMILY,6,6,0
+Expected ShippedQuantity,ORDER,200,200,0
+Expected ShippedQuantity,TOTAL,1,1,0
+Failed Checks,FAMILY,6,6,0
+Failed Checks,ORDER,200,200,0
+Failed Checks,TOTAL,1,1,0
+FillRate,FAMILY,6,6,0
+FillRate,ORDER,200,200,0
+FillRate,TOTAL,1,1,0
+Full Fulfilment Rate,FAMILY,6,6,0
+Full Fulfilment Rate,ORDER,200,200,0
+Full Fulfilment Rate,TOTAL,1,1,0
+Fully Cancelled Orders,FAMILY,6,6,0
+Fully Cancelled Orders,ORDER,200,200,0
+Fully Cancelled Orders,TOTAL,1,1,0
+Fully Fulfilled Orders,FAMILY,6,6,0
+Fully Fulfilled Orders,ORDER,200,200,0
+Fully Fulfilled Orders,TOTAL,1,1,0
+Late Fully Fulfilled Orders,FAMILY,6,6,0
+Late Fully Fulfilled Orders,ORDER,200,200,0
+Late Fully Fulfilled Orders,TOTAL,1,1,0
+Missed Incomplete Orders,FAMILY,6,6,0
+Missed Incomplete Orders,ORDER,200,200,0
+Missed Incomplete Orders,TOTAL,1,1,0
+Net Commitment,FAMILY,6,6,0
+Net Commitment,ORDER,200,200,0
+Net Commitment,TOTAL,1,1,0
+NetRetainedQuantity,FAMILY,6,6,0
+NetRetainedQuantity,ORDER,200,200,0
+NetRetainedQuantity,TOTAL,1,1,0
+Not Yet Due Open Quantity,FAMILY,6,6,0
+Not Yet Due Open Quantity,ORDER,200,200,0
+Not Yet Due Open Quantity,TOTAL,1,1,0
+OTIF Missed Orders,FAMILY,6,6,0
+OTIF Missed Orders,ORDER,200,200,0
+OTIF Missed Orders,TOTAL,1,1,0
+OTIFOrders,FAMILY,6,6,0
+OTIFOrders,ORDER,200,200,0
+OTIFOrders,TOTAL,1,1,0
+OTIFRate,FAMILY,6,6,0
+OTIFRate,ORDER,200,200,0
+OTIFRate,TOTAL,1,1,0
+OpenQuantity,FAMILY,6,6,0
+OpenQuantity,ORDER,200,200,0
+OpenQuantity,TOTAL,1,1,0
+Order Count,FAMILY,6,6,0
+Order Count,ORDER,200,200,0
+Order Count,TOTAL,1,1,0
+OrderedQuantity,FAMILY,6,6,0
+OrderedQuantity,ORDER,200,200,0
+OrderedQuantity,TOTAL,1,1,0
+Orders With Cancellation,FAMILY,6,6,0
+Orders With Cancellation,ORDER,200,200,0
+Orders With Cancellation,TOTAL,1,1,0
+Orders With Return,FAMILY,6,6,0
+Orders With Return,ORDER,200,200,0
+Orders With Return,TOTAL,1,1,0
+Overdue Open Orders,FAMILY,6,6,0
+Overdue Open Orders,ORDER,200,200,0
+Overdue Open Orders,TOTAL,1,1,0
+Overdue Open Quantity,FAMILY,6,6,0
+Overdue Open Quantity,ORDER,200,200,0
+Overdue Open Quantity,TOTAL,1,1,0
+Partially Fulfilled Orders,FAMILY,6,6,0
+Partially Fulfilled Orders,ORDER,200,200,0
+Partially Fulfilled Orders,TOTAL,1,1,0
+Primary Checks,FAMILY,6,6,0
+Primary Checks,ORDER,200,200,0
+Primary Checks,TOTAL,1,1,0
+Primary Failed Checks,FAMILY,6,6,0
+Primary Failed Checks,ORDER,200,200,0
+Primary Failed Checks,TOTAL,1,1,0
+Primary Pass Rate,FAMILY,6,6,0
+Primary Pass Rate,ORDER,200,200,0
+Primary Pass Rate,TOTAL,1,1,0
+Primary Passed Checks,FAMILY,6,6,0
+Primary Passed Checks,ORDER,200,200,0
+Primary Passed Checks,TOTAL,1,1,0
+Primary Validation Status,FAMILY,6,6,0
+Primary Validation Status,ORDER,200,200,0
+Primary Validation Status,TOTAL,1,1,0
+Return Rate,FAMILY,6,6,0
+Return Rate,ORDER,200,200,0
+Return Rate,TOTAL,1,1,0
+ReturnedQuantity,FAMILY,6,6,0
+ReturnedQuantity,ORDER,200,200,0
+ReturnedQuantity,TOTAL,1,1,0
+ShippedQuantity,FAMILY,6,6,0
+ShippedQuantity,ORDER,200,200,0
+ShippedQuantity,TOTAL,1,1,0
+Supporting Checks,FAMILY,6,6,0
+Supporting Checks,ORDER,200,200,0
+Supporting Checks,TOTAL,1,1,0
+Supporting Failed Checks,FAMILY,6,6,0
+Supporting Failed Checks,ORDER,200,200,0
+Supporting Failed Checks,TOTAL,1,1,0
+Supporting Pass Rate,FAMILY,6,6,0
+Supporting Pass Rate,ORDER,200,200,0
+Supporting Pass Rate,TOTAL,1,1,0
+Supporting Passed Checks,FAMILY,6,6,0
+Supporting Passed Checks,ORDER,200,200,0
+Supporting Passed Checks,TOTAL,1,1,0
+Supporting Validation Status,FAMILY,6,6,0
+Supporting Validation Status,ORDER,200,200,0
+Supporting Validation Status,TOTAL,1,1,0
+Unshipped Orders,FAMILY,6,6,0
+Unshipped Orders,ORDER,200,200,0
+Unshipped Orders,TOTAL,1,1,0
