@@ -1,4 +1,50 @@
-# MJ Insight | Order Fulfilment Analytics
+# MJ Insight | BI & Data Engineering Technical Assessment
+
+**Power BI · DAX · Oracle SQL · Python QA · Databricks SQL · Delta Lake**
+
+End-to-end analytics, data engineering and delivery assurance demonstration for MJ Insight's two-stage technical review. All assessment datasets are synthetic. Native platform captures, independently calculated references, offline simulations and outstanding acceptance gates are clearly distinguished.
+
+## Start here — latest submission
+
+| | Review |
+|---|---|
+| **Phase 2 · Platform implementation and validation** | **[Open the latest assessment](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/tree/phase-2-final-acceptance/phase-2)** · [Delivery checklist](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/DELIVERY_CHECKLIST.md) · [Evidence and limitations](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/quality/README.md) |
+| **Phase 1 · Original technical assessment** | [Original submission snapshot](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/tree/46728a6a9f52c82c1ba43d6a13067bd3976a57b2) · detailed original evidence below |
+
+### Phase 2 at a glance
+
+| Evidence | Observed result |
+|---|---:|
+| DAX measures reconciled | **55/55** |
+| Native DAX comparisons | **28,325/28,325 passed** |
+| Native Delta regression tests | **23/23 passed** |
+| Databricks SQL benchmark | **10 million synthetic fact rows** |
+| Native source-switch reconciliation | **5,200/5,200 passed** |
+
+Test counts describe distinct evidence suites; overlapping checks are not added together.
+
+## Phase 2 — reviewer navigation
+
+| Item | Deliverable | Evidence |
+|---|---|---|
+| 01 | Reusable Python QA framework | [QA kit and configuration](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/tree/phase-2-final-acceptance/phase-2/qa) |
+| 02 | All-measure DAX reconciliation | [55-measure native acceptance](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/measure-audit/NATIVE_ACCEPTANCE_2026-12-28.md) |
+| 03 | Delta incremental warehouse | [Native 23-scenario parity](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/delta/NATIVE_PARITY_2026-12-23.md) |
+| 04 | Native SQL warehouse benchmark | [Measured profiles and billing evidence](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/benchmark/NATIVE_LEARNING_RUN_2026-12-23.md) |
+| 05 | Power BI source switch | [Migration and refresh evidence](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/source-refresh/README.md) |
+| 06 | Regional row-level security | [RLS and target validation](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/rls/README.md) |
+| 07 | Incremental refresh and query folding | [Policy, folding and historical corrections](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/incremental-refresh/README.md) |
+| 08 | Detailed paid pilot | [Templates, scope options and pricing](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/pilot/README.md) |
+
+**Editable Power BI projects:** [Source migration](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/models/05_Source_Switch_PBIP.zip) · [Regional RLS](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/models/06_RLS_PBIP.zip) · [Incremental refresh](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/models/07_Incremental_Refresh_PBIP.zip). Extract the relevant project and follow the delivery checklist before opening it in Desktop.
+
+**Acceptance boundaries:** the Databricks experiment measured a shared billing interval, not separate per-variant monetary costs. Power BI Service viewer testing and physical incremental-refresh partition execution require an authorized environment. See the [complete evidence index](https://github.com/dudxzz-25/Mj-Insight-Order-Fulfilment-Analytics/blob/phase-2-final-acceptance/phase-2/DELIVERY_CHECKLIST.md) for precise scope and reproducibility. The pilot is a non-binding proposal, not a booked engagement.
+
+---
+
+# Phase 1 — original technical assessment
+
+The following is the original review narrative, retained as historical documentation. References to pending validations in this section describe the Phase 1 state; the Phase 2 index above records subsequent evidence.
 
 Power BI analytics and business-rule validation for order fulfilment, using synthetic regression data as of 20 December 2026.
 
