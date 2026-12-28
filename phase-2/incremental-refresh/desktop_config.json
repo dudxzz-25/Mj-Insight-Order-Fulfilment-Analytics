@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "name": "Native Power BI Desktop full-window reload versus Databricks",
+      "expected": "phase-2/incremental-refresh/databricks_monthly_actual.csv",
+      "actual": "phase-2/incremental-refresh/desktop_monthly_actual.tsv",
+      "evidence": "User-supplied native Power BI Desktop DAX export of the full-window compatibility view import, 28 December 2026",
+      "keys": [
+        {
+          "expected": "LojaID",
+          "actual": "StoreID"
+        },
+        {
+          "expected": "AnoMes",
+          "actual": "YearMonth"
+        }
+      ],
+      "measures": [
+        {
+          "expected": "SalesRows",
+          "abs_tol": "0"
+        },
+        {
+          "expected": "Revenue",
+          "abs_tol": "0.0001"
+        },
+        {
+          "expected": "Profit",
+          "abs_tol": "0.0001"
+        }
+      ],
+      "actual_csv": {
+        "delimiter": "\t"
+      }
+    }
+  ]
+}

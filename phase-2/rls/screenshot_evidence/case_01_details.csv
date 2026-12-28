@@ -1,0 +1,121 @@
+key,metric,expected,actual,status,detail
+"[""1""]",AllowedStore,1,1,PASS,0
+"[""1""]",SalesRows,59,59,PASS,0
+"[""1""]",Revenue,94751.3315,94751.3315,PASS,0.0000
+"[""1""]",TargetRows,1,1,PASS,0
+"[""1""]",RevenueTarget,83057.71,83057.7100,PASS,0.0000
+"[""1""]",ProfitTarget,15780.96,15780.9600,PASS,0.0000
+"[""1""]",PartialTarget,,,PASS,blank comparison
+"[""1""]",ProductTarget,,,PASS,blank comparison
+"[""1""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""1""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""10""]",AllowedStore,0,0,PASS,0
+"[""10""]",SalesRows,0,0,PASS,0
+"[""10""]",Revenue,,,PASS,blank comparison
+"[""10""]",TargetRows,0,0,PASS,0
+"[""10""]",RevenueTarget,,,PASS,blank comparison
+"[""10""]",ProfitTarget,,,PASS,blank comparison
+"[""10""]",PartialTarget,,,PASS,blank comparison
+"[""10""]",ProductTarget,,,PASS,blank comparison
+"[""10""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""10""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""11""]",AllowedStore,0,0,PASS,0
+"[""11""]",SalesRows,0,0,PASS,0
+"[""11""]",Revenue,,,PASS,blank comparison
+"[""11""]",TargetRows,0,0,PASS,0
+"[""11""]",RevenueTarget,,,PASS,blank comparison
+"[""11""]",ProfitTarget,,,PASS,blank comparison
+"[""11""]",PartialTarget,,,PASS,blank comparison
+"[""11""]",ProductTarget,,,PASS,blank comparison
+"[""11""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""11""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""12""]",AllowedStore,0,0,PASS,0
+"[""12""]",SalesRows,0,0,PASS,0
+"[""12""]",Revenue,,,PASS,blank comparison
+"[""12""]",TargetRows,0,0,PASS,0
+"[""12""]",RevenueTarget,,,PASS,blank comparison
+"[""12""]",ProfitTarget,,,PASS,blank comparison
+"[""12""]",PartialTarget,,,PASS,blank comparison
+"[""12""]",ProductTarget,,,PASS,blank comparison
+"[""12""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""12""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""2""]",AllowedStore,1,1,PASS,0
+"[""2""]",SalesRows,54,54,PASS,0
+"[""2""]",Revenue,79590.8770,79590.8770,PASS,0.0000
+"[""2""]",TargetRows,1,1,PASS,0
+"[""2""]",RevenueTarget,44780.13,44780.1300,PASS,0.0000
+"[""2""]",ProfitTarget,8508.23,8508.2300,PASS,0.0000
+"[""2""]",PartialTarget,,,PASS,blank comparison
+"[""2""]",ProductTarget,,,PASS,blank comparison
+"[""2""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""2""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""3""]",AllowedStore,1,1,PASS,0
+"[""3""]",SalesRows,71,71,PASS,0
+"[""3""]",Revenue,91529.0655,91529.0655,PASS,0.0000
+"[""3""]",TargetRows,1,1,PASS,0
+"[""3""]",RevenueTarget,104891.80,104891.8000,PASS,0.0000
+"[""3""]",ProfitTarget,19929.44,19929.4400,PASS,0.0000
+"[""3""]",PartialTarget,,,PASS,blank comparison
+"[""3""]",ProductTarget,,,PASS,blank comparison
+"[""3""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""3""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""4""]",AllowedStore,1,1,PASS,0
+"[""4""]",SalesRows,35,35,PASS,0
+"[""4""]",Revenue,62825.5515,62825.5515,PASS,0.0000
+"[""4""]",TargetRows,1,1,PASS,0
+"[""4""]",RevenueTarget,64128.80,64128.8000,PASS,0.0000
+"[""4""]",ProfitTarget,12184.47,12184.4700,PASS,0.0000
+"[""4""]",PartialTarget,,,PASS,blank comparison
+"[""4""]",ProductTarget,,,PASS,blank comparison
+"[""4""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""4""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""5""]",AllowedStore,0,0,PASS,0
+"[""5""]",SalesRows,0,0,PASS,0
+"[""5""]",Revenue,,,PASS,blank comparison
+"[""5""]",TargetRows,0,0,PASS,0
+"[""5""]",RevenueTarget,,,PASS,blank comparison
+"[""5""]",ProfitTarget,,,PASS,blank comparison
+"[""5""]",PartialTarget,,,PASS,blank comparison
+"[""5""]",ProductTarget,,,PASS,blank comparison
+"[""5""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""5""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""6""]",AllowedStore,0,0,PASS,0
+"[""6""]",SalesRows,0,0,PASS,0
+"[""6""]",Revenue,,,PASS,blank comparison
+"[""6""]",TargetRows,0,0,PASS,0
+"[""6""]",RevenueTarget,,,PASS,blank comparison
+"[""6""]",ProfitTarget,,,PASS,blank comparison
+"[""6""]",PartialTarget,,,PASS,blank comparison
+"[""6""]",ProductTarget,,,PASS,blank comparison
+"[""6""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""6""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""7""]",AllowedStore,0,0,PASS,0
+"[""7""]",SalesRows,0,0,PASS,0
+"[""7""]",Revenue,,,PASS,blank comparison
+"[""7""]",TargetRows,0,0,PASS,0
+"[""7""]",RevenueTarget,,,PASS,blank comparison
+"[""7""]",ProfitTarget,,,PASS,blank comparison
+"[""7""]",PartialTarget,,,PASS,blank comparison
+"[""7""]",ProductTarget,,,PASS,blank comparison
+"[""7""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""7""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""8""]",AllowedStore,0,0,PASS,0
+"[""8""]",SalesRows,0,0,PASS,0
+"[""8""]",Revenue,,,PASS,blank comparison
+"[""8""]",TargetRows,0,0,PASS,0
+"[""8""]",RevenueTarget,,,PASS,blank comparison
+"[""8""]",ProfitTarget,,,PASS,blank comparison
+"[""8""]",PartialTarget,,,PASS,blank comparison
+"[""8""]",ProductTarget,,,PASS,blank comparison
+"[""8""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""8""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000
+"[""9""]",AllowedStore,0,0,PASS,0
+"[""9""]",SalesRows,0,0,PASS,0
+"[""9""]",Revenue,,,PASS,blank comparison
+"[""9""]",TargetRows,0,0,PASS,0
+"[""9""]",RevenueTarget,,,PASS,blank comparison
+"[""9""]",ProfitTarget,,,PASS,blank comparison
+"[""9""]",PartialTarget,,,PASS,blank comparison
+"[""9""]",ProductTarget,,,PASS,blank comparison
+"[""9""]",AllStoreRevenue,328696.8255,328696.8255,PASS,0.0000
+"[""9""]",AllStoreTarget,296858.44,296858.4400,PASS,0.0000

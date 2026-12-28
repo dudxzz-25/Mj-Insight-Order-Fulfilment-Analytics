@@ -1,7 +1,7 @@
 """Build a separate evidence-ready Retail V3 PBIP from the original editable project."""
 import argparse,json,shutil,zipfile
 from pathlib import Path
-ROLES={'Manager_Southeast':'Sudeste','Manager_South':'Sul','Manager_CentralWest':'Centro-Oeste','Manager_Northeast':'Nordeste','Manager_North':'Norte','Deny_All':None}
+ROLES={'Manager_Southeast':'Southeast','Manager_South':'South','Manager_CentralWest':'Central-West','Manager_Northeast':'Northeast','Manager_North':'North','Deny_All':None}
 METRICS={
  'AllowedStore':'COALESCE(COUNTROWS(dStores),0)',
  'SalesRows':'COALESCE(COUNTROWS(fSales),0)',

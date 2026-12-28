@@ -15,10 +15,17 @@ def load(p):
 def write(p,rows,fields):
     with p.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
-def db(raw):
+def db(raw, model):
+    # Read the actual model translation, rather than assume raw CSV labels survive Power Query.
+    m=(model/'definition/tables/dStores.tmdl').read_text(encoding='utf-8')
+    match=re.search(r'Record.FieldOrDefault\(\[(.*?)\], _, _\)',m)
+    if not match: raise ValueError('Missing model region translation')
+    translation=dict(re.findall(r'\#"([^"]+)" = "([^"]+)"',match[1]))
+    if len(translation)!=5: raise ValueError('Incomplete region translation')
+    
     c=sqlite3.connect(':memory:')
     c.executescript('CREATE TABLE stores(id INTEGER PRIMARY KEY,region TEXT); CREATE TABLE sales(id INTEGER PRIMARY KEY,store INTEGER,day TEXT,product INTEGER,quantity INTEGER,price REAL,discount REAL); CREATE TABLE targets(store INTEGER,day TEXT,revenue REAL,profit REAL,PRIMARY KEY(store,day));')
-    c.executemany('INSERT INTO stores VALUES (?,?)',[(r['LojaID'],r['Regiao']) for r in load(raw/'dLojas.csv')])
+    c.executemany('INSERT INTO stores VALUES (?,?)',[(r['LojaID'],translation[r['Regiao']]) for r in load(raw/'dLojas.csv')])
     unique={}
     for r in load(raw/'fVendas.csv'):
         if r['VendaID'] in unique and unique[r['VendaID']]!=r:raise ValueError('Conflicting duplicate')
@@ -60,14 +67,14 @@ def evaluate(c,role,month):
         results.append(dict(zip(['ProbeStore',*METRICS],[s,*vals])))
     return results
 
-def main(raw):
-    c=db(raw); stores={int(r['LojaID']):r['Regiao'] for r in load(raw/'dLojas.csv')}
+def main(raw, model):
+    c=db(raw, model); stores={int(r['LojaID']):r['Regiao'] for r in load(raw/'dLojas.csv')}
     ref={(int(r['LojaID']),r['AnoMes']):r for r in load(ROOT/'03-retail-sales-analytics/store_month_reference.csv')}
     months=sorted({m for _,m in ref}); native_cases=[]; offline_cases=[]; records=[]; neg=[]
     fields=['ProbeStore',*METRICS]
     for role,region in ROLES.items():
         def expected(m):
-            permitted=[s for s,r in stores.items() if region is not None and r==region]
+            permitted=list({'Manager_Southeast':(1,2,3,4),'Manager_South':(5,6),'Manager_CentralWest':(7,8),'Manager_Northeast':(9,10,11),'Manager_North':(12,),'Deny_All':()}[role])
             allrev=sum((Decimal(ref[s,m]['Revenue']) for s in permitted),Decimal(0)) if permitted else None
             allt=sum((Decimal(ref[s,m]['RevenueTarget']) for s in permitted),Decimal(0)) if permitted else None
             return [dict(zip(fields,[s,int(s in permitted),int(ref[s,m]['SalesRows']) if s in permitted else 0,ref[s,m]['Revenue'] if s in permitted else None,int(s in permitted),ref[s,m]['RevenueTarget'] if s in permitted else None,ref[s,m]['ProfitTarget'] if s in permitted else None,None,None,allrev,allt])) for s in sorted(stores)]
@@ -100,4 +107,4 @@ def main(raw):
     (BASE/'local_results.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2));assert not failures,failures[:5]
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('raw',type=Path);a=p.parse_args();main(a.raw)
+    p=argparse.ArgumentParser();p.add_argument('raw',type=Path);p.add_argument('--model',type=Path,required=True,help='Actual Retail V3 SemanticModel folder');a=p.parse_args();main(a.raw,a.model)

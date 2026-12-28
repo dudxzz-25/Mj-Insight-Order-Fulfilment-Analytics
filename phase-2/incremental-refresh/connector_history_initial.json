@@ -1,0 +1,12 @@
+{
+ "source": "Native Databricks Query History, PowerBI client",
+ "statement_id": "01f202c9-dce3-18be-9a2a-be064a0d8750",
+ "activity_id": "da8ff58f-d853-477e-941d-c72368ab3928",
+ "start": "2026-12-28T11:20:41-03:00",
+ "duration_ms": 269,
+ "cached_result": true,
+ "rows_returned": 15485,
+ "desktop_january_preview_rows": 529,
+ "statement": "select `VendaID`, `PedidoID`, `Data`, `ClienteID`, `ProdutoID`, `LojaID`, `CanalID`, `Quantidade`, `PrecoUnitario`, `CustoUnitario`, `Desconto` from `workspace`.`default`.`mj_phase2_sales_clean`",
+ "conclusion":"FAIL server-side filtering. The source returned all rows after the DateTime conversion; Desktop correctly filtered locally. This is not folding evidence."
+}

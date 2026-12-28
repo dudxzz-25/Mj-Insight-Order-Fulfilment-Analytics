@@ -1,0 +1,19 @@
+{
+  "evidence_type": "User-supplied Power BI Desktop incremental-refresh dialog screenshots, inspected visually",
+  "date": "2026-12-28",
+  "table": "fSales",
+  "incremental_refresh_enabled": true,
+  "archive_period": 36,
+  "archive_granularity": "months",
+  "refresh_period": 3,
+  "refresh_granularity": "months",
+  "directquery_realtime": false,
+  "only_refresh_complete_months": false,
+  "detect_data_changes": false,
+  "displayed_archive_start": "2023-12-01",
+  "displayed_archive_end_inclusive": "2026-09-30",
+  "displayed_incremental_start": "2026-10-01",
+  "displayed_incremental_end_inclusive": "2026-12-31",
+  "apply_button_disabled": true,
+  "conclusion": "PASS: native Desktop policy settings match the specified Import policy. No Power BI Service deployment or partition execution tested."
+}

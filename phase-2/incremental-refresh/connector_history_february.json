@@ -1,0 +1,14 @@
+{
+  "source": "Native Databricks Query History, PowerBI client",
+  "statement_id": "01f202ca-d1f8-1f65-9422-f92cff0d3a71",
+  "activity_id": "8ce5d245-245c-49de-9aa4-085809d809a6",
+  "start": "2026-12-28T11:27:33-03:00",
+  "duration_ms": 454,
+  "rows_returned": 522,
+  "rows_read": 522,
+  "bytes_read_display": "218.44 KB",
+  "bytes_read_from_cache_pct": 100,
+  "statement": "select `VendaID`, `PedidoID`, `Data`, `ClienteID`, `ProdutoID`, `LojaID`, `CanalID`, `Quantidade`, `PrecoUnitario`, `CustoUnitario`, `Desconto` from `workspace`.`default`.`mj_phase2_sales_powerbi` where `Data` >= { ts '2025-02-01 00:00:00' } and `Data` < { ts '2025-03-01 00:00:00' } limit 1000",
+  "conclusion": "PASS: actual Desktop preview pushed both changed February half-open range predicates to Databricks. The preview limit exceeds the 522 matches. Not a Service partition refresh or uncached speed benchmark.",
+  "desktop_february_preview_rows": 522
+}
