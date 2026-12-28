@@ -4,7 +4,7 @@
       "name": "49 report measures / all scopes",
       "expected": "phase-2/measure-audit/expected.csv",
       "actual": "phase-2/measure-audit/native_actual.csv",
-      "evidence": "NEW native DAX export required; do not copy expected to actual",
+      "evidence": "Native Power BI DAX Query View result supplied by user, 2026-12-28; independent expected fixture",
       "keys": [
         {
           "expected": "Scope"
