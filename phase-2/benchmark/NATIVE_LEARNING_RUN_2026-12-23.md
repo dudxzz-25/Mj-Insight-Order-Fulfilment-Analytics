@@ -66,7 +66,7 @@ The native profile graph was opened in Databricks after execution:
 
 Operator times are profile measurements, not the entire wall-clock latency; displayed zeros reflect UI precision. The native profile export button was attempted but no completed file was available; the operator and query metrics above were directly transcribed from the visible native profile. The saved query and statement IDs permit review inside the workspace.
 
-## System-table telemetry: delayed history, billing data unavailable
+## System-table telemetry: delayed history and billing ingestion
 
 `SHOW SCHEMAS IN system` exposed both `query` and `billing`. At 15:43 GMT-03 the initial one-hour queries returned zero tagged history rows and no billing rows. A second unfiltered diagnostic at 18:43:53.639 UTC returned 0 history rows, null newest timestamp, and 0 matches to the two known statement IDs; billing usage also returned 0 rows.
 
@@ -83,11 +83,30 @@ A delayed recheck at 18:56:37.725 UTC returned **115 visible history rows**, new
 
 For each row above, the minimum and maximum read rows, read bytes and produced rows across the five observations were equal. All 30 measured statements had `from_result_cache=false` (5 false, 0 true for each variant). This does not contradict the 100% data cache shown in the actual R5 full-year profiles: data cache and query result cache are distinct. Exact byte-read reduction = **99.2786%**, approximately 138.63x fewer bytes per query. Execution-time medians differ from wall-clock medians; keep them separate.
 
-A final diagnostic recheck at **19:07:12.630 UTC (16:07 GMT-03)** returned 788 visible history rows, newest start at 18:59:08.565 UTC, and both known statement IDs. The separate unfiltered billing query still returned `usage_rows=0`, `newest_usage_start=NULL`.
+A same-day diagnostic recheck at **19:07:12.630 UTC (16:07 GMT-03)** returned 788 visible history rows, newest start at 18:59:08.565 UTC, and both known statement IDs. The separate unfiltered billing query still returned `usage_rows=0`, `newest_usage_start=NULL`.
 
-The system tables are callable and query history populated after a delay. As of the recheck, **billing usage was unavailable**, not zero cost. No actual DBUs, currency cost or monetary cost saving are inferred from the I/O reduction. Telemetry ingestion lag may explain the empty billing table, but that is not proven. The assessment explicitly allows Free Edition; the missing billing metrics should be reported transparently and rechecked after system-table ingestion. If the edition never exposes billable usage, actual cost comparison requires a workspace with populated billing usage that the owner has approved; no paid service is authorized here.
+At the 2026-12-23 recheck, billing usage was unavailable, not zero cost. This was resolved on 2026-12-28; see the measured billing evidence below. No monetary cost saving is inferred from I/O reduction.
 
-Use the existing [telemetry SQL](telemetry.sql) for warehouse-level usage and list-price attribution once populated, and [tag-based query history verification](native_history_exact.sql) to reproduce the observed history stats. Retain the usage interval and applicable list-price window, and distinguish list prices from invoiced charges. Query profile metrics were captured directly from native UI; the exact bytes and cache status above were read from actual `system.query.history`. No client communication was sent.
+Use the existing [telemetry SQL](telemetry.sql) for warehouse-level usage and list-price attribution, and [tag-based query history verification](native_history_exact.sql) to reproduce the observed history stats. Retain the usage interval and applicable list-price window, and distinguish list prices from invoiced charges. Query profile metrics were captured directly from native UI; the exact bytes and cache status above were read from actual `system.query.history`. No client communication was sent.
+
+## Billing follow-up — 2026-12-28 (native system tables)
+
+At 08:33 GMT-03 on 2026-12-28, a fresh Databricks SQL query returned **123 visible rows** from `system.billing.usage` (newest start 2026-12-27 15:00 UTC). A second query filtered the exact original benchmark warehouse and overlapping interval 2026-12-23 18:38–18:42 UTC, joining the corresponding effective SKU price from `system.billing.list_prices`. It returned one billing record (6.932 seconds query runtime).
+
+| Billing metric | Native result |
+|---|---:|
+| Usage interval (UTC) | 2026-12-23 18:00–19:00 |
+| SKU | PREMIUM_SERVERLESS_SQL_COMPUTE_US_EAST_OHIO |
+| Usage unit | DBU |
+| Usage quantity | 1.355621111111111111 |
+| Billing records | 1 |
+| Rows without a matching list price | 0 |
+| Currency | USD |
+| Estimated list-price cost | 0.948935 |
+
+[Captured billing row](native_billing_interval_2026-12-28.csv) and [reproduction SQL](native_billing_interval.sql) (warehouse identifier parameterized for public release). The source is the real native system table result, transcribed from the result grid. The workspace query is saved as “MJ P2 - Dec 23 benchmark billing interval”.
+
+**Attribution boundary:** the billing record covers the entire hour, not just the four-minute requested overlap, and includes all warehouse activity during that hour (including both variants, setup, warm-up and potentially unrelated operations). It is not legitimate to present USD 0.948935 as the exact incremental cost of the benchmark alone, to divide the hour by query count, or to calculate a measured before/after monetary saving from it. This is recorded DBU consumption and estimated list-price cost of the encompassing warehouse interval, not an invoice or charge to the Free Edition account. No upgrade or paid resource was authorized or purchased. Precise before/after costs require separate non-overlapping billing intervals (or finer-grained attributable usage telemetry). The latency, I/O and equivalence comparison remains individually measured in the 36-statement history.
 
 ## Statement-level evidence
 
