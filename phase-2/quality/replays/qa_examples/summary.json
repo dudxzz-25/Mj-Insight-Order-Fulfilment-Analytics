@@ -1,0 +1,35 @@
+[
+  {
+    "case": "Order fulfilment / Power BI",
+    "evidence": "Captured Phase 1 native DAX export (not rerun)",
+    "expected_rows": 200,
+    "actual_rows": 200,
+    "expected_sha256": "6e8539680aa953ac9ed1e3679899f0d67cf823af3e71a51c4eff5bf545419e48",
+    "actual_sha256": "5c00d3c884da667c1b90e76c22e54197f36414e003dafdad4586a2e542d121ed",
+    "checks": 1800,
+    "passed": 1800,
+    "failed": 0
+  },
+  {
+    "case": "Order fulfilment / Oracle",
+    "evidence": "Captured Phase 1 native Oracle export (not rerun)",
+    "expected_rows": 200,
+    "actual_rows": 200,
+    "expected_sha256": "6e8539680aa953ac9ed1e3679899f0d67cf823af3e71a51c4eff5bf545419e48",
+    "actual_sha256": "ac7295e1d7ff05e0317c5f2930e56ef187dccb00f708479616b7b7d643cb1e03",
+    "checks": 1800,
+    "passed": 1800,
+    "failed": 0
+  },
+  {
+    "case": "Retail / Power BI store-month",
+    "evidence": "Captured Phase 1 native Retail Desktop export (not rerun)",
+    "expected_rows": 288,
+    "actual_rows": 288,
+    "expected_sha256": "8fb5d067aec36297509b4f2b95925865be361fec59e7db3d028f0145fa1c59c4",
+    "actual_sha256": "dcda287e498f5ce40892168cbc3483b79b0dc39e143a6521b7fef199554235f8",
+    "checks": 576,
+    "passed": 576,
+    "failed": 0
+  }
+]

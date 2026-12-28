@@ -1,0 +1,12 @@
+test_ambiguous_price (test_isolated_billing.Billing.test_ambiguous_price) ... ok
+test_cached (test_isolated_billing.Billing.test_cached) ... ok
+test_missing (test_isolated_billing.Billing.test_missing) ... ok
+test_overlap (test_isolated_billing.Billing.test_overlap) ... ok
+test_shared (test_isolated_billing.Billing.test_shared) ... ok
+test_untagged (test_isolated_billing.Billing.test_untagged) ... ok
+test_valid (test_isolated_billing.Billing.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

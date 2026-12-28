@@ -1,0 +1,13 @@
+[
+  {
+    "case": "Native Power BI Desktop full-window reload versus Databricks",
+    "evidence": "User-supplied native Power BI Desktop DAX export of the full-window compatibility view import, 28 December 2026",
+    "expected_rows": 288,
+    "actual_rows": 288,
+    "expected_sha256": "e2d573f473268ad8dd0135b855f50b4b987b88c412e67206c25ce1f2cbb24f06",
+    "actual_sha256": "0cd44c84c9ed7feb8de5517dac3cb5c571db5385fa9bb268bdf8a26a6a9aa4fa",
+    "checks": 864,
+    "passed": 864,
+    "failed": 0
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "status": "EXPECTED_FIXTURE_ONLY",
+  "measures": 55,
+  "scopes": 515,
+  "cells": 28325,
+  "scopes_by_type": {
+    "TOTAL": 1,
+    "FAMILY": 6,
+    "ORDER": 200,
+    "SCENARIO": 20,
+    "CUSTOMER": 13,
+    "SCENARIO_CUSTOMER": 200,
+    "FAMILY_CUSTOMER": 75
+  },
+  "native_cells": 0
+}

@@ -1,0 +1,680 @@
+{
+  "cases": [
+    {
+      "name": "55 measures / extended scopes",
+      "expected": "phase-2/measure-audit/extended_expected.csv",
+      "actual": "phase-2/measure-audit/extended_native_actual.csv",
+      "evidence": "PENDING independent native DAX export",
+      "keys": [
+        {
+          "expected": "Scope"
+        },
+        {
+          "expected": "Key"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Active Orders",
+          "expected": "M001",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Average Fulfilment Days",
+          "expected": "M002",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Cancellation Rate",
+          "expected": "M003",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "CancelledQuantity",
+          "expected": "M004",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Checks",
+          "expected": "M005",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "EligibleOrders",
+          "expected": "M006",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected CancelledQuantity",
+          "expected": "M007",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected EligibleOrders",
+          "expected": "M008",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected FillRate",
+          "expected": "M009",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected OTIFOrders",
+          "expected": "M010",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected OTIFRate",
+          "expected": "M011",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected OpenQuantity",
+          "expected": "M012",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected OrderedQuantity",
+          "expected": "M013",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected ReturnedQuantity",
+          "expected": "M014",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Expected ShippedQuantity",
+          "expected": "M015",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Failed Checks",
+          "expected": "M016",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "FillRate",
+          "expected": "M017",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Full Fulfilment Rate",
+          "expected": "M018",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Fully Cancelled Orders",
+          "expected": "M019",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Fully Fulfilled Orders",
+          "expected": "M020",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Late Fully Fulfilled Orders",
+          "expected": "M021",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Missed Incomplete Orders",
+          "expected": "M022",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Net Commitment",
+          "expected": "M023",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "NetRetainedQuantity",
+          "expected": "M024",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Not Yet Due Open Quantity",
+          "expected": "M025",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OTIF Missed Orders",
+          "expected": "M026",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OTIFOrders",
+          "expected": "M027",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OTIFRate",
+          "expected": "M028",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OnTimeShippedQuantity",
+          "expected": "M029",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Open Quantity Rate",
+          "expected": "M030",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OpenQuantity",
+          "expected": "M031",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Order Count",
+          "expected": "M032",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "OrderedQuantity",
+          "expected": "M033",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Orders With Cancellation",
+          "expected": "M034",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Orders With Return",
+          "expected": "M035",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Overdue Open Orders",
+          "expected": "M036",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Overdue Open Quantity",
+          "expected": "M037",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Partially Fulfilled Orders",
+          "expected": "M038",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Pass Rate",
+          "expected": "M039",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Passed Checks",
+          "expected": "M040",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Primary Checks",
+          "expected": "M041",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Primary Failed Checks",
+          "expected": "M042",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Primary Pass Rate",
+          "expected": "M043",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Primary Passed Checks",
+          "expected": "M044",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Primary Validation Status",
+          "expected": "M045",
+          "type": "text",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Return Rate",
+          "expected": "M046",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "ReturnedQuantity",
+          "expected": "M047",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "ShippedQuantity",
+          "expected": "M048",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Supporting Checks",
+          "expected": "M049",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Supporting Failed Checks",
+          "expected": "M050",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Supporting Pass Rate",
+          "expected": "M051",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Supporting Passed Checks",
+          "expected": "M052",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Supporting Validation Status",
+          "expected": "M053",
+          "type": "text",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Unshipped Orders",
+          "expected": "M054",
+          "type": "number",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        },
+        {
+          "name": "Validation Status",
+          "expected": "M055",
+          "type": "text",
+          "abs_tol": "0.00000001",
+          "allow_blank": true,
+          "blank_tokens": [
+            "",
+            "(blank)",
+            "null"
+          ]
+        }
+      ]
+    }
+  ]
+}

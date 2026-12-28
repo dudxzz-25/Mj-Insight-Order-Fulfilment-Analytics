@@ -38,6 +38,8 @@ def summarize(path):
         for field in FIELDS[2:7]:
             require(r[field].isdigit(), f"Invalid {field}: {r['tag']}")
             r[field] = int(r[field])
+        require(0 < r["execution_duration_ms"] <= r["total_duration_ms"],f"Invalid timing: {r['tag']}")
+        require(r["read_rows"] > 0 and r["read_bytes"] > 0,f"Missing scan metrics: {r['tag']}")
         require(r["produced_rows"] == 160, f"Unexpected output grain: {r['tag']}")
     output = {"tagged_runs": 36, "warmup_runs": 6, "measured_runs": 30, "windows": {}}
     for w in WINDOWS:
@@ -56,6 +58,18 @@ def summarize(path):
                 "result_cache_hits": 0,
             }
         raw, agg = variants["raw"], variants["agg"]
+        expected_raw={"14d":383934,"90d":2466762,"365d":10000000}[w]
+        expected_agg={"14d":2240,"90d":14400,"365d":58400}[w]
+        for stat,count in ((raw,expected_raw),(agg,expected_agg)):
+            require(stat["read_rows_min"] == stat["read_rows_max"] == count,f"Unexpected scan count: {w}")
+        indexed={r["tag"]:r for r in rows}
+        pairs=[(indexed[f"mj_p2_{round}_{w}_raw"],indexed[f"mj_p2_{round}_{w}_agg"]) for round in ROUNDS[1:]]
+        variants["paired_total_ms_delta"]=[a["total_duration_ms"]-b["total_duration_ms"] for a,b in pairs]
+        variants["pairs_optimized_faster"]=sum(a["total_duration_ms"]>b["total_duration_ms"] for a,b in pairs)
+        variants["raw_total_ms"]=[a["total_duration_ms"] for a,b in pairs]
+        variants["agg_total_ms"]=[b["total_duration_ms"] for a,b in pairs]
+        variants["read_rows_reduction_percent"]=round(100*(1-expected_agg/expected_raw),4)
+        variants["read_bytes_reduction_percent"]=round(100*(1-agg["read_bytes_max"]/raw["read_bytes_max"]),4)
         require(raw["median_total_ms"] > 0, "Raw median must be positive")
         variants["total_duration_reduction_percent"] = round(
             100 * (1 - agg["median_total_ms"] / raw["median_total_ms"]), 4)

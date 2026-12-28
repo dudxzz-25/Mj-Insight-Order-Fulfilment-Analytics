@@ -1,0 +1,68 @@
+[
+  {
+    "case": "Manager_Southeast",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "0702f6bca8d81b9f76c24e7888a7256f70e407ce5f5e89ffad623e074c32b580",
+    "actual_sha256": "8eed12b2764c545e7d9a29db829b60bd875668867e5d42ec2edc58399c8c826d",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_South",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "c2ccadae9a659059cbccbe5bb6ffea07a5139fbbf233f60bf89fb07de0259c59",
+    "actual_sha256": "2d1422e9d316fc08425c9e26bc88bf38a07a85007e1a9965e07ee8d2b7cf0813",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_CentralWest",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "d270e1514c5600c0475cae328bbdf5ce4469c0886138a20629a542f441ce9c00",
+    "actual_sha256": "a46ea3178b420c08053b8fa66494f4357523304ee6ae53cf7ed43d4576927c51",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_Northeast",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "7d6bab5ed13d2a04dc987beb299ba826ebea4e379260213fa23a7659b1013eef",
+    "actual_sha256": "e1d693ed95e70f022327cf4a19aed82c20f35ce640b9e041b0067b7623fb85a8",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_North",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "8bf6ab743be8e3bb1ef441c36d1afe1a551c14fbd3b70493110ff8ee321c17ad",
+    "actual_sha256": "17209370d1a26f861d7af226c03315d8724ae825bde378fa836cb8a631081085",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Deny_All",
+    "evidence": "Local SQLite role policy rehearsal; not Power BI role evidence",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "3426207cf551125685930a6dc3b1a90c790ff6873c8dba6b6fa03e8284c4f7b1",
+    "actual_sha256": "3426207cf551125685930a6dc3b1a90c790ff6873c8dba6b6fa03e8284c4f7b1",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  }
+]

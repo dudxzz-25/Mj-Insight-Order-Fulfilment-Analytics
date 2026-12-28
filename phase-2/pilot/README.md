@@ -30,3 +30,5 @@ Budget assumes the second source is accessible with a known contract at one cons
 | 5 | Consolidated in-scope corrections, acceptance record, operations handover |
 
 The named days are work blocks, shifted by the options selected. The final sign-off does not authorize production deployment. Examples of source and RLS proof from this assessment are separate synthetic project evidence, not a signed client deliverable.
+
+All eight combinations of the three options (including any two additions) are now explicitly available in [scope_options.csv](scope_options.csv), generated and arithmetically validated by scope_options.py. Any two additions total 54 hours, 9 business days and USD 1,890, subject to the same proposal assumptions.

@@ -1,0 +1,9 @@
+scope,extra_hours,total_hours,total_business_days,total_usd
+Base pilot,0,30,5,1050
+Ten measures,12,42,7,1470
+Regional RLS,12,42,7,1470
+Regional RLS + Ten measures,24,54,9,1890
+Second source,12,42,7,1470
+Second source + Ten measures,24,54,9,1890
+Second source + Regional RLS,24,54,9,1890
+Second source + Regional RLS + Ten measures,36,66,11,2310

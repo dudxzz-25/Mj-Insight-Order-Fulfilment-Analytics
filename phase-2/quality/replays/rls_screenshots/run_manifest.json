@@ -1,0 +1,16 @@
+{
+  "qa_version": "2.1.0",
+  "config_sha256": "92b5fe21689356a71d964bd63b0c97ac4d3a92581ca40718913902206bddc69e",
+  "python_version": "3.12.16",
+  "cases_processed": 6,
+  "details_files": [
+    "case_01_details.csv",
+    "case_02_details.csv",
+    "case_03_details.csv",
+    "case_04_details.csv",
+    "case_05_details.csv",
+    "case_06_details.csv"
+  ],
+  "executed_comparisons": 720,
+  "failed_checks_or_input_errors": 0
+}

@@ -1,0 +1,35 @@
+{
+  "provenance": "Unedited user-supplied Desktop View As captures from 2026-12-28; role identity visible",
+  "files": [
+    {
+      "file": "Deny_All.webp",
+      "sha256": "c4492a8e62fc7a5a98bf58dccb17135aeaea942ab77ee1a68ce924e516fb3ce2",
+      "bytes": 18276
+    },
+    {
+      "file": "Manager_CentralWest.webp",
+      "sha256": "9c4810c5570b1e7b1e71fdcb5771567cdea47ddf57f9058229ba1ddf5979dca1",
+      "bytes": 41840
+    },
+    {
+      "file": "Manager_North.webp",
+      "sha256": "2e7403a7455047ce0cbbd728a6f1db270ae29c2f2208ac1dca93345c34385b50",
+      "bytes": 30352
+    },
+    {
+      "file": "Manager_Northeast.webp",
+      "sha256": "edb5b97b86a0da08ec5f027b0c3fea7890751ed5e83a91191992e4216c36bf86",
+      "bytes": 35716
+    },
+    {
+      "file": "Manager_South.webp",
+      "sha256": "d7c6fb10612d7213a8de67bed76ce251a93ffd8a1ccaad31392efe69ac1b6b58",
+      "bytes": 32698
+    },
+    {
+      "file": "Manager_Southeast.webp",
+      "sha256": "52dd4e3ab784e30990784c0456a320c26b590e581a66a5aa839c355a2d61acab",
+      "bytes": 47444
+    }
+  ]
+}

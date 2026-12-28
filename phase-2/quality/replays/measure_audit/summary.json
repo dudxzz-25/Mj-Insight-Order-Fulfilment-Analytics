@@ -1,0 +1,13 @@
+[
+  {
+    "case": "49 report measures / all scopes",
+    "evidence": "Native Power BI DAX Query View result supplied by user, 2026-12-28; independent expected fixture",
+    "expected_rows": 207,
+    "actual_rows": 207,
+    "expected_sha256": "14dab30c7ca37168a8de87d00d26f926fd42981a1146f8eb4972f53732599267",
+    "actual_sha256": "ae1d8365c18c1faa0cf0be1de1ddf2cfe31b63083ac23daabee5c24163d0039b",
+    "checks": 10143,
+    "passed": 10143,
+    "failed": 0
+  }
+]

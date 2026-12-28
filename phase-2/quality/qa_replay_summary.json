@@ -1,0 +1,55 @@
+{
+  "case_sets": [
+    {
+      "case_set": "qa_examples",
+      "checks": 4176,
+      "passed": 4176,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "measure_audit",
+      "checks": 10143,
+      "passed": 10143,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "source_refresh",
+      "checks": 5200,
+      "passed": 5200,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "rls_local",
+      "checks": 720,
+      "passed": 720,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "rls_screenshots",
+      "checks": 720,
+      "passed": 720,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "incremental_databricks",
+      "checks": 864,
+      "passed": 864,
+      "failed": 0,
+      "original_summary_exact_match": true
+    },
+    {
+      "case_set": "incremental_desktop",
+      "checks": 864,
+      "passed": 864,
+      "failed": 0,
+      "original_summary_exact_match": true
+    }
+  ],
+  "total_checks": 22687,
+  "failed": 0
+}

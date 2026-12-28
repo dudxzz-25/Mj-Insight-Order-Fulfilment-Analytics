@@ -1,9 +1,21 @@
 test_blanks (test_qa.QA.test_blanks) ... ok
 test_brazilian_csv (test_qa.QA.test_brazilian_csv) ... ok
+test_cli_duplicate_json_property (test_qa.QA.test_cli_duplicate_json_property) ... ok
+test_cli_empty_config (test_qa.QA.test_cli_empty_config) ... ok
+test_cli_fraction_produces_report (test_qa.QA.test_cli_fraction_produces_report) ... ok
+test_cli_report_escapes_untrusted_values (test_qa.QA.test_cli_report_escapes_untrusted_values) ... ok
+test_distinct_identical_files_allowed (test_qa.QA.test_distinct_identical_files_allowed) ... ok
 test_duplicate (test_qa.QA.test_duplicate) ... ok
+test_duplicate_key_mapping (test_qa.QA.test_duplicate_key_mapping) ... ok
+test_duplicate_normalized_measure (test_qa.QA.test_duplicate_normalized_measure) ... ok
 test_empty (test_qa.QA.test_empty) ... ok
 test_exceeds (test_qa.QA.test_exceeds) ... ok
+test_hardlinked_input_rejected (test_qa.QA.test_hardlinked_input_rejected) ... ok
+test_invalid_boolean (test_qa.QA.test_invalid_boolean) ... ok
 test_invalid_delimiter (test_qa.QA.test_invalid_delimiter) ... ok
+test_invalid_format (test_qa.QA.test_invalid_format) ... ok
+test_invalid_fraction_and_tolerance (test_qa.QA.test_invalid_fraction_and_tolerance) ... ok
+test_invalid_measure_type (test_qa.QA.test_invalid_measure_type) ... ok
 test_locale_not_guessed (test_qa.QA.test_locale_not_guessed) ... ok
 test_missing_and_extra (test_qa.QA.test_missing_and_extra) ... ok
 test_missing_column (test_qa.QA.test_missing_column) ... ok
@@ -11,11 +23,12 @@ test_nonfinite (test_qa.QA.test_nonfinite) ... ok
 test_per_metric_format_overrides_case (test_qa.QA.test_per_metric_format_overrides_case) ... ok
 test_percent_explicit (test_qa.QA.test_percent_explicit) ... ok
 test_relative (test_qa.QA.test_relative) ... ok
+test_same_input_rejected (test_qa.QA.test_same_input_rejected) ... ok
 test_text (test_qa.QA.test_text) ... ok
 test_tolerance (test_qa.QA.test_tolerance) ... ok
 test_tsv (test_qa.QA.test_tsv) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.005s
+Ran 29 tests in 0.515s
 
 OK

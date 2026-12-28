@@ -1,0 +1,17 @@
+{
+  "provenance": "Databricks historical native query profiles, captured 2026-12-28; not newly run",
+  "files": [
+    {
+      "file": "mj_p2_benchmark_agg_profile.jpg",
+      "sha256": "54393f8e1b7b14bfcc1cac0c8834820676ddf4f1b7ad0d94e5376dc0977cc357",
+      "bytes": 54604,
+      "statement_id": "01f1ff00-5aa1-1a81-8aba-ac7acb4db982"
+    },
+    {
+      "file": "mj_p2_benchmark_raw_profile.jpg",
+      "sha256": "93e4d515e7b02bbdad45cc46e1b21bcd1d0a8638b16761d9c14390f7bd54aad4",
+      "bytes": 58863,
+      "statement_id": "01f1ff00-5aa1-1a82-86df-d150a10577ad"
+    }
+  ]
+}

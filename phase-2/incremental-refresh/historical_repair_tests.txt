@@ -1,0 +1,16 @@
+test_closed_update (test_historical_repair.Cases.test_closed_update) ... ok
+test_cross_partition (test_historical_repair.Cases.test_cross_partition) ... ok
+test_delete (test_historical_repair.Cases.test_delete) ... ok
+test_duplicate (test_historical_repair.Cases.test_duplicate) ... ok
+test_gap (test_historical_repair.Cases.test_gap) ... ok
+test_insert (test_historical_repair.Cases.test_insert) ... ok
+test_merged_mapping (test_historical_repair.Cases.test_merged_mapping) ... ok
+test_missing_before (test_historical_repair.Cases.test_missing_before) ... ok
+test_no_changes (test_historical_repair.Cases.test_no_changes) ... ok
+test_outside (test_historical_repair.Cases.test_outside) ... ok
+test_overlap (test_historical_repair.Cases.test_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK

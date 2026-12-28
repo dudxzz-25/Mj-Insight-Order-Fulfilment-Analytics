@@ -24,6 +24,30 @@
         "read_bytes_max": 365583,
         "result_cache_hits": 0
       },
+      "paired_total_ms_delta": [
+        58,
+        91,
+        -129,
+        755,
+        126
+      ],
+      "pairs_optimized_faster": 4,
+      "raw_total_ms": [
+        393,
+        434,
+        367,
+        1067,
+        442
+      ],
+      "agg_total_ms": [
+        335,
+        343,
+        496,
+        312,
+        316
+      ],
+      "read_rows_reduction_percent": 99.4166,
+      "read_bytes_reduction_percent": 99.2787,
       "total_duration_reduction_percent": 22.8111
     },
     "90d": {
@@ -47,6 +71,30 @@
         "read_bytes_max": 365583,
         "result_cache_hits": 0
       },
+      "paired_total_ms_delta": [
+        50,
+        104,
+        56,
+        42,
+        45
+      ],
+      "pairs_optimized_faster": 5,
+      "raw_total_ms": [
+        413,
+        434,
+        368,
+        346,
+        451
+      ],
+      "agg_total_ms": [
+        363,
+        330,
+        312,
+        304,
+        406
+      ],
+      "read_rows_reduction_percent": 99.4162,
+      "read_bytes_reduction_percent": 99.2787,
       "total_duration_reduction_percent": 20.0969
     },
     "365d": {
@@ -70,6 +118,30 @@
         "read_bytes_max": 365583,
         "result_cache_hits": 0
       },
+      "paired_total_ms_delta": [
+        -188,
+        111,
+        -9,
+        65,
+        103
+      ],
+      "pairs_optimized_faster": 3,
+      "raw_total_ms": [
+        456,
+        409,
+        356,
+        375,
+        407
+      ],
+      "agg_total_ms": [
+        644,
+        298,
+        365,
+        310,
+        304
+      ],
+      "read_rows_reduction_percent": 99.416,
+      "read_bytes_reduction_percent": 99.2787,
       "total_duration_reduction_percent": 23.8329
     }
   }

@@ -14,5 +14,5 @@
   "scopes": 207,
   "expected_cells": 10143,
   "phase_1_reference_cross_checks": 231,
-  "new_native_cells": 0
+  "new_native_cells": 10143
 }

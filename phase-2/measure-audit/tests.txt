@@ -1,3 +1,6 @@
+test_additive_cross_filters (test_extended.Extended.test_additive_cross_filters) ... ok
+test_complete_inventory (test_extended.Extended.test_complete_inventory) ... ok
+test_native_evidence_hashes (test_extended.Extended.test_native_evidence_hashes) ... ok
 test_all_cells (test_inventory.Audit.test_all_cells) ... ok
 test_dependency (test_inventory.Audit.test_dependency) ... ok
 test_fixture (test_inventory.Audit.test_fixture) ... ok
@@ -5,6 +8,6 @@ test_inventory (test_inventory.Audit.test_inventory) ... ok
 test_unused (test_inventory.Audit.test_unused) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.169s
+Ran 8 tests in 0.312s
 
 OK

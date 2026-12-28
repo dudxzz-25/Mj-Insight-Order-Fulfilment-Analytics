@@ -1,0 +1,17 @@
+{
+  "provenance": "Power BI client queries in Databricks history, captured 2026-12-28",
+  "files": [
+    {
+      "file": "mj_p2_folding_february_native.jpg",
+      "sha256": "0a6adbb8036769ccf5662aa4172cb0cc133d7dcf37c57665cb0f45606c1c4508",
+      "bytes": 47354,
+      "statement_id": "01f202ca-d1f8-1f65-9422-f92cff0d3a71"
+    },
+    {
+      "file": "mj_p2_folding_january_native.jpg",
+      "sha256": "7fcf6c4c1e6bace13ce1da33b4423e0f63aa6336865ee2a2ac84d68b7403f40a",
+      "bytes": 47423,
+      "statement_id": "01f202ca-5d59-1270-a6a2-2e908b7750b3"
+    }
+  ]
+}

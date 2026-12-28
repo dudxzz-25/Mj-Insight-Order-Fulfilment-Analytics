@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "rollback_status": "NOT_CAPTURED",
+  "comparisons": [
+    {
+      "case": "legacy native refresh",
+      "evidence": "Requires separately captured native refresh export, not local lab output",
+      "expected_rows": 200,
+      "actual_rows": 200,
+      "expected_sha256": "b9d1da5858d184a63a5d1b42b6c4b35e1d627b150a871e7ac546d56261b6d03a",
+      "actual_sha256": "0d5de0b5a3f2653064ef5b60963e56c90c41daba0e96e02b6dbf716fd7e9426d",
+      "checks": 2600,
+      "passed": 2600,
+      "failed": 0
+    },
+    {
+      "case": "target native refresh",
+      "evidence": "Requires separately captured native refresh export, not local lab output",
+      "expected_rows": 200,
+      "actual_rows": 200,
+      "expected_sha256": "5fa84ae01e988c4e28a04d13907492d5c8e0e674a876b443b1b9666263baa1d8",
+      "actual_sha256": "8b73b129eb5a704761d2cbb3094423f5c6b521287d0b3dcfaf0eeb045a77f79b",
+      "checks": 2600,
+      "passed": 2600,
+      "failed": 0
+    },
+    {
+      "case": "Legacy actual vs target actual: business KPIs",
+      "evidence": "Independent native Desktop exports, direct comparison",
+      "expected_rows": 200,
+      "actual_rows": 200,
+      "expected_sha256": "0d5de0b5a3f2653064ef5b60963e56c90c41daba0e96e02b6dbf716fd7e9426d",
+      "actual_sha256": "8b73b129eb5a704761d2cbb3094423f5c6b521287d0b3dcfaf0eeb045a77f79b",
+      "checks": 1800,
+      "passed": 1800,
+      "failed": 0
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "case": "Manager_Southeast",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "0702f6bca8d81b9f76c24e7888a7256f70e407ce5f5e89ffad623e074c32b580",
+    "actual_sha256": "41e0520d4752ba6422e738c6796844af4bde478807fd49c728aa5dab30167802",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_South",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "c2ccadae9a659059cbccbe5bb6ffea07a5139fbbf233f60bf89fb07de0259c59",
+    "actual_sha256": "baa5f51ae450e1442142627b6a3b40ff48b3f08fee342700fc3d42beb3f977ef",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_CentralWest",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "d270e1514c5600c0475cae328bbdf5ce4469c0886138a20629a542f441ce9c00",
+    "actual_sha256": "e7bb2b4351c883defa241401c186efb4c032267e438f333abb85968e5612ae96",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_Northeast",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "7d6bab5ed13d2a04dc987beb299ba826ebea4e379260213fa23a7659b1013eef",
+    "actual_sha256": "c05c31572f3ccbaf7d9eaf5218b119cc284c0dc0c1d903e3472b0e0438e97aef",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Manager_North",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "8bf6ab743be8e3bb1ef441c36d1afe1a551c14fbd3b70493110ff8ee321c17ad",
+    "actual_sha256": "0c454ec5bce4e6bf647b8fdf104009b8fb4597a340bff4c58e70e73e40779581",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  },
+  {
+    "case": "Deny_All",
+    "evidence": "Manual transcription of user-supplied native Desktop View As screenshot, visible four-decimal values; not a direct data export",
+    "expected_rows": 12,
+    "actual_rows": 12,
+    "expected_sha256": "3426207cf551125685930a6dc3b1a90c790ff6873c8dba6b6fa03e8284c4f7b1",
+    "actual_sha256": "0553883413f21d7c92ffe34cc7cc82c3f84b337912e196958b9c4a161f4b51d9",
+    "checks": 120,
+    "passed": 120,
+    "failed": 0
+  }
+]

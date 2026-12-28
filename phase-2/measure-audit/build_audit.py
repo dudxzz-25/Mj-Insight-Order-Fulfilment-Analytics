@@ -1,5 +1,5 @@
 """Scan the original PBIP archive, build independent fixture and native DAX export query."""
-import csv,json,re,zipfile,sys
+import csv,json,re,zipfile,sys,hashlib
 from pathlib import Path
 from collections import defaultdict
 from fractions import Fraction
@@ -16,7 +16,7 @@ def read(p):
     with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def write(p,rows):
     with p.open('w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
 def walk(x):
     if isinstance(x,dict):
         if isinstance(x.get('Measure'),dict):yield x['Measure'].get('Property')
@@ -40,23 +40,39 @@ def inventory():
         if nxt==reachable:break
         reachable=nxt
     native={'OrderedQuantity','CancelledQuantity','ShippedQuantity','OpenQuantity','ReturnedQuantity','FillRate','EligibleOrders','OTIFOrders','OTIFRate'}
-    return [dict(measure=m,pages='; '.join(sorted(p for p,v in pages.items() if m in v)),usage='DIRECT' if m in direct else 'INDIRECT' if m in reachable else 'UNREFERENCED_IN_REPORT',dependencies='; '.join(sorted(deps[m])),native_order_export='CAPTURED_PHASE_1' if m in native else 'PENDING_NEW_EXPORT') for m in sorted(measures)]
+    return [dict(measure=m,pages='; '.join(sorted(p for p,v in pages.items() if m in v)),usage='DIRECT' if m in direct else 'INDIRECT' if m in reachable else 'UNREFERENCED_IN_REPORT',dependencies='; '.join(sorted(deps[m])),native_order_export='CAPTURED_PHASE_1' if m in native else 'NOT_IN_PHASE_1_EXPORT',native_phase_2='VERIFIED_NATIVE_2026_12_28' if m in direct and verified_native() else 'NOT_IN_DIRECT_EXPORT') for m in sorted(measures)]
 
-def fixture():
+def verified_native():
+    try:
+        result=json.loads((HERE/'native_evidence/summary.json').read_text())[0]
+        return (result['checks']==result['passed']==10143 and result['failed']==0
+                and all(hashlib.sha256((HERE/name).read_bytes()).hexdigest()==result[field]
+                        for name,field in [('expected.csv','expected_sha256'),('native_actual.csv','actual_sha256')]))
+    except (OSError,ValueError,KeyError,IndexError):
+        return False
+
+def fixture(extended=False):
     # Independently computed original SQL + hand-labelled fixture used for expected measures.
     order_rows=load_and_check()
     expected={r['OrderID']:r for r in read(SOURCE/'tests/expected_by_order.csv')}
     orders={r['OrderID']:r for r in read(SOURCE/'data/Orders.csv')}
     lines={r['LineID']:r['OrderID'] for r in read(SOURCE/'data/OrderLines.csv')}
-    last={}
+    last={}; on_time=defaultdict(int)
     for s in read(SOURCE/'data/Shipments.csv'):
         if s['DeliveredDate']<='2026-12-20':
             oid=lines[s['LineID']];last[oid]=max(last.get(oid,''),s['DeliveredDate'])
+            if s['DeliveredDate']<=orders[oid]['PromisedDate']:on_time[oid]+=int(s['Quantity'])
     out=[]
     groups={('TOTAL','ALL'):order_rows}
     for row in order_rows:
         groups[('ORDER',row['OrderID'])]=[row]
         groups.setdefault(('FAMILY',SCENARIOS[row['Scenario']][1]),[]).append(row)
+        if extended:
+            order=orders[row['OrderID']]
+            for group in [('SCENARIO',order['Scenario']),('CUSTOMER',order['CustomerID']),
+                          ('SCENARIO_CUSTOMER',order['Scenario']+'|'+order['CustomerID']),
+                          ('FAMILY_CUSTOMER',SCENARIOS[row['Scenario']][1]+'|'+order['CustomerID'])]:
+                groups.setdefault(group,[]).append(row)
     ints=['OrderedQuantity','CancelledQuantity','ShippedQuantity','OpenQuantity','ReturnedQuantity','EligibleOrders','OTIFOrders']
     ratio=lambda n,d: float(Fraction(n,d)) if d else None
     for (scope,key),rows in groups.items():
@@ -96,7 +112,7 @@ def fixture():
                     failed+=not ((a is None and b is None) or (a is not None and b is not None and abs(float(a)-float(b))<=1e-8))
             checks=n*len(fields);counts[label+'Checks']=checks;counts[label+'Failed Checks']=failed
             counts[label+'Passed Checks']=checks-failed;counts[label+'Pass Rate']=ratio(checks-failed,checks);counts[label+'Validation Status']='FAIL' if failed else 'PASS'
-        r.update(counts)
+        r.update(counts);r['OnTimeShippedQuantity']=sum(on_time[x['OrderID']] for x in rows)
         out.append({'Scope':scope,'Key':key,**r})
     return out
 def main():
@@ -123,7 +139,7 @@ def main():
         query+=f'  SELECTCOLUMNS(SUMMARIZECOLUMNS(Orders[{column}],\n        {args}), "Scope", "{scope}", "Key", Orders[{column}], {select})'+(',\n' if i==0 else '\n')
     query+=')\nORDER BY [Scope], [Key]\n'
     (HERE/'all_report_measures.dax').write_text(query)
-    cfg={'cases':[{'name':'49 report measures / all scopes','expected':'phase-2/measure-audit/expected.csv','actual':'phase-2/measure-audit/native_actual.csv','evidence':'NEW native DAX export required; do not copy expected to actual','keys':[{'expected':'Scope'},{'expected':'Key'}],'measures':[{'name':m,'expected':a,'type':'text' if 'Status' in m else 'number','abs_tol':'0.00000001','allow_blank':True,'blank_tokens':['','(blank)','null']} for m,a in cols.items()]}]}
+    cfg={'cases':[{'name':'49 report measures / all scopes','expected':'phase-2/measure-audit/expected.csv','actual':'phase-2/measure-audit/native_actual.csv','evidence':'Native Power BI DAX Query View result supplied by user, 2026-12-28; independent expected fixture' if verified_native() else 'NEW native DAX export required; do not copy expected to actual','keys':[{'expected':'Scope'},{'expected':'Key'}],'measures':[{'name':m,'expected':a,'type':'text' if 'Status' in m else 'number','abs_tol':'0.00000001','allow_blank':True,'blank_tokens':['','(blank)','null']} for m,a in cols.items()]}]}
     (HERE/'native_config.json').write_text(json.dumps(cfg,indent=2)+'\n')
-    print(json.dumps({'model_measures':len(inv),'direct':len(direct),'indirect':[m['measure'] for m in inv if m['usage']=='INDIRECT'],'unreferenced':[m['measure'] for m in inv if m['usage']=='UNREFERENCED_IN_REPORT'],'scopes':len(rows),'expected_cells':len(rows)*len(direct),'phase_1_reference_cross_checks':checks,'new_native_cells':0},indent=2))
+    print(json.dumps({'model_measures':len(inv),'direct':len(direct),'indirect':[m['measure'] for m in inv if m['usage']=='INDIRECT'],'unreferenced':[m['measure'] for m in inv if m['usage']=='UNREFERENCED_IN_REPORT'],'scopes':len(rows),'expected_cells':len(rows)*len(direct),'phase_1_reference_cross_checks':checks,'new_native_cells':10143 if verified_native() else 0},indent=2))
 if __name__=='__main__':main()

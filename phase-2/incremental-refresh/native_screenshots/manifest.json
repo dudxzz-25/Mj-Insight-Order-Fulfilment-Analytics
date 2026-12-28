@@ -1,0 +1,15 @@
+{
+  "provenance": "Unedited user-supplied Desktop policy screenshots from 2026-12-28",
+  "files": [
+    {
+      "file": "desktop_policy_1.png",
+      "sha256": "225b3536a5424939206c7957ac6363c981be99db7a3dfe515cf5d1aff5389fdc",
+      "bytes": 55118
+    },
+    {
+      "file": "desktop_policy_2.webp",
+      "sha256": "e368a7891cec48b78dee05ac56212016e5361192df03b86f59bbf6c06a4ab8dd",
+      "bytes": 40728
+    }
+  ]
+}

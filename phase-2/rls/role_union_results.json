@@ -1,0 +1,8 @@
+{
+  "scope": "Local SQLite union of all actual delivered TMDL role predicates; independent store-month reference; NOT native Power BI role impersonation",
+  "role_combinations": 63,
+  "months": 24,
+  "passed": 93807,
+  "failed": 0,
+  "deny_all_note": "Power BI grants union of selected roles; Deny_All is not an overriding deny."
+}
