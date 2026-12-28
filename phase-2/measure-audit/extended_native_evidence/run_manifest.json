@@ -1,0 +1,11 @@
+{
+  "qa_version": "2.1.0",
+  "config_sha256": "376e06f3e7ed7493bc3a9f6700f93ec5213101b4060f740d8f727756c44db553",
+  "python_version": "3.12.16",
+  "cases_processed": 1,
+  "details_files": [
+    "case_01_details.csv"
+  ],
+  "executed_comparisons": 28325,
+  "failed_checks_or_input_errors": 0
+}

@@ -1,0 +1,23 @@
+{
+  "status": "NATIVE_CAPTURE_RECONCILED_PASS",
+  "native_provenance": "User-supplied Power BI Desktop DAX Query View export on 2026-12-28; not independently executed by the QA tool",
+  "measures": 55,
+  "scopes": 515,
+  "native_cells": 28325,
+  "passed": 28325,
+  "failed": 0,
+  "matching_blank_cells": 419,
+  "max_absolute_numeric_difference": 0,
+  "scopes_by_type": {
+    "CUSTOMER": 13,
+    "FAMILY": 6,
+    "FAMILY_CUSTOMER": 75,
+    "ORDER": 200,
+    "SCENARIO": 20,
+    "SCENARIO_CUSTOMER": 200,
+    "TOTAL": 1
+  },
+  "raw_sha256": "8534784392fd2a24f93c959b3ed35fa1995583d484f6e47c3d5f3b469d6a1b4d",
+  "expected_sha256": "1de8e0ee6757f3f33b78446fb372f9a25110094f182328edd42d6ecccad8da10",
+  "actual_sha256": "1308e5cd686bd248d2a17c47575e9d7595c5dcce34039fdf26cc991704919239"
+}

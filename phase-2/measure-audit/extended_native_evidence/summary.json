@@ -1,0 +1,13 @@
+[
+  {
+    "case": "55 measures / extended scopes",
+    "evidence": "User-supplied Power BI Desktop DAX Query View clipboard export, 2026-12-28; independent expected fixture",
+    "expected_rows": 515,
+    "actual_rows": 515,
+    "expected_sha256": "1de8e0ee6757f3f33b78446fb372f9a25110094f182328edd42d6ecccad8da10",
+    "actual_sha256": "1308e5cd686bd248d2a17c47575e9d7595c5dcce34039fdf26cc991704919239",
+    "checks": 28325,
+    "passed": 28325,
+    "failed": 0
+  }
+]

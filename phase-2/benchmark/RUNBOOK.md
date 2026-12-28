@@ -19,3 +19,6 @@ Official references:
 ## Local supplementary experiment
 
 python phase-2/benchmark/local_10m.py uses SQLite in memory; it may need substantial RAM (~hundreds of MB). Generates ten million deterministic synthetic rows, builds a daily aggregate, runs three matched trials per workload and asserts equality after every execution. Local data density is not identical to the native xxhash fixture. No native scan/DBU/price claim. Measured query times exclude loading and aggregate build. Three repetitions establish a basic local rehearsal, not a reliable production percentile.
+
+## Isolated cost acceptance revision
+See [isolated cost acceptance](ISOLATED_COST_ACCEPTANCE.md) for the two full workload scripts, explicit warehouse attribution, pair validator, and actual 15 local protocol tests. An approved assessment environment is required; no fresh cloud run or per-variant cost is claimed.

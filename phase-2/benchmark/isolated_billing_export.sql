@@ -5,7 +5,7 @@
 -- Run the two read-only exports AFTER both test hours have ended; no paid upgrade.
 -- Set :start_utc and :end_utc for each measurement hour and :warehouse_id.
 -- Use a UTC SQL session. Export first result as activity CSV, second as billing CSV.
-SELECT statement_id,start_time,end_time,execution_status,
+SELECT compute.warehouse_id AS warehouse_id,statement_id,start_time,end_time,execution_status,
        regexp_extract(statement_text,'mj_iso_(raw|agg)_(14d|90d|365d)_(warmup|r[1-5])',0) AS tag,
        from_result_cache
 FROM system.query.history
@@ -15,7 +15,7 @@ WHERE compute.warehouse_id=:warehouse_id
 ORDER BY start_time;
 -- Each usage record may be matched against exactly one list-price interval.
 WITH matched AS (
-   SELECT u.record_id,u.usage_start_time,u.usage_end_time,u.usage_unit,u.usage_quantity,
+   SELECT u.usage_metadata.warehouse_id AS warehouse_id,u.record_id,u.usage_start_time,u.usage_end_time,u.usage_unit,u.usage_quantity,
           COUNT(p.sku_name) AS matching_prices,
           MAX(p.currency_code) AS currency_code,
           MAX(p.pricing.default) AS list_price
@@ -27,6 +27,6 @@ WITH matched AS (
    WHERE u.usage_metadata.warehouse_id=:warehouse_id
      AND u.usage_start_time<CAST(:end_utc AS TIMESTAMP)
      AND u.usage_end_time>CAST(:start_utc AS TIMESTAMP)
-   GROUP BY u.record_id,u.usage_start_time,u.usage_end_time,u.usage_unit,u.usage_quantity
+   GROUP BY u.usage_metadata.warehouse_id,u.record_id,u.usage_start_time,u.usage_end_time,u.usage_unit,u.usage_quantity
 )
 SELECT * FROM matched ORDER BY usage_start_time,record_id;

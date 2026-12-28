@@ -1,0 +1,9 @@
+{
+  "status": "PASS_CAPTURED_EVIDENCE_INTEGRITY",
+  "extended_native_cells_passed": 28325,
+  "extended_native_cells_failed": 0,
+  "matching_blanks": 419,
+  "legacy_target_screenshot_hashes_verified": 12,
+  "source_refresh_prior_captured_passed": 5200,
+  "qualification": "Local replay of user-captured Power BI exports and screenshot integrity; no fresh live engine, timing or isolated billing test."
+}

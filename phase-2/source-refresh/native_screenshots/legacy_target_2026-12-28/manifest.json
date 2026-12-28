@@ -1,0 +1,200 @@
+{
+  "capture_date": "2026-12-28",
+  "provenance": "Candidate supplied Power BI Desktop screenshots, reviewed visually. No new engine execution by reviewer.",
+  "files": [
+    {
+      "file": "target_executive_overview.webp",
+      "source": "target",
+      "page": "executive_overview",
+      "sha256": "a61bf5b1fd9aacb405997f8dd84216478dd9d6167159110cd9abde40dd9d22f9",
+      "bytes": 49972,
+      "dimensions": [
+        1312,
+        795
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "target_fulfilment_analysis.webp",
+      "source": "target",
+      "page": "fulfilment_analysis",
+      "sha256": "cd110c757ea8026aa0f431d18bb593420d6081a70c8a6241ca0a8b9a47fcd0ae",
+      "bytes": 52620,
+      "dimensions": [
+        1314,
+        803
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "target_service_level.webp",
+      "source": "target",
+      "page": "service_level",
+      "sha256": "97eb812c4c53789df0a283a99da85a9c4c5fc58a37713dee2a80a63c9514a52f",
+      "bytes": 50280,
+      "dimensions": [
+        1316,
+        801
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "target_cancellations_returns.webp",
+      "source": "target",
+      "page": "cancellations_returns",
+      "sha256": "ef256f115916974e248ba9746dd5f24004c575f28a37eb563c06b843bda36a31",
+      "bytes": 51078,
+      "dimensions": [
+        1314,
+        805
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "target_uat_requested.webp",
+      "source": "target",
+      "page": "uat_requested",
+      "sha256": "f9e3a0452dd159cd33d4fe8936856797e6ae2ada208777b77d5a018b69639239",
+      "bytes": 69474,
+      "dimensions": [
+        1318,
+        801
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "target_uat_supporting.webp",
+      "source": "target",
+      "page": "uat_supporting",
+      "sha256": "a7cd9a92fc219676baef042bb4a0665cdf7616a3ca5a40f052e701bd5b481017",
+      "bytes": 57230,
+      "dimensions": [
+        1312,
+        795
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_executive_overview.webp",
+      "source": "legacy",
+      "page": "executive_overview",
+      "sha256": "0e2c0d4bf92ed57ca744b7c6790509bb9c47fe912e1acc1e533e1e1ba1801eb9",
+      "bytes": 50728,
+      "dimensions": [
+        1313,
+        797
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_fulfilment_analysis.webp",
+      "source": "legacy",
+      "page": "fulfilment_analysis",
+      "sha256": "d5c36e4a5baa8419494d8ba25174e9eebbb8559be98b81451e679ba1bd2255f0",
+      "bytes": 53046,
+      "dimensions": [
+        1316,
+        801
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_service_level.webp",
+      "source": "legacy",
+      "page": "service_level",
+      "sha256": "f0ea667abafe2ceaef6be0d35c568f515699c0fb57508df0da3eff6df776517f",
+      "bytes": 51072,
+      "dimensions": [
+        1317,
+        803
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_cancellations_returns.webp",
+      "source": "legacy",
+      "page": "cancellations_returns",
+      "sha256": "0d8d658bb3d5b63df13b7dc786c0026e1ae4db153af086c89382c3797238a9a5",
+      "bytes": 50118,
+      "dimensions": [
+        1312,
+        801
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_uat_requested.webp",
+      "source": "legacy",
+      "page": "uat_requested",
+      "sha256": "d4205b30f2685bb668ff1403032fb2957be28f19c481ffb81a5d7d064dc8b9ce",
+      "bytes": 69668,
+      "dimensions": [
+        1315,
+        804
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    },
+    {
+      "file": "legacy_uat_supporting.webp",
+      "source": "legacy",
+      "page": "uat_supporting",
+      "sha256": "507afec8d0b40bd3b205d338b4518ac8b37e463c085a8ee1667cd0051ac7aac6",
+      "bytes": 55108,
+      "dimensions": [
+        1315,
+        806
+      ],
+      "source_capture_date": "2026-12-28",
+      "provenance": "Candidate supplied original screenshot; source attributed from capture sequence, not visibly labelled on report page."
+    }
+  ],
+  "private_parameter_and_preview_observations": [
+    {
+      "observation": "Legacy Orders preview: 200 rows, _AuditSource=legacy.",
+      "sha256": "dd54e8f12bd51169d84f1108c12bb5f3b9e0c261731a7bc50f93004e81b837a9",
+      "publication": "Retained privately; original contains personal filesystem path. No raw screenshot distributed."
+    },
+    {
+      "observation": "pSourceFolder value ends in sources/legacy.",
+      "sha256": "f1f338368b0b0ee20172346295a934370bfbba6abadd54f8ff9a560d03641d6d",
+      "publication": "Retained privately; original contains personal filesystem path. No raw screenshot distributed."
+    },
+    {
+      "observation": "pSourceFolder value ends in sources/target.",
+      "sha256": "ec801ae492f4db24d12fff2b84c266f91fcb6a4f4ae970b6a42ce1c2a31aede7",
+      "publication": "Retained privately; original contains personal filesystem path. No raw screenshot distributed."
+    },
+    {
+      "observation": "Target Orders preview: 200 rows, _AuditSource=target.",
+      "sha256": "f9647b287bcf0d6305e25a1d6212e0ac8839798f8a65ebe932ecc24c8ead38a7",
+      "publication": "Retained privately; original contains personal filesystem path. No raw screenshot distributed."
+    }
+  ],
+  "observed_summary_per_source": {
+    "orders": 200,
+    "ordered_units": 11000,
+    "delivered_units": 7920,
+    "fill_rate_display_percent": "79.56",
+    "otif_display_percent": "58.82",
+    "open_units": 2035,
+    "cancelled_units": 1045,
+    "returned_units": 715,
+    "retained_units": 7205,
+    "primary_checks_passed": 1000,
+    "primary_checks_failed": 0,
+    "support_checks_passed": 800,
+    "support_checks_failed": 0
+  },
+  "qualification": "Screens corroborate captured before/after exports; display rounding applies. UAT checks overlap earlier native reconciliation; do not add as unique tests. Exact refresh time and Desktop build were not captured."
+}

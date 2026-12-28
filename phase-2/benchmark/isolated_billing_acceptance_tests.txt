@@ -1,0 +1,20 @@
+test_cache_hit (test_compare_isolated_billing.Pair.test_cache_hit) ... ok
+test_duplicate_billing (test_compare_isolated_billing.Pair.test_duplicate_billing) ... ok
+test_duplicate_statement (test_compare_isolated_billing.Pair.test_duplicate_statement) ... ok
+test_independent (test_compare_isolated_billing.Pair.test_independent) ... ok
+test_missing_usage (test_compare_isolated_billing.Pair.test_missing_usage) ... ok
+test_overlap (test_compare_isolated_billing.Pair.test_overlap) ... ok
+test_unrelated_activity (test_compare_isolated_billing.Pair.test_unrelated_activity) ... ok
+test_warehouse (test_compare_isolated_billing.Pair.test_warehouse) ... ok
+test_ambiguous_price (test_isolated_billing.Billing.test_ambiguous_price) ... ok
+test_cached (test_isolated_billing.Billing.test_cached) ... ok
+test_missing (test_isolated_billing.Billing.test_missing) ... ok
+test_overlap (test_isolated_billing.Billing.test_overlap) ... ok
+test_shared (test_isolated_billing.Billing.test_shared) ... ok
+test_untagged (test_isolated_billing.Billing.test_untagged) ... ok
+test_valid (test_isolated_billing.Billing.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.003s
+
+OK
