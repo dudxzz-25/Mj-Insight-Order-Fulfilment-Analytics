@@ -45,13 +45,15 @@ The supplied native clipboard export is archived, with a reproducible conversion
 
 ## 03 — Delta warehouse
 
+**30 December final written review:** [Product category history (SCD2)](delta/PRODUCT_HISTORY.md) now resolves the category at the sale date. The original 23/23 native results below refer to the pre-change loader; the new revision has executed local SQL/loader tests and a separate native suite awaiting authorized execution. See [operations](delta/OPERATIONS.md) for the sequence-gap and concurrent-writer answers.
+
 [Delta incremental loader and view definitions](delta/delta_loader.py) use PySpark SQL. Input contract is the original full-image CDC sequence: immutable, contiguous sequence positions, explicit UPSERT/DELETE, date-effective customer assertions, integer cent/basis-point amounts. Preflight validates incoming types, conflicting replays, gaps, prior customer/product history and delete-before-create. Successful batches write the immutable event ledger through a single atomic Delta MERGE with batch start ID. Replays insert nothing. Logical SCD Type 2 dimensions collapse unchanged consecutive states without discarding original assertions; retroactive assertions restore or split effective intervals. Facts resolve customer version as of sale date; tombstones retain last full image and are excluded from active sales. Views also expose current customer, continuous calendar, product/channel, event and batch history.
 
 Design choice: one authoritative Delta ledger plus dimensional SQL views, rather than several independently committed Delta tables. This avoids publishing inconsistent dimensions/facts across a partial multi-table write. It recomputes views on read; for a large production warehouse, materialize dimensional Delta tables under a versioned snapshot/release barrier and optimize affected-key processing. A single writer is required; no distributed locking, CDC connector, identity grants, production deployment or performance claim. Natural deterministic keys replace local surrogate IDs; canonical comparison tests business equivalence rather than numeric key identity.
 
 Offline:
 
-    python -m unittest discover -s phase-2/delta -p test_delta_loader.py -v
+    python -m unittest discover -s phase-2/delta -v
     # Original 23 tests (set MJ_DEMO_RAW to original synthetic raw CSV directory):
     cd 04-ecommerce-datawarehouse/production_reference
     python -m unittest -v test_incremental

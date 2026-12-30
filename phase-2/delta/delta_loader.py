@@ -30,7 +30,14 @@ def event_row(e):
     if e['type']=='customer':
         r.update(customer_id=integer(e['customer_id']),effective_from=date.fromisoformat(e['effective_from']),customer_name=required(e['customer_name']),state=required(e['state']))
         if r['effective_from']>=date(9999,12,31):raise ValueError('Unsupported effective boundary')
-    elif e['type']=='product':r.update(product_id=integer(e['product_id']),product_name=required(e['product_name']),category=required(e['category']))
+    elif e['type']=='product':
+        r.update(product_id=integer(e['product_id']),product_name=required(e['product_name']),category=required(e['category']))
+        # Existing ledgers and Phase 1 fixtures have no product effective date.
+        # Preserve their original digest and NULL in the ledger; SQL treats
+        # those assertions as the explicitly documented legacy baseline.
+        if 'effective_from' in e:
+            r['effective_from']=date.fromisoformat(required(e['effective_from']))
+            if r['effective_from']>=date(9999,12,31):raise ValueError('Unsupported effective boundary')
     elif e['type']=='sale':
         r.update(sale_id=integer(e['sale_id']),op=e['op'])
         if e['op']=='UPSERT':
@@ -51,30 +58,50 @@ def customer_sql(ledger):
  SELECT CONCAT(CAST(customer_id AS STRING),'|',CAST(effective_from AS STRING)) AS customer_key,
  customer_id, customer_name,state,effective_from,
  LEAD(effective_from) OVER(PARTITION BY customer_id ORDER BY effective_from) AS effective_to,seq AS source_seq FROM changes"""
+# An undated legacy product assertion describes the baseline, not a change
+# inferred from the capture timestamp. Supply real effective dates for changes.
+PRODUCT_BASELINE = "CAST('0001-01-01' AS DATE)"
+
 def product_sql(ledger):
-    return f"""SELECT product_id,product_name,category,seq AS source_seq FROM (
- SELECT *,ROW_NUMBER() OVER(PARTITION BY product_id ORDER BY seq DESC) AS rn FROM {ledger} WHERE kind='product') WHERE rn=1"""
+    return f"""WITH dated AS (
+ SELECT product_id,product_name,category,seq,COALESCE(effective_from,{PRODUCT_BASELINE}) AS effective_from
+ FROM {ledger} WHERE kind='product'),
+ ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY product_id,effective_from ORDER BY seq DESC) AS rn FROM dated),
+ assertions AS (SELECT * FROM ranked WHERE rn=1),
+ compare AS (SELECT *,LAG(category) OVER(PARTITION BY product_id ORDER BY effective_from) AS prev_category,
+ LAG(product_name) OVER(PARTITION BY product_id ORDER BY effective_from) AS prev_name FROM assertions),
+ changes AS (SELECT * FROM compare WHERE prev_category IS NULL OR category<>prev_category OR product_name<>prev_name)
+ SELECT CONCAT(CAST(product_id AS STRING),'|',CAST(effective_from AS STRING)) AS product_key,
+ product_id,product_name,category,effective_from,
+ LEAD(effective_from) OVER(PARTITION BY product_id ORDER BY effective_from) AS effective_to,seq AS source_seq
+ FROM changes"""
 def fact_sql(ledger):
     return f"""WITH sales AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY sale_id ORDER BY seq DESC) AS rn FROM {ledger} WHERE kind='sale'),
  upserts AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY sale_id ORDER BY seq DESC) AS rn FROM {ledger} WHERE kind='sale' AND op='UPSERT'),
  customers AS ({customer_sql(ledger)}), products AS ({product_sql(ledger)})
- SELECT s.sale_id, c.customer_key, u.customer_id,u.product_id,u.sale_date,u.channel,u.quantity,u.unit_price_cents,u.discount_bps,
+ SELECT s.sale_id, c.customer_key, u.customer_id,u.product_id,p.product_key,p.category AS product_category,u.sale_date,u.channel,u.quantity,u.unit_price_cents,u.discount_bps,
  CAST(u.quantity AS DECIMAL(38,0))*u.unit_price_cents AS gross_cents,
  CAST(BROUND(CAST(u.quantity AS DECIMAL(28,0))*u.unit_price_cents*(10000-u.discount_bps)/10000,0) AS BIGINT) AS net_cents,
  s.op='DELETE' AS is_deleted,s.seq AS source_seq
  FROM sales s LEFT JOIN upserts u ON s.sale_id=u.sale_id AND u.rn=1
  LEFT JOIN customers c ON u.customer_id=c.customer_id AND u.sale_date>=c.effective_from AND (c.effective_to IS NULL OR u.sale_date<c.effective_to)
- LEFT JOIN products p ON u.product_id=p.product_id
- WHERE s.rn=1 AND p.product_id IS NOT NULL"""
+ LEFT JOIN products p ON u.product_id=p.product_id AND u.sale_date>=p.effective_from AND (p.effective_to IS NULL OR u.sale_date<p.effective_to)
+ WHERE s.rn=1"""
 def checks_sql(ledger):
-    # A sale must have a previously asserted customer timeline and product at
-    # its event sequence; final views also catch retroactive gaps. A deleted
+    # A sale must have previously asserted customer and product versions
+    # covering its sale date at its event sequence; final views catch gaps. A deleted
     # sale requires a preceding full image.
     return f"""SELECT e.seq FROM {ledger} e WHERE e.kind='sale' AND (
  (e.op='DELETE' AND NOT EXISTS (SELECT 1 FROM {ledger} u WHERE u.kind='sale' AND u.op='UPSERT' AND u.sale_id=e.sale_id AND u.seq<e.seq))
  OR (e.op='UPSERT' AND (
  NOT EXISTS (SELECT 1 FROM {ledger} c WHERE c.kind='customer' AND c.customer_id=e.customer_id AND c.effective_from<=e.sale_date AND c.seq<e.seq)
- OR NOT EXISTS (SELECT 1 FROM {ledger} p WHERE p.kind='product' AND p.product_id=e.product_id AND p.seq<e.seq))))"""
+ OR NOT EXISTS (SELECT 1 FROM {ledger} p WHERE p.kind='product' AND p.product_id=e.product_id AND COALESCE(p.effective_from,{PRODUCT_BASELINE})<=e.sale_date AND p.seq<e.seq))))"""
+def undated_product_changes_sql(ledger,checkpoint):
+    # Do not silently turn an undated update into a rewrite of past sales.
+    # Existing undated history stays readable; replays do not count as changes.
+    return f"""SELECT e.seq FROM {ledger} e
+ WHERE e.kind='product' AND e.seq>{checkpoint} AND e.effective_from IS NULL
+ AND EXISTS (SELECT 1 FROM {ledger} p WHERE p.kind='product' AND p.product_id=e.product_id AND p.seq<e.seq)"""
 def initialize(spark,table):
     t=ident(table)
     spark.sql(f'CREATE TABLE IF NOT EXISTS {t} ({FIELDS}) USING DELTA')
@@ -94,8 +121,9 @@ def load(spark,table,events,before_commit=None):
     new=sorted(k for k in by_seq if k>last)
     if new and new!=list(range(last+1,last+1+len(new))):raise ValueError('CDC sequence gap')
     spark.sql(f'CREATE OR REPLACE TEMP VIEW _mj_candidate AS SELECT * FROM {t} UNION ALL SELECT * FROM _mj_incoming WHERE seq>{last}')
+    if spark.sql(undated_product_changes_sql('_mj_candidate',last)+' LIMIT 1').take(1):raise ValueError('Product update requires effective_from')
     if spark.sql(checks_sql('_mj_candidate')+' LIMIT 1').take(1):raise ValueError('Missing dimension or delete before known full image')
-    if spark.sql(f'SELECT 1 FROM ({fact_sql("_mj_candidate")}) WHERE customer_key IS NULL LIMIT 1').take(1):raise ValueError('Missing or overlapping customer history')
+    if spark.sql(f'SELECT 1 FROM ({fact_sql("_mj_candidate")}) WHERE customer_key IS NULL OR product_key IS NULL LIMIT 1').take(1):raise ValueError('Missing customer or product history')
     if new:
         select=', '.join(str(new[0])+' AS batch_start_seq' if c=='batch_start_seq' else c for c in COLUMNS)
         if before_commit: before_commit()  # test injection before any durable change
@@ -107,6 +135,7 @@ def publish_views(spark,table,prefix):
         spark.sql(f'CREATE OR REPLACE VIEW {ident(prefix+"_"+name)} AS {sql}')
     spark.sql(f'CREATE OR REPLACE VIEW {ident(prefix+"_active_sales")} AS SELECT * FROM {ident(prefix+"_fact_sales")} WHERE NOT is_deleted')
 
+    spark.sql(f"CREATE OR REPLACE VIEW {ident(prefix+'_product_current')} AS SELECT * FROM {ident(prefix+'_dim_product')} WHERE effective_from<=current_date() AND (effective_to IS NULL OR effective_to>current_date())")
     spark.sql(f"CREATE OR REPLACE VIEW {ident(prefix+'_customer_current')} AS SELECT * FROM {ident(prefix+'_dim_customer')} WHERE effective_from<=current_date() AND (effective_to IS NULL OR effective_to>current_date())")
     spark.sql(f"CREATE OR REPLACE VIEW {ident(prefix+'_customer_assertion')} AS SELECT customer_id,effective_from,customer_name,state,seq AS source_seq FROM (SELECT *,ROW_NUMBER() OVER(PARTITION BY customer_id,effective_from ORDER BY seq DESC) AS rn FROM {t} WHERE kind='customer') WHERE rn=1")
     spark.sql(f"CREATE OR REPLACE VIEW {ident(prefix+'_dim_date')} AS SELECT explode(sequence(start_date,end_date,interval 1 day)) AS full_date FROM (SELECT trunc(min(sale_date),'YEAR') AS start_date, date_sub(add_months(trunc(max(sale_date),'YEAR'),12),1) AS end_date FROM {t} WHERE kind='sale' AND op='UPSERT') WHERE start_date IS NOT NULL")

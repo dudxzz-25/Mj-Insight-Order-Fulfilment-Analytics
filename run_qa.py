@@ -14,4 +14,5 @@ if __name__=="__main__":
     run("05-source-migration","migration_audit.py")
     run("05-source-migration","-m","unittest","-v","test_migration")
     run("06-databricks-performance","-m","unittest","-v","test_benchmark")
+    run("phase-2/delta","-m","unittest","discover","-v")
     print("LOCAL QA COMPLETE — no new native engine execution claimed")

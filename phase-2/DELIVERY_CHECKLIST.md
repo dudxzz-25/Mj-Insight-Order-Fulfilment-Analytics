@@ -1,6 +1,8 @@
 # Phase 2 — delivery and acceptance index
 **Assessment candidate | 28 December 2026 | Synthetic data only**
 
+**30 December follow-up:** [Product category history](delta/PRODUCT_HISTORY.md) and [operating limitations](delta/OPERATIONS.md) address the final written review. New code has local regression evidence; new native execution remains pending. Prior acceptance results below are retained as historical evidence.
+
 The eight requested items are implemented on the separate `phase-2-final-acceptance` branch (retaining `phase-2-quality-review` and `phase-2-technical-review`). This index maps the requested deliverables to the source, real execution evidence and remaining environmental acceptance gates. The first submission is preserved on `main`. No client or employer data, credentials, booked pilot, or paid cloud resources are included.
 
 | Request | Evidence and implementation | Assessment outcome / qualification |
